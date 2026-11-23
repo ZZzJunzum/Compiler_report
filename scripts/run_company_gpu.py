@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import socket
 import subprocess
+from time import monotonic, sleep
 
 
 def query(fields):
@@ -32,14 +33,7 @@ def lock(path):
     return handle
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path)
-    parser.add_argument("session")
-    parser.add_argument("timed_session", nargs="?")
-    args = parser.parse_args()
-    if socket.gethostname().split(".")[0] != "gpu003":
-        parser.error("The direct GPU launcher is specific to gpu003")
+def try_start(args):
     project = args.root.resolve()
     shared = Path("/mnt/data2/fangerqi/egorecon/docs/experiments")
     with (shared / ".company-gpu-dispatch.lock").open("a") as dispatch:
@@ -60,13 +54,37 @@ def main():
                 os.set_inheritable(capacity.fileno(), True)
                 os.set_inheritable(card.fileno(), True)
                 env = dict(os.environ, CUDA_VISIBLE_DEVICES=uuid, FUSIONSCOPE_COMPANY_LOCKED=uuid)
-                command = project / "bench/scripts/run_cross_backend_gpu.sh"
+                command = project / "bench/scripts" / (
+                    "run_telemetry_benchmark.sh" if args.panel == "telemetry" else "run_cross_backend_gpu.sh"
+                )
                 arguments = ["bash", str(command), str(project), args.session]
                 if args.timed_session:
                     arguments.append(args.timed_session)
                 os.execvpe("bash", arguments, env)
             capacity.close()
-    raise SystemExit("No idle GPU and shared slot available")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("session")
+    parser.add_argument("timed_session", nargs="?")
+    parser.add_argument("--panel", choices=("matched", "telemetry"), default="matched")
+    parser.add_argument("--wait-seconds", type=int, default=0)
+    args = parser.parse_args()
+    if args.panel == "telemetry" and args.timed_session:
+        parser.error("A source timing session is supported only for the matched panel")
+    if args.wait_seconds < 0:
+        parser.error("--wait-seconds must be nonnegative")
+    if socket.gethostname().split(".")[0] != "gpu003":
+        parser.error("The direct GPU launcher is specific to gpu003")
+    deadline = monotonic() + args.wait_seconds
+    while True:
+        try_start(args)
+        remaining = deadline - monotonic()
+        if remaining <= 0:
+            raise SystemExit("No idle GPU and shared slot available")
+        sleep(min(30, remaining))
 
 
 if __name__ == "__main__":

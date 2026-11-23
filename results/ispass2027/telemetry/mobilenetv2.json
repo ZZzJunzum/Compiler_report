@@ -1,0 +1,493 @@
+{
+  "model": "mobilenetv2",
+  "torch": "2.9.1+cpu",
+  "torchvision": "0.24.1+cpu",
+  "checkpoint_url": "https://download.pytorch.org/models/mobilenet_v2-b0353104.pth",
+  "checkpoint_sha256": "b03531047ffacf1e2488318dcd2aba1126cde36e3bfe1aa5cb07700aeeee9889",
+  "source": "https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-160.tgz",
+  "archive_sha256": "64d0c4859f35a461889e0147755a999a48b49bf38a7e0f9bd27003f10db02fe5",
+  "fixture_sha256": "3a9e99e6336375bb32b52288109fb3cb5ab4d3fd2f4082e29333859bc04d98d7",
+  "images": [
+    {
+      "path": "imagenette2-160/val/n01440764/n01440764_1141.JPEG",
+      "category": "n01440764",
+      "calibration": true,
+      "sha256": "d7059b772cf1c2fc202223a89c1469105f39a07b15cb63af25b6131823012a57"
+    },
+    {
+      "path": "imagenette2-160/val/n01440764/n01440764_14341.JPEG",
+      "category": "n01440764",
+      "calibration": true,
+      "sha256": "e4080cce05cc3488b4e1d142ffb6f9216420ec8e2b8458806e280eac1fc01af8"
+    },
+    {
+      "path": "imagenette2-160/val/n01440764/n01440764_13122.JPEG",
+      "category": "n01440764",
+      "calibration": false,
+      "sha256": "c50318d3fb695e6c6467e5b4f6df4c0e6a31131723338724d5adfc83a619f94e"
+    },
+    {
+      "path": "imagenette2-160/val/n01440764/n01440764_10491.JPEG",
+      "category": "n01440764",
+      "calibration": false,
+      "sha256": "61f0717e031d6711aa9fc2b50bb8384735cf8df81c69860b95ed4db6c1b20727"
+    },
+    {
+      "path": "imagenette2-160/val/n01440764/n01440764_4852.JPEG",
+      "category": "n01440764",
+      "calibration": false,
+      "sha256": "bb706e8368378d4aa34e566e8c936f9a3e5d0f789c6e21a88cce124e36fbf907"
+    },
+    {
+      "path": "imagenette2-160/val/n01440764/n01440764_6990.JPEG",
+      "category": "n01440764",
+      "calibration": false,
+      "sha256": "ec5685768482d6c224a8d31e97fe3a124b2fa0f66c08e94e18d0587b7a726349"
+    },
+    {
+      "path": "imagenette2-160/val/n01440764/n01440764_6501.JPEG",
+      "category": "n01440764",
+      "calibration": false,
+      "sha256": "b81647549878363c5e057a0bacb4ee76787f21d155fa090e77e42db702c3e674"
+    },
+    {
+      "path": "imagenette2-160/val/n01440764/n01440764_10290.JPEG",
+      "category": "n01440764",
+      "calibration": false,
+      "sha256": "b688ff4e4adf5a73b10e32c66f92647461df8ee35002c6494944f4bf9bd89ad5"
+    },
+    {
+      "path": "imagenette2-160/val/n02102040/n02102040_1301.JPEG",
+      "category": "n02102040",
+      "calibration": true,
+      "sha256": "3d233a985a158fc33dfc41b84b6aaab88d63249a38e81e9054a6b5b10f84543f"
+    },
+    {
+      "path": "imagenette2-160/val/n02102040/n02102040_332.JPEG",
+      "category": "n02102040",
+      "calibration": true,
+      "sha256": "dcb49de152c947ab5f868437702f7df04a85bf4e78eee20446e06ed168491d5d"
+    },
+    {
+      "path": "imagenette2-160/val/n02102040/ILSVRC2012_val_00037182.JPEG",
+      "category": "n02102040",
+      "calibration": false,
+      "sha256": "36f167ba5836201783852a5bce76037fca7a722860a13490bf03a2c95b950ada"
+    },
+    {
+      "path": "imagenette2-160/val/n02102040/n02102040_922.JPEG",
+      "category": "n02102040",
+      "calibration": false,
+      "sha256": "765f42e8d08a24552f39c1ba16f629b36f43dc93248610cd079a47c58997c1e6"
+    },
+    {
+      "path": "imagenette2-160/val/n02102040/n02102040_6630.JPEG",
+      "category": "n02102040",
+      "calibration": false,
+      "sha256": "5286848ba06fc6ed8bcb34209e014d9d507751df32ac2344191d0965cfc8ef34"
+    },
+    {
+      "path": "imagenette2-160/val/n02102040/n02102040_5580.JPEG",
+      "category": "n02102040",
+      "calibration": false,
+      "sha256": "9d02d54942758b107129db73ddbc274cd4150fcabe51c1302d782aecbbec24c7"
+    },
+    {
+      "path": "imagenette2-160/val/n02102040/ILSVRC2012_val_00040140.JPEG",
+      "category": "n02102040",
+      "calibration": false,
+      "sha256": "58b013c6c409e8d25273a79363d49c3adae14ae2bce13404db10663b91d5ccb6"
+    },
+    {
+      "path": "imagenette2-160/val/n02102040/n02102040_251.JPEG",
+      "category": "n02102040",
+      "calibration": false,
+      "sha256": "feb912ced4b996742ed03d46973f2dd65852371d0366190d9dcd6169749c2f19"
+    },
+    {
+      "path": "imagenette2-160/val/n02979186/n02979186_18272.JPEG",
+      "category": "n02979186",
+      "calibration": true,
+      "sha256": "53b34886148bde195c62c45d72396a37390f31f36885027ad436548ee0fb5dfa"
+    },
+    {
+      "path": "imagenette2-160/val/n02979186/n02979186_5932.JPEG",
+      "category": "n02979186",
+      "calibration": true,
+      "sha256": "2c831d24386d82203bd5391be6cb06d983ca8bcce669cce4dafd63803c5ca8b3"
+    },
+    {
+      "path": "imagenette2-160/val/n02979186/n02979186_8861.JPEG",
+      "category": "n02979186",
+      "calibration": false,
+      "sha256": "dd6cd0be476872d6ee3f49f452b898d71e6b54dff9ee7973cdf6bf60713c3c9c"
+    },
+    {
+      "path": "imagenette2-160/val/n02979186/n02979186_13510.JPEG",
+      "category": "n02979186",
+      "calibration": false,
+      "sha256": "2e8ccca0cf1e46ccc9d71aedf7e02154bafab02b47ce82f8d5d46c673e5a7af5"
+    },
+    {
+      "path": "imagenette2-160/val/n02979186/n02979186_2742.JPEG",
+      "category": "n02979186",
+      "calibration": false,
+      "sha256": "fedb2ce79d38a9b0c75a4e60e8e03530032d1b4701a3651df148de0da4522a33"
+    },
+    {
+      "path": "imagenette2-160/val/n02979186/n02979186_1561.JPEG",
+      "category": "n02979186",
+      "calibration": false,
+      "sha256": "d3fa1028bebc0e8459a707b208210ab1d14df169fddd67e193d846c405ddc452"
+    },
+    {
+      "path": "imagenette2-160/val/n02979186/n02979186_9131.JPEG",
+      "category": "n02979186",
+      "calibration": false,
+      "sha256": "8f097e588d7fbde4944110efb61ec6ab554798e98927a14f6be86a627d96815e"
+    },
+    {
+      "path": "imagenette2-160/val/n02979186/n02979186_26820.JPEG",
+      "category": "n02979186",
+      "calibration": false,
+      "sha256": "f64ff65829faa9fc676610713ace21e575a71286e9e97330801e6277f33946ad"
+    },
+    {
+      "path": "imagenette2-160/val/n03000684/n03000684_20250.JPEG",
+      "category": "n03000684",
+      "calibration": true,
+      "sha256": "0f87b262652e05654401278467c784212a88541b10900b63f64441e6106a9fd9"
+    },
+    {
+      "path": "imagenette2-160/val/n03000684/n03000684_15300.JPEG",
+      "category": "n03000684",
+      "calibration": true,
+      "sha256": "09f9e5d4e0e7dd496967cfe3d8f7786cd53ef85bd9cb05b897fe62bd294a7009"
+    },
+    {
+      "path": "imagenette2-160/val/n03000684/n03000684_15400.JPEG",
+      "category": "n03000684",
+      "calibration": false,
+      "sha256": "cdd59949ea336406406d9a731b3969876becb1904c8aef7797b06b6a8fb65ee2"
+    },
+    {
+      "path": "imagenette2-160/val/n03000684/n03000684_3990.JPEG",
+      "category": "n03000684",
+      "calibration": false,
+      "sha256": "42fc8f8b2374833707743918bc4cf523159e707221493ce9c12fbef04a5e6219"
+    },
+    {
+      "path": "imagenette2-160/val/n03000684/n03000684_7222.JPEG",
+      "category": "n03000684",
+      "calibration": false,
+      "sha256": "b62ec6d23dc1659003556655ffc7c6fae65a25470f740e7fea3de08c44f20455"
+    },
+    {
+      "path": "imagenette2-160/val/n03000684/n03000684_1210.JPEG",
+      "category": "n03000684",
+      "calibration": false,
+      "sha256": "af501556552c7bfea498e90511c12dfd40e1dccaa7125bc4b448c6161c967f10"
+    },
+    {
+      "path": "imagenette2-160/val/n03000684/n03000684_8692.JPEG",
+      "category": "n03000684",
+      "calibration": false,
+      "sha256": "465af42943e5bbd446744dda03cc1c6b329c91bfd05356e0950170347245d7b1"
+    },
+    {
+      "path": "imagenette2-160/val/n03000684/n03000684_7161.JPEG",
+      "category": "n03000684",
+      "calibration": false,
+      "sha256": "b7e530770eae7c77b7c332828d999960f19ac4d1a39e1411d54a6e2654992d4c"
+    },
+    {
+      "path": "imagenette2-160/val/n03028079/n03028079_1502.JPEG",
+      "category": "n03028079",
+      "calibration": true,
+      "sha256": "c6b05ba88efd1564dc5a3d11b0cd91031de6fe82f2dc2f2b0b63b1e2b9148650"
+    },
+    {
+      "path": "imagenette2-160/val/n03028079/ILSVRC2012_val_00034220.JPEG",
+      "category": "n03028079",
+      "calibration": true,
+      "sha256": "2c571d3cfb5102c38938acb53a82c9eeb97a55426bd5fd91dcb0c6b0a60dfd46"
+    },
+    {
+      "path": "imagenette2-160/val/n03028079/n03028079_47271.JPEG",
+      "category": "n03028079",
+      "calibration": false,
+      "sha256": "ca1a44de6f83af67d43e4027245514ca7d219cbb57fd9444e2c9ae915de506df"
+    },
+    {
+      "path": "imagenette2-160/val/n03028079/n03028079_11250.JPEG",
+      "category": "n03028079",
+      "calibration": false,
+      "sha256": "5db3fc98331c1f9d34316d62c733fcf1a492b8470ddde5146c21e6387398465d"
+    },
+    {
+      "path": "imagenette2-160/val/n03028079/n03028079_26371.JPEG",
+      "category": "n03028079",
+      "calibration": false,
+      "sha256": "8669cd9128742ab7e89ca18c9199481f0cc36d21d2ff36271a372f0ba6292871"
+    },
+    {
+      "path": "imagenette2-160/val/n03028079/n03028079_14371.JPEG",
+      "category": "n03028079",
+      "calibration": false,
+      "sha256": "f598939e097a4a91c0e407b05017d03a8e1ed8f7d1c1469a6319fd5203d544ea"
+    },
+    {
+      "path": "imagenette2-160/val/n03028079/n03028079_20910.JPEG",
+      "category": "n03028079",
+      "calibration": false,
+      "sha256": "52e75ab7a4cbd35a85b9a9bf8250e76a667d9cf814dcf1d3229078c6ec78c230"
+    },
+    {
+      "path": "imagenette2-160/val/n03028079/n03028079_57572.JPEG",
+      "category": "n03028079",
+      "calibration": false,
+      "sha256": "9d65fe6e2a1137a1d3dc7ac742220c6fa1c097d031fc0c875ef401a8be96e662"
+    },
+    {
+      "path": "imagenette2-160/val/n03394916/n03394916_46672.JPEG",
+      "category": "n03394916",
+      "calibration": true,
+      "sha256": "7a3742f22a89229fdf8795e46d36c2f7c2fe45a0b5ea34129ff478159aa35335"
+    },
+    {
+      "path": "imagenette2-160/val/n03394916/n03394916_45190.JPEG",
+      "category": "n03394916",
+      "calibration": true,
+      "sha256": "d5f4679e9292447c6a1c6d9921f05bf2ca0ace9a5196f65eacdaeecaf0b01ab2"
+    },
+    {
+      "path": "imagenette2-160/val/n03394916/n03394916_33462.JPEG",
+      "category": "n03394916",
+      "calibration": false,
+      "sha256": "56000ebe181d392e231d41532a71c32543242e7e00dece26e5765eb931e9fd7c"
+    },
+    {
+      "path": "imagenette2-160/val/n03394916/n03394916_52191.JPEG",
+      "category": "n03394916",
+      "calibration": false,
+      "sha256": "859e3762b9afacc6ab2408176879ea8c0c88513cd7b934a047311f5107eac9a3"
+    },
+    {
+      "path": "imagenette2-160/val/n03394916/n03394916_56022.JPEG",
+      "category": "n03394916",
+      "calibration": false,
+      "sha256": "a2c94f0219f7c4693e0fe4af5afee5a024801dbb027372b548b8736e69a76778"
+    },
+    {
+      "path": "imagenette2-160/val/n03394916/n03394916_44060.JPEG",
+      "category": "n03394916",
+      "calibration": false,
+      "sha256": "49020af4f8830b9ed800f9d203464fa6431024756ca940e0f242378a43c1e8c0"
+    },
+    {
+      "path": "imagenette2-160/val/n03394916/n03394916_24420.JPEG",
+      "category": "n03394916",
+      "calibration": false,
+      "sha256": "4d98717bad3b2e851e36f24ebe4aab54348a0ff6477d358126bdb7b3855b3b22"
+    },
+    {
+      "path": "imagenette2-160/val/n03394916/n03394916_69060.JPEG",
+      "category": "n03394916",
+      "calibration": false,
+      "sha256": "6b94f7f1d5ead783cbf0a7d5576f80d668d94a6a87eaf2c35d14ec1ccad44ab9"
+    },
+    {
+      "path": "imagenette2-160/val/n03417042/n03417042_6050.JPEG",
+      "category": "n03417042",
+      "calibration": true,
+      "sha256": "13a48470cd93319bf6d313f2d914abd2f7ba230351839e1057ed41cd66bc7218"
+    },
+    {
+      "path": "imagenette2-160/val/n03417042/n03417042_20382.JPEG",
+      "category": "n03417042",
+      "calibration": true,
+      "sha256": "333d434a4d629021d61a3ebeb362ad7097d9acded11fb27c8cffa5c260e5993c"
+    },
+    {
+      "path": "imagenette2-160/val/n03417042/n03417042_7682.JPEG",
+      "category": "n03417042",
+      "calibration": false,
+      "sha256": "5bae9cdeca407da1bd15b643bfe364c8c78e94748b3e5eccc33a7c153b59e4ce"
+    },
+    {
+      "path": "imagenette2-160/val/n03417042/n03417042_27780.JPEG",
+      "category": "n03417042",
+      "calibration": false,
+      "sha256": "b14e878456bcc841623f34a91cb6442607eaffc1b63ee3e5d5aec04d94eeddb4"
+    },
+    {
+      "path": "imagenette2-160/val/n03417042/n03417042_19912.JPEG",
+      "category": "n03417042",
+      "calibration": false,
+      "sha256": "e4e8bdc42ab05619a3dd8db22436713e26e3626f818dc0a4c388d90bd0442aab"
+    },
+    {
+      "path": "imagenette2-160/val/n03417042/n03417042_4232.JPEG",
+      "category": "n03417042",
+      "calibration": false,
+      "sha256": "b749669408c79de69d96820cd71ab4a1a9aefef89d21231b4330edc32497c6fe"
+    },
+    {
+      "path": "imagenette2-160/val/n03417042/n03417042_18722.JPEG",
+      "category": "n03417042",
+      "calibration": false,
+      "sha256": "c4cc059b482dfa0c972faf11e2bc42fa5cd3c9a17bfbffd849eec64d7dca688e"
+    },
+    {
+      "path": "imagenette2-160/val/n03417042/ILSVRC2012_val_00028190.JPEG",
+      "category": "n03417042",
+      "calibration": false,
+      "sha256": "69330bd21c20146aaa298a5c22032ed515999f05e450d04cf26e00ea661a6d89"
+    },
+    {
+      "path": "imagenette2-160/val/n03425413/n03425413_14940.JPEG",
+      "category": "n03425413",
+      "calibration": true,
+      "sha256": "c9ae4fa0176aadd2772f576648a430ea3eea0a138e1656e6ab08423b3d5eca9d"
+    },
+    {
+      "path": "imagenette2-160/val/n03425413/n03425413_13581.JPEG",
+      "category": "n03425413",
+      "calibration": true,
+      "sha256": "4a7e30c1a242bb127a1844bbe571eadeeddb310e96f74d10e5ade2e112f750e0"
+    },
+    {
+      "path": "imagenette2-160/val/n03425413/n03425413_27010.JPEG",
+      "category": "n03425413",
+      "calibration": false,
+      "sha256": "45800047b450e306b670db9b868f0336f20266bebbbff81dc637cbe60b10285d"
+    },
+    {
+      "path": "imagenette2-160/val/n03425413/n03425413_691.JPEG",
+      "category": "n03425413",
+      "calibration": false,
+      "sha256": "9007564dd76427d38c48fce3d296aea15e14d43a19f64bc537815e1eefef9c3a"
+    },
+    {
+      "path": "imagenette2-160/val/n03425413/n03425413_21911.JPEG",
+      "category": "n03425413",
+      "calibration": false,
+      "sha256": "d49e62f2a3551a4b9905638a1786d0c9c4bec4acfbc946d9079c0c21c3586745"
+    },
+    {
+      "path": "imagenette2-160/val/n03425413/n03425413_17262.JPEG",
+      "category": "n03425413",
+      "calibration": false,
+      "sha256": "bd6db031f5e7a001c5c2efa0b2647e286f759720e45769410d4075d479ee979c"
+    },
+    {
+      "path": "imagenette2-160/val/n03425413/n03425413_17980.JPEG",
+      "category": "n03425413",
+      "calibration": false,
+      "sha256": "89a9815e38f6982accb8e1311b4d0d40bc5fe5f43da9c8c7ba72f12e4ae83c95"
+    },
+    {
+      "path": "imagenette2-160/val/n03425413/n03425413_21051.JPEG",
+      "category": "n03425413",
+      "calibration": false,
+      "sha256": "8c285737dbb6f3ade68691f4f46892e00430218c7bc3bfaa6f16492300091f2d"
+    },
+    {
+      "path": "imagenette2-160/val/n03445777/n03445777_12830.JPEG",
+      "category": "n03445777",
+      "calibration": true,
+      "sha256": "7261963a83f4c5cc93da2d2520ff0404c6e9247becf77da62fe0bf31f019ce3b"
+    },
+    {
+      "path": "imagenette2-160/val/n03445777/n03445777_3132.JPEG",
+      "category": "n03445777",
+      "calibration": true,
+      "sha256": "c2351fe68f444e0e271b66b091d5e88be38946fc05e356d7fb5b8b35c14f821d"
+    },
+    {
+      "path": "imagenette2-160/val/n03445777/n03445777_3981.JPEG",
+      "category": "n03445777",
+      "calibration": false,
+      "sha256": "c52129161298694b683e76d844a1309cdb1d54c7b6c85dd43e88c913410eea1c"
+    },
+    {
+      "path": "imagenette2-160/val/n03445777/n03445777_15880.JPEG",
+      "category": "n03445777",
+      "calibration": false,
+      "sha256": "90338f784e794c3664dda7544a8770a7ec2c25d15ed35ed004a803ac40b73b06"
+    },
+    {
+      "path": "imagenette2-160/val/n03445777/n03445777_15162.JPEG",
+      "category": "n03445777",
+      "calibration": false,
+      "sha256": "538d18e7cdaaa3eca612f78cb4dabbd800cb4b45148b4649fb91521ffcd432bf"
+    },
+    {
+      "path": "imagenette2-160/val/n03445777/n03445777_9102.JPEG",
+      "category": "n03445777",
+      "calibration": false,
+      "sha256": "1c873b59f7f39d916e1aa46798472b72f3e8d70d92805c512dc91ea2bc4ff733"
+    },
+    {
+      "path": "imagenette2-160/val/n03445777/n03445777_13672.JPEG",
+      "category": "n03445777",
+      "calibration": false,
+      "sha256": "65455e066aa86ecfbe5353043dd1fd8aa562d318c626d2101e8472ace99903c6"
+    },
+    {
+      "path": "imagenette2-160/val/n03445777/n03445777_13011.JPEG",
+      "category": "n03445777",
+      "calibration": false,
+      "sha256": "a9e81a488560309c8eff9ac48d4bffba085fecf5c7fb94060ddde73d10aae1d7"
+    },
+    {
+      "path": "imagenette2-160/val/n03888257/n03888257_61350.JPEG",
+      "category": "n03888257",
+      "calibration": true,
+      "sha256": "c5128cb3cdd3b8846a390dd76d71ad4d13e589c56cd0bf002aba92709882dd42"
+    },
+    {
+      "path": "imagenette2-160/val/n03888257/n03888257_19451.JPEG",
+      "category": "n03888257",
+      "calibration": true,
+      "sha256": "55cffb25f23511b5b930c2ad7b0830523dd8e50b23d7b9a7b0b1e4be166c6808"
+    },
+    {
+      "path": "imagenette2-160/val/n03888257/n03888257_28581.JPEG",
+      "category": "n03888257",
+      "calibration": false,
+      "sha256": "81408622a8a1ad16db6e08bf770ced582d3a9cb1f4ab43567be695a1a6a34f22"
+    },
+    {
+      "path": "imagenette2-160/val/n03888257/n03888257_23421.JPEG",
+      "category": "n03888257",
+      "calibration": false,
+      "sha256": "4f73de68289b820697c578f78556fe45ec5053f0a79826b436d7aa5a022be747"
+    },
+    {
+      "path": "imagenette2-160/val/n03888257/n03888257_29201.JPEG",
+      "category": "n03888257",
+      "calibration": false,
+      "sha256": "88a04daa409c214bae82eb8ad31ca7e89423422237b3f65d5d6d99646d4dd376"
+    },
+    {
+      "path": "imagenette2-160/val/n03888257/n03888257_22330.JPEG",
+      "category": "n03888257",
+      "calibration": false,
+      "sha256": "c4aefd82bf65c011f947775634f27ce50d88e594e0768ba38a8e508adeca732b"
+    },
+    {
+      "path": "imagenette2-160/val/n03888257/n03888257_8001.JPEG",
+      "category": "n03888257",
+      "calibration": false,
+      "sha256": "be51c649c1fff32b7ae9df5f6c537ad76737918465f29399dfd1fbf18c88c235"
+    },
+    {
+      "path": "imagenette2-160/val/n03888257/n03888257_10892.JPEG",
+      "category": "n03888257",
+      "calibration": false,
+      "sha256": "36313e51a3631a152d6f85fb7d19d8de553e7187f136098c9b16baf663311464"
+    }
+  ],
+  "low_light_brightness": 0.55
+}

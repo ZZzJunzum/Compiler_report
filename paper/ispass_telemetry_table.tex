@@ -1,0 +1,14 @@
+\begin{table}[t]
+\caption{p95 latency for full requests with joint maps or compact totals. Each entry is the median of three process-level p95 values in milliseconds. Column suffixes 1 and .1 are sampling fractions. The p95 covers all requests.}
+\label{tab:monitoring}
+\centering\small
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Workload & Pred. & Map 1 & Map .1 & Total 1 & Total .1\\\midrule
+SqueezeNet (AMD) & 4.54 & 4.93 & 4.61 & 4.88 & 4.73\\
+MobileNetV2 (AMD) & 41.13 & 41.40 & 41.40 & 41.80 & 41.14\\
+SqueezeNet (Intel) & 16.03 & 18.70 & 16.18 & 19.05 & 17.05\\
+MobileNetV2 (Intel) & 127.45 & 135.55 & 131.97 & 136.42 & 127.38\\
+\bottomrule
+\end{tabular}
+\end{table}

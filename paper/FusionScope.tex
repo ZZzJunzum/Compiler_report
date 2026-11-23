@@ -7,7 +7,7 @@
   \usepackage[hidelinks]{hyperref}
   \pdfstringdefDisableCommands{\def\us{ microseconds}}
   \newcommand{\Description}[1]{}
-  \title{When Activation Statistics Change the Schedule: A Controlled Study of XLA CPU}
+  \title{The Cost of Activation Monitoring in Compiled Inference: A Controlled Study of XLA}
   \author{\IEEEauthorblockN{Anonymous Author(s)}}
 \else
 \documentclass[sigplan,10pt,review,anonymous,nonacm]{acmart}
@@ -25,9 +25,15 @@
 \newcommand{\us}{\ensuremath{\,\mu\mathrm{s}}}
 \input{paper/partition_numbers.tex}
 
+\ifdefined\ISPASSReview
+\newcommand{\PaperAbstract}{
+Inference monitors can return small activation summaries with a model prediction. Even an integer count can change buffer materialization and scheduling in the compiled request. We isolate CPU task assignment with an XLA intervention that caps the targeted fusion without changing executable boundaries. Holding input work fixed, we show that the number of result rows exposes parallel work, while available CPUs and downstream computation determine whether that work pays. In an affine chain, a joint reduction eliminates two intermediate masks yet adds \(74.47\)\us{} with one allowed logical CPU and saves \(23.73\)\us{} at default affinity. A frozen task-cap rule misses its performance target on held-out model blocks on both Linux CPUs. Across matched CPU and CUDA requests, changing the source grouping can help on one backend and hurt on another. On an RTX 5090, jointly counting eight BERT attention sites saves \(7.60\)\us{} over separate counting and reduces kernel executions from 40 to 33. In a camera replay, delivering exact statistics on every SqueezeNet request adds 5.9\% to the p95 on one AMD CPU. Sampling one request in ten adds 1.4\%. These measurements connect a monitoring choice to the actual schedule and request cost.
+}
+\else
 \newcommand{\PaperAbstract}{
 Returning activation summaries alongside a neural network's main output changes which intermediate tensors XLA materializes and which CPU loops it parallelizes. In an affine chain, computing two row counts jointly eliminates two intermediate masks. Relative to independent counting, it takes 74.47\us{} longer with one allowed logical CPU and saves 23.73\us{} at the host's default affinity. We trace task assignment through the generated code and show that partitioning can either hurt or help an isolated counting kernel at default affinity. A matched split control separates task assignment from executable boundaries. In one case, splitting and disabling assignment makes the program faster overall, even though disabling assignment slows the same split program. On four previously unseen graph structures, a fixed scoped decision rule increases total cost by 17.1\% at 1,000 calls with cold builds. \ifdefined\ISPASSReview A per-fusion intervention preserves the executable boundary in real model fragments, and its frozen rule misses the performance target on two Linux CPUs. Across 11 matched workloads on those CPUs and an RTX 5090, grouping eight independent counts in pairs improves two large workloads on both CPUs and slows them on CUDA, where XLA already lowers each schedule to one kernel. \else These results establish when an isolated observer can mislead a compiler decision for a program with a downstream output. \fi
 }
+\fi
 \begin{document}
 \ifdefined\ISPASSReview
   \maketitle
@@ -41,17 +47,26 @@ Returning activation summaries alongside a neural network's main output changes 
 
 
 \section{Problem and relation to prior work}
+\ifdefined\ISPASSReview
+An inference service can sample internal activations while continuing to serve predictions. For example, a camera service may track changes in the fraction of active channels at selected layers to help diagnose a change in input conditions. Returning summary counts avoids transferring whole feature maps to the monitor. The request still pays for producing the counts, and a compiler may generate a different prediction path once intermediates have additional consumers. This makes a timer around an isolated reduction insufficient for choosing an inference schedule or a monitoring rate.
+
+Frameworks already provide instrumentation and activation health summaries~\cite{amanda,tfdebug,spartan}. Compiler-aware profilers track source operations through fusion or measure costs introduced by instrumentation~\cite{deepcontext,kperfir}. Our measurement is the cost of explicitly requesting the same exact statistics under different schedules and returning them alongside the same model output.
+\fi
 Activation monitoring can return a compact summary alongside a model prediction. The extra output creates dependencies on intermediate activations that can change materialization and scheduling. We study a concrete request for the normal tensor $y$ and the numbers of positive preactivations at two specified sites. For a two-dimensional site, a global count returns a scalar. A last-axis count returns one integer per row. A compiler may combine both counters, eliminate intermediate masks, and change how the counting loop is divided across CPU tasks. Each of these decisions can affect the time until the caller receives all its outputs.
 
 Real et al.\ already described a closely related mechanism in the 2023 version of AutoNumerics-Zero~\cite{autonumericszero}. In their single-thread exponential benchmark, XLA routed a long fusion through its CPU parallel dispatcher. Two shorter fusions in an evolved implementation avoided that path. TapirXLA had also studied the representation and optimization of parallelism in XLA on multicore CPUs~\cite{tapirxla}. Combining aggregates over shared inputs and jointly producing an array and a scalar have precedents in SystemML and Weld~\cite{systemml,weld}. We examine three properties of the resulting program. With the same two producer sites, we ask which output shapes admit partitioning, whether the partition pays at the machine's original affinity, and whether a choice that works for the isolated observer survives the cost of computing the real output.
 
+\ifdefined\ISPASSReview
+We make three contributions. First, we vary output cardinality at fixed input size and trace the resulting CPU task assignment to the emitted object. A matched split control and a single-fusion intervention distinguish task assignment from the costs of changing executable boundaries. Second, we test the decision on independent model blocks and measure what remains to optimize in complete requests, charging compilation as well as execution. Third, we compare identical requests across two Linux CPUs and CUDA and connect schedule reversals to the code each backend emits. The benchmark and its output checks make these comparisons reproducible.
+\else
 Three comparisons address this question. First we hold the number of input elements fixed while varying output cardinality, and follow the assignment through to the emitted object. Second we measure a larger case where parallel execution earns back its cost. Third we preserve the native main executable while varying assignment only inside a separate observer. A matched split with assignment enabled distinguishes the effect of disabling it from the effects of forwarding inputs, recomputation and extra dispatches. The independent evaluation tests whether these measurements support a deployment rule.
+\fi
 
 \section{Programs, outputs and measurement}
 \paragraph{Discovery and independent programs.}
 The full program applies a chain of pointwise affine transforms and ReLUs at $320\times160$. The two counters observe its first and second preactivations. The reduced program computes $a=xw_0+b_0$ and $b=\max(a,0)w_1+b_1$ and returns $x$. Its discovery shapes include $4\times160$, eight factorizations of 46,080 elements, and $1536\times1024$. One of the eight factorizations is the historical $288\times160$ counterexample. These 11 graph/shape cases represent two producer/readout structures.
 
-Before timing, we reserved four further structures. They comprise a residual-square producer with a downstream residual readout, two independent inputs merged by maximum, a sigmoid-gated product with a skip connection, and row-mean centering followed by a residual transform. Each has a small ($96\times192$) and a large ($1024\times768$) instance. Both rule families were committed to the public repository before any reserved graph was compiled. Each evaluation counts four structures and eight instances. Crossing them with affinity gives 24 cells. The two panels use the same reserved programs in separate process cohorts.
+Before timing, we reserved four further structures. They comprise a residual-square producer with a downstream residual readout, two independent inputs merged by maximum, a sigmoid-gated product with a skip connection, and row-mean centering followed by a residual transform. Each has a small ($96\times192$) and a large ($1024\times768$) instance. We recorded both rule families before compiling the reserved graphs. Each evaluation counts four structures and eight instances. Crossing them with affinity gives 24 cells. The two panels use the same reserved programs in separate process cohorts.
 
 \paragraph{Output contract.}
 The inputs and weights are resident FP32 tensors. Each candidate must return a finite main result with the original shape and type, within absolute and relative tolerance $3\cdot10^{-4}$ of an unobserved executable. Integer outputs must have the specified shape and match both the independent-counter implementation and host counts on both activation tensors exported by a diagnostic executable. The reference fixes what the checked program computed near zero. Altering a fusion can change a floating-point producer, so equality of integer reducers alone cannot guarantee whole-program equivalence on arbitrary inputs. We retain every observed discrepancy.
@@ -144,6 +159,7 @@ For the scoped rule, \ScopedFaster{} cells run faster than native joint, \Scoped
 \ifdefined\ISPASSReview
 \input{paper/ispass_full_requests.tex}
 \input{paper/ispass_cross_backend.tex}
+\input{paper/ispass_telemetry.tex}
 \fi
 
 \section{Scope and conclusion}
@@ -158,8 +174,10 @@ An independently trained MNIST classifier reached 96.06\% on 10,000 official tes
 Earlier experiments measured 82 pairs in which joint reduction eliminated the target export, with 30 resolved wins, four losses and 48 unresolved outcomes. In 477 frozen increment forecasts, adding baseline HLO to source features changed mean absolute error from 69.64 to 69.57\us{} on new sizes and from 106.38 to 107.42\us{} on new architectures. These experiments motivate direct comparison with simple policies. Their bootstrap resamples condition on observed families, shapes and process data. The repository retains their full protocols and raw records.
 
 \paragraph{Reproducibility.}
-We publish the rules, timings, per-seed output checks, affinity masks, per-thread samples, pass snapshots, LLVM, objects and charged builds. The documented replay reconstructs the repeatability floors, fitted rules and all held-out cells. The dates come from the original axis and intervention sessions.
+The replay includes experiment configurations, timing records, per-input output checks, compiler diagnostics, and build costs. It reconstructs repeatability floors, fitted rules and held-out results. The monitoring fixtures can be regenerated from public downloads and checked against recorded input and parameter digests.
 \ifdefined\ISPASSReview
+\section*{Acknowledgments}
+Generative AI assisted with implementation of experiment and analysis scripts and with drafting and editing this manuscript. The authors are responsible for the code, data, analysis, and claims.
   \bibliographystyle{IEEEtran}
 \else
   \bibliographystyle{ACM-Reference-Format}
