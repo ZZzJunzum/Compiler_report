@@ -90,10 +90,11 @@ def run(options):
     affinity = psutil_process.cpu_affinity() if hasattr(psutil_process, "cpu_affinity") else None
 
     if options.fixture:
-        if options.model == "bert-request":
+        if options.model in ("bert-request", "bert-attention"):
             from fusionscope.ispass2027.request import fixture, program
             arguments, reference = fixture(options.fixture)
-            make_program = program
+            def make_program(key):
+                return program(key, observe_attention=options.model == "bert-attention")
         elif options.model == "resnet18-request":
             from fusionscope.ispass2027.vision_request import fixture, program
             arguments, reference = fixture(options.fixture)
@@ -169,6 +170,8 @@ def run(options):
         compile_order.append("P")
         if options.model == "resnet18-request":
             compile_order.append("R")
+    if options.fixture and options.model == "bert-attention" and not options.probe:
+        compile_order.extend(("G", "T"))
     if options.narrow_counts:
         if options.probe or options.model not in ("bert-request", "resnet18-request") or not options.fixture:
             raise ValueError("Narrow counts need a full request fixture and a benchmark run")
@@ -252,7 +255,9 @@ def run(options):
     expected_main, sites = jax.jit(make_program("diagnostic"))(*arguments)
     if reference is not None:
         np.testing.assert_allclose(expected_main, reference, rtol=3e-4, atol=3e-4)
-    expected_counts = [np.count_nonzero(np.asarray(site) > 0, axis=-1).reshape(-1) for site in sites[:2]]
+    if options.model != "bert-attention":
+        sites = sites[:2]
+    expected_counts = [np.count_nonzero(np.asarray(site) > 0, axis=-1).reshape(-1) for site in sites]
     for key, executable in candidates.items():
         actual = jax.block_until_ready(executable(*arguments))
         np.testing.assert_allclose(actual[0], expected_main, rtol=3e-4, atol=3e-4)
@@ -316,7 +321,7 @@ def main():
     workload = parser.add_mutually_exclusive_group(required=True)
     workload.add_argument("--case")
     workload.add_argument("--fixture", type=Path)
-    parser.add_argument("--model", choices=("resnet18", "bert", "bert-request", "resnet18-request", "convnext", "mobilenet"), default="resnet18")
+    parser.add_argument("--model", choices=("resnet18", "bert", "bert-request", "resnet18-request", "bert-attention", "convnext", "mobilenet"), default="resnet18")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--caps", type=int, nargs="+")
     parser.add_argument("--target")

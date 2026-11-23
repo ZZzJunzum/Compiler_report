@@ -7,8 +7,8 @@ export CUDA_VISIBLE_DEVICES="" JAX_PLATFORMS=cpu OMP_NUM_THREADS=1 OPENBLAS_NUM_
 python=${FUSIONSCOPE_PYTHON:-python3.12}
 mode=${1:-verify}
 case "$mode" in
-    verify|smoke|benchmark) ;;
-    *) printf '%s\n' 'Usage: bash replay_partition_linux.sh {verify|smoke|benchmark} [session]' >&2; exit 2 ;;
+    verify|smoke|benchmark|grouping) ;;
+    *) printf '%s\n' 'Usage: bash replay_partition_linux.sh {verify|smoke|benchmark|grouping} [session]' >&2; exit 2 ;;
 esac
 sha256sum --quiet --check SHA256SUMS
 "$python" - <<'PY'
@@ -92,6 +92,24 @@ PY
     taskset -c "$many" "$root/stock/bin/python" -B -m fusionscope.ispass2027.measure \
         --model bert-request --fixture "$root/assets/requests/bert-b4-s64.npz" \
         --verify-only --out "$target/bert-request"
+    exit 0
+fi
+if [[ "$mode" == grouping ]]; then
+    export FUSIONSCOPE_ONE_CPU="$one" FUSIONSCOPE_MANY_CPUS="$many"
+    bash bench/scripts/run_grouping_benchmark.sh "$root" "$session-grouped"
+    FUSIONSCOPE_GROUPING_PANEL=confirmation FUSIONSCOPE_ROUNDS=36 \
+        bash bench/scripts/run_grouping_benchmark.sh "$root" "$session-grouped-holdout"
+    fixture_dir="$root/reproduction/$session-attention-fixtures"
+    mkdir "$fixture_dir"
+    for length in 16 64 128; do
+        for ext in npz json; do
+            ln -s "$root/assets/requests-replication/bert-b4-s$length.$ext" "$fixture_dir/"
+        done
+    done
+    FUSIONSCOPE_REQUEST_CPUS="$request_cpus" FUSIONSCOPE_PROCESSES=5 FUSIONSCOPE_ROUNDS=36 \
+        FUSIONSCOPE_REQUEST_CONTROL_ALIASES=1 FUSIONSCOPE_BERT_REQUEST_MODEL=bert-attention \
+        FUSIONSCOPE_REQUEST_FIXTURES="$fixture_dir" \
+        bash bench/scripts/run_request_benchmark.sh "$root" "$session-bert-attention"
     exit 0
 fi
 FUSIONSCOPE_ONE_CPU="$one" FUSIONSCOPE_MANY_CPUS="$many" \

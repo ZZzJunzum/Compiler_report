@@ -26,22 +26,26 @@ def fixture(path):
     return tuple(jax.device_put(array) for array in arrays), reference
 
 
-def program(key):
+def program(key, *, observe_attention=False):
     from fusionscope.cpu_cost.workloads import observe
     from fusionscope.partition.workloads import packed_counts
     from fusionscope.ispass2027.narrow_counts import narrow_counts
+    from fusionscope.ispass2027.grouped_counts import counts
 
     def forward(tokens, types, mask, word, position, token_type, scale, bias, *params):
         x = word[tokens] + token_type[types] + position[:tokens.shape[1]]
         centered = x - jnp.mean(x, axis=-1, keepdims=True)
         normalized = centered * jax.lax.rsqrt(jnp.mean(jnp.square(centered), axis=-1, keepdims=True) + 1e-12)
-        hidden, first = layer(normalized * scale + bias, mask, params[:16])
-        result, second = layer(hidden, mask, params[16:])
+        hidden, first = layer(normalized * scale + bias, mask, params[:16], observe_attention=observe_attention)
+        result, second = layer(hidden, mask, params[16:], observe_attention=observe_attention)
         if key == "V0":
             return (result,)
+        sites = (*first, *second) if observe_attention else (first, second)
         if key == "diagnostic":
-            return result, (first, second)
-        rows = tuple(site.reshape((-1, site.shape[-1])) for site in (first, second))
+            return result, sites
+        rows = tuple(site.reshape((-1, site.shape[-1])) for site in sites)
+        if observe_attention:
+            return result, *counts(rows, key)
         if key == "P":
             return result, *packed_counts(*rows)
         if key == "N":

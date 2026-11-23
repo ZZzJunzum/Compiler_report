@@ -19,6 +19,7 @@ cp -a reproduction/ispass-20261123-confirmation-repeat/verdict.json "$bundle/sch
 cp -a reproduction/ispass-20261123-bert-requests-profile/events.json "$bundle/school-bert-runtime-events.json"
 cp -a reproduction/ispass-20261123-confirmation/verdict.json "$bundle/school-confirmation.json"
 cp -a bench/results/ispass2027/school/summary.json "$bundle/school-summary.json"
+cp -a bench/results/ispass2027/grouping "$bundle/school-grouping"
 (
     cd "$bundle"
     find . -type d -name __pycache__ -prune -exec rm -r {} +

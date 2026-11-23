@@ -1,0 +1,167 @@
+{
+  "bert-b4-s128": {
+    "affinity": [
+      20,
+      21,
+      22
+    ],
+    "processes": 5,
+    "rounds": 36,
+    "latency_median_ns": {
+      "G": 1811472.0,
+      "J": 1780838.0,
+      "S": 1827222.5,
+      "T": 1823042.5,
+      "V0": 1747542.5
+    },
+    "delta_vs_main_only_ns": {
+      "G": 46490.0,
+      "J": 30246.0,
+      "S": 79680.0,
+      "T": 65730.0
+    },
+    "delta_vs_joint_ns": {
+      "G": 25975.0,
+      "S": 46384.5,
+      "T": 35484.0
+    },
+    "aa_floor_ns": {
+      "J": 2917.625,
+      "S": 10127.625,
+      "V0": 3968.625
+    },
+    "ratio_to_joint_1000": {
+      "G": 1.0094778575323586,
+      "J": 1.0,
+      "S": 1.0141291256643616,
+      "T": 1.0210591126192285
+    },
+    "evidence": {
+      "G": {
+        "planned_temp_bytes": 2363600
+      },
+      "J": {
+        "planned_temp_bytes": 3407936
+      },
+      "S": {
+        "planned_temp_bytes": 2363392
+      },
+      "T": {
+        "planned_temp_bytes": 3407936
+      },
+      "V0": {
+        "planned_temp_bytes": 2363392
+      }
+    }
+  },
+  "bert-b4-s16": {
+    "affinity": [
+      20,
+      21,
+      22
+    ],
+    "processes": 5,
+    "rounds": 36,
+    "latency_median_ns": {
+      "G": 257124.0,
+      "J": 251490.0,
+      "S": 257749.5,
+      "T": 266154.5,
+      "V0": 234584.5
+    },
+    "delta_vs_main_only_ns": {
+      "G": 22539.5,
+      "J": 16770.5,
+      "S": 21110.0,
+      "T": 21195.0
+    },
+    "delta_vs_joint_ns": {
+      "G": 5634.0,
+      "S": 6150.0,
+      "T": 7730.0
+    },
+    "aa_floor_ns": {
+      "J": 834.5,
+      "S": 1261.75,
+      "V0": 943.75
+    },
+    "ratio_to_joint_1000": {
+      "G": 0.9939456675044863,
+      "J": 1.0,
+      "S": 1.025593722356851,
+      "T": 1.007956107654667
+    },
+    "evidence": {
+      "G": {
+        "planned_temp_bytes": 295632
+      },
+      "J": {
+        "planned_temp_bytes": 426048
+      },
+      "S": {
+        "planned_temp_bytes": 295424
+      },
+      "T": {
+        "planned_temp_bytes": 426048
+      },
+      "V0": {
+        "planned_temp_bytes": 295424
+      }
+    }
+  },
+  "bert-b4-s64": {
+    "affinity": [
+      20,
+      21,
+      22
+    ],
+    "processes": 5,
+    "rounds": 36,
+    "latency_median_ns": {
+      "G": 991023.5,
+      "J": 943528.5,
+      "S": 970838.5,
+      "T": 997153.0,
+      "V0": 923368.0
+    },
+    "delta_vs_main_only_ns": {
+      "G": 55315.5,
+      "J": 16574.5,
+      "S": 46971.0,
+      "T": 48785.0
+    },
+    "delta_vs_joint_ns": {
+      "G": 38760.0,
+      "S": 31435.0,
+      "T": 32210.5
+    },
+    "aa_floor_ns": {
+      "J": 3770.375,
+      "S": 4111.125,
+      "V0": 3102.5
+    },
+    "ratio_to_joint_1000": {
+      "G": 1.0229048129155887,
+      "J": 1.0,
+      "S": 1.027412152591008,
+      "T": 1.0251334576717093
+    },
+    "evidence": {
+      "G": {
+        "planned_temp_bytes": 1179856
+      },
+      "J": {
+        "planned_temp_bytes": 1704000
+      },
+      "S": {
+        "planned_temp_bytes": 1179648
+      },
+      "T": {
+        "planned_temp_bytes": 1704000
+      },
+      "V0": {
+        "planned_temp_bytes": 1181696
+      }
+    }
+  }
+}

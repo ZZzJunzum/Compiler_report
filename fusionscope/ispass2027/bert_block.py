@@ -27,7 +27,7 @@ def fixture(path):
     return tuple(jax.device_put(p) for p in (x, mask.astype(bool), *parameters)), reference
 
 
-def layer(x, mask, params):
+def layer(x, mask, params, *, observe_attention=False):
     def linear(z, index):
         return z @ params[2 * index] + params[2 * index + 1]
 
@@ -39,14 +39,16 @@ def layer(x, mask, params):
     def heads(z):
         return z.reshape((*z.shape[:2], 2, 64)).transpose(0, 2, 1, 3)
 
-    query, key, value = (heads(linear(x, i)) for i in range(3))
+    projections = tuple(linear(x, i) for i in range(3))
+    query, key, value = map(heads, projections)
     logits = jnp.einsum("bhtd,bhsd->bhts", query, key) * 0.125
     weights = jax.nn.softmax(jnp.where(mask[:, None, None, :], logits, -jnp.inf), axis=-1)
     context = jnp.einsum("bhts,bhsd->bhtd", weights, value).transpose(0, 2, 1, 3).reshape(x.shape)
-    attention = norm(x + linear(context, 3), 6)
+    projected = linear(context, 3)
+    attention = norm(x + projected, 6)
     expanded = linear(attention, 4)
     y = norm(attention + linear(jax.nn.gelu(expanded, approximate=False), 5), 7)
-    return y, expanded
+    return y, (*projections, projected) if observe_attention else expanded
 
 
 def program(key):

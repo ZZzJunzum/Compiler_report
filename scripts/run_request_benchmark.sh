@@ -25,7 +25,7 @@ PYENV
 cat /proc/loadavg > "$output/load-start.txt"
 for fixture in "$input_dir"/*.npz; do
     name=$(basename "$fixture" .npz)
-    model=bert-request
+    model=${FUSIONSCOPE_BERT_REQUEST_MODEL:-bert-request}
     [[ "$name" != resnet18-* ]] || model=resnet18-request
     manifest="${fixture%.npz}.json"
     hash=$("$python" -c 'import json,sys; print(json.load(open(sys.argv[1]))["fixture_sha256"])' "$manifest")
