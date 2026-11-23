@@ -1,0 +1,764 @@
+{
+  "independent-64x128-k2": {
+    "processes": 5,
+    "backend": "cuda",
+    "device_kind": "NVIDIA GeForce RTX 5090",
+    "joint_alias_floor_ns": 482.7,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "latency_ns": 56986.0,
+        "delta_vs_joint_ns": -5956.5,
+        "cost_ratio_vs_joint_1000": 0.6061627990461561
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "latency_ns": 62953.5,
+        "delta_vs_joint_ns": -60.0,
+        "cost_ratio_vs_joint_1000": 1.0841249419912018
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          272,
+          272,
+          272,
+          272,
+          272
+        ],
+        "latency_ns": 61418.5,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          272,
+          272,
+          272,
+          272,
+          272
+        ],
+        "latency_ns": 64706.0,
+        "delta_vs_joint_ns": 215.5,
+        "cost_ratio_vs_joint_1000": 1.073203844047761
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          2320,
+          2320,
+          2320,
+          2320,
+          2320
+        ],
+        "latency_ns": 73139.0,
+        "delta_vs_joint_ns": 8017.0,
+        "cost_ratio_vs_joint_1000": 1.6004058499082008
+      }
+    }
+  },
+  "independent-1024x768-k8": {
+    "processes": 5,
+    "backend": "cuda",
+    "device_kind": "NVIDIA GeForce RTX 5090",
+    "joint_alias_floor_ns": 618.2,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "latency_ns": 66076.0,
+        "delta_vs_joint_ns": -17525.5,
+        "cost_ratio_vs_joint_1000": 0.36306133044793465
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          72,
+          72,
+          72,
+          72,
+          72
+        ],
+        "latency_ns": 82991.5,
+        "delta_vs_joint_ns": 3837.0,
+        "cost_ratio_vs_joint_1000": 1.1226039766419151
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          320,
+          320,
+          320,
+          320,
+          320
+        ],
+        "latency_ns": 78674.5,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1064,
+          1064,
+          1064,
+          1064,
+          1064
+        ],
+        "latency_ns": 82443.5,
+        "delta_vs_joint_ns": 1810.0,
+        "cost_ratio_vs_joint_1000": 1.104520132464935
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          786752,
+          786752,
+          786752,
+          786752,
+          786752
+        ],
+        "latency_ns": 100596.0,
+        "delta_vs_joint_ns": 23691.5,
+        "cost_ratio_vs_joint_1000": 1.0856369032756155
+      }
+    }
+  },
+  "independent-clipped-1536x640-k8": {
+    "processes": 5,
+    "backend": "cuda",
+    "device_kind": "NVIDIA GeForce RTX 5090",
+    "joint_alias_floor_ns": 155.9,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "latency_ns": 67709.5,
+        "delta_vs_joint_ns": -19776.5,
+        "cost_ratio_vs_joint_1000": 0.389921992459797
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          72,
+          72,
+          72,
+          72,
+          72
+        ],
+        "latency_ns": 86249.0,
+        "delta_vs_joint_ns": 547.0,
+        "cost_ratio_vs_joint_1000": 1.0021430529500674
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          320,
+          320,
+          320,
+          320,
+          320
+        ],
+        "latency_ns": 84964.5,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1064,
+          1064,
+          1064,
+          1064,
+          1064
+        ],
+        "latency_ns": 86849.0,
+        "delta_vs_joint_ns": 812.5,
+        "cost_ratio_vs_joint_1000": 1.0309651955748407
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          983360,
+          983360,
+          983360,
+          983360,
+          983360
+        ],
+        "latency_ns": 103896.5,
+        "delta_vs_joint_ns": 18994.0,
+        "cost_ratio_vs_joint_1000": 1.049994814682474
+      }
+    }
+  },
+  "residual-heldout-1536x640-k8": {
+    "processes": 5,
+    "backend": "cuda",
+    "device_kind": "NVIDIA GeForce RTX 5090",
+    "joint_alias_floor_ns": 1255.7,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "latency_ns": 71770.0,
+        "delta_vs_joint_ns": -26193.0,
+        "cost_ratio_vs_joint_1000": 0.3856409725457591
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          72,
+          72,
+          72,
+          72,
+          72
+        ],
+        "latency_ns": 91170.5,
+        "delta_vs_joint_ns": -1218.0,
+        "cost_ratio_vs_joint_1000": 0.9322633195908469
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          320,
+          320,
+          320,
+          320,
+          320
+        ],
+        "latency_ns": 98192.5,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1064,
+          1064,
+          1064,
+          1064,
+          1064
+        ],
+        "latency_ns": 88694.0,
+        "delta_vs_joint_ns": -1457.0,
+        "cost_ratio_vs_joint_1000": 0.9528210858689504
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          983360,
+          983360,
+          983360,
+          983360,
+          983360
+        ],
+        "latency_ns": 108967.5,
+        "delta_vs_joint_ns": 10314.0,
+        "cost_ratio_vs_joint_1000": 1.0190691915747374
+      }
+    }
+  },
+  "bert-ffn-s16": {
+    "processes": 5,
+    "backend": "cuda",
+    "device_kind": "NVIDIA GeForce RTX 5090",
+    "joint_alias_floor_ns": 1415.1,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          625424,
+          625424,
+          625424,
+          625424,
+          625424
+        ],
+        "latency_ns": 173172.0,
+        "delta_vs_joint_ns": -8666.0,
+        "cost_ratio_vs_joint_1000": 0.8186619914227538
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          625936,
+          625936,
+          625936,
+          625936,
+          625936
+        ],
+        "latency_ns": 183846.0,
+        "delta_vs_joint_ns": 1442.5,
+        "cost_ratio_vs_joint_1000": 0.975412611129547
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          724240,
+          724240,
+          724240,
+          724240,
+          724240
+        ],
+        "latency_ns": 180905.5,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "P": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          855312,
+          855312,
+          855312,
+          855312,
+          855312
+        ],
+        "latency_ns": 187038.5,
+        "delta_vs_joint_ns": 6615.5,
+        "cost_ratio_vs_joint_1000": 0.9705503252899009
+      }
+    }
+  },
+  "bert-ffn-s64": {
+    "processes": 5,
+    "backend": "cuda",
+    "device_kind": "NVIDIA GeForce RTX 5090",
+    "joint_alias_floor_ns": 1939.95,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1575696,
+          1575696,
+          1575696,
+          1575696,
+          1575696
+        ],
+        "latency_ns": 217599.5,
+        "delta_vs_joint_ns": -5961.0,
+        "cost_ratio_vs_joint_1000": 0.8717012533315491
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1576208,
+          1576208,
+          1576208,
+          1576208,
+          1576208
+        ],
+        "latency_ns": 228066.5,
+        "delta_vs_joint_ns": 2922.5,
+        "cost_ratio_vs_joint_1000": 1.043135818245151
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1969424,
+          1969424,
+          1969424,
+          1969424,
+          1969424
+        ],
+        "latency_ns": 223560.5,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "P": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1969424,
+          1969424,
+          1969424,
+          1969424,
+          1969424
+        ],
+        "latency_ns": 225205.0,
+        "delta_vs_joint_ns": 1644.5,
+        "cost_ratio_vs_joint_1000": 0.9612069138948459
+      }
+    }
+  },
+  "bert-ffn-s128": {
+    "processes": 5,
+    "backend": "cuda",
+    "device_kind": "NVIDIA GeForce RTX 5090",
+    "joint_alias_floor_ns": 1256.1,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          2886416,
+          2886416,
+          2886416,
+          2886416,
+          2886416
+        ],
+        "latency_ns": 201295.0,
+        "delta_vs_joint_ns": -6663.0,
+        "cost_ratio_vs_joint_1000": 0.8272349504701705
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          2886928,
+          2886928,
+          2886928,
+          2886928,
+          2886928
+        ],
+        "latency_ns": 209793.5,
+        "delta_vs_joint_ns": 2010.0,
+        "cost_ratio_vs_joint_1000": 0.9375715031257466
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          3673360,
+          3673360,
+          3673360,
+          3673360,
+          3673360
+        ],
+        "latency_ns": 206142.0,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "P": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          3673360,
+          3673360,
+          3673360,
+          3673360,
+          3673360
+        ],
+        "latency_ns": 209641.0,
+        "delta_vs_joint_ns": 3216.5,
+        "cost_ratio_vs_joint_1000": 0.9712323571174759
+      }
+    }
+  },
+  "bert-attention-s16": {
+    "processes": 5,
+    "backend": "cuda",
+    "device_kind": "NVIDIA GeForce RTX 5090",
+    "joint_alias_floor_ns": 1848.45,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          625424,
+          625424,
+          625424,
+          625424,
+          625424
+        ],
+        "latency_ns": 181922.0,
+        "delta_vs_joint_ns": -25662.0,
+        "cost_ratio_vs_joint_1000": 0.900604156018992
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          887568,
+          887568,
+          887568,
+          887568,
+          887568
+        ],
+        "latency_ns": 216742.5,
+        "delta_vs_joint_ns": 6936.0,
+        "cost_ratio_vs_joint_1000": 1.1062763689852047
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          691264,
+          691264,
+          691264,
+          691264,
+          691264
+        ],
+        "latency_ns": 208746.5,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          758032,
+          758032,
+          758032,
+          758032,
+          758032
+        ],
+        "latency_ns": 213935.5,
+        "delta_vs_joint_ns": -1055.5,
+        "cost_ratio_vs_joint_1000": 0.9857535068578074
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          691264,
+          691264,
+          691264,
+          691264,
+          691264
+        ],
+        "latency_ns": 217755.5,
+        "delta_vs_joint_ns": 6924.0,
+        "cost_ratio_vs_joint_1000": 1.0518872879510395
+      }
+    }
+  },
+  "bert-attention-s64": {
+    "processes": 5,
+    "backend": "cuda",
+    "device_kind": "NVIDIA GeForce RTX 5090",
+    "joint_alias_floor_ns": 416.95,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1575696,
+          1575696,
+          1575696,
+          1575696,
+          1575696
+        ],
+        "latency_ns": 218964.5,
+        "delta_vs_joint_ns": -24226.0,
+        "cost_ratio_vs_joint_1000": 0.9078851115636923
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1641232,
+          1641232,
+          1641232,
+          1641232,
+          1641232
+        ],
+        "latency_ns": 253492.0,
+        "delta_vs_joint_ns": 7598.0,
+        "cost_ratio_vs_joint_1000": 1.2517795935547895
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1969216,
+          1969216,
+          1969216,
+          1969216,
+          1969216
+        ],
+        "latency_ns": 246200.0,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1642768,
+          1642768,
+          1642768,
+          1642768,
+          1642768
+        ],
+        "latency_ns": 250003.0,
+        "delta_vs_joint_ns": 3281.5,
+        "cost_ratio_vs_joint_1000": 0.9284271694593225
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1969216,
+          1969216,
+          1969216,
+          1969216,
+          1969216
+        ],
+        "latency_ns": 255368.0,
+        "delta_vs_joint_ns": 8082.0,
+        "cost_ratio_vs_joint_1000": 1.0599964729923343
+      }
+    }
+  },
+  "bert-attention-s128": {
+    "processes": 5,
+    "backend": "cuda",
+    "device_kind": "NVIDIA GeForce RTX 5090",
+    "joint_alias_floor_ns": 1045.85,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          2886416,
+          2886416,
+          2886416,
+          2886416,
+          2886416
+        ],
+        "latency_ns": 193641.5,
+        "delta_vs_joint_ns": -24732.5,
+        "cost_ratio_vs_joint_1000": 0.9186252066248425
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          2886416,
+          2886416,
+          2886416,
+          2886416,
+          2886416
+        ],
+        "latency_ns": 226876.5,
+        "delta_vs_joint_ns": 8034.0,
+        "cost_ratio_vs_joint_1000": 1.1684790918698822
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          3673152,
+          3673152,
+          3673152,
+          3673152,
+          3673152
+        ],
+        "latency_ns": 218842.5,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          2887952,
+          2887952,
+          2887952,
+          2887952,
+          2887952
+        ],
+        "latency_ns": 221671.5,
+        "delta_vs_joint_ns": 1988.5,
+        "cost_ratio_vs_joint_1000": 0.9088993693985242
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          3673152,
+          3673152,
+          3673152,
+          3673152,
+          3673152
+        ],
+        "latency_ns": 227793.0,
+        "delta_vs_joint_ns": 8083.5,
+        "cost_ratio_vs_joint_1000": 0.9779874460926854
+      }
+    }
+  },
+  "resnet18-b1": {
+    "processes": 5,
+    "backend": "cuda",
+    "device_kind": "NVIDIA GeForce RTX 5090",
+    "joint_alias_floor_ns": 5380.85,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          9843472,
+          9843472,
+          9843472,
+          9843472,
+          9843472
+        ],
+        "latency_ns": 1542129.5,
+        "delta_vs_joint_ns": -3663.0,
+        "cost_ratio_vs_joint_1000": 0.9985659552164831
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          9843984,
+          9843984,
+          9843984,
+          9843984,
+          9843984
+        ],
+        "latency_ns": 1543806.5,
+        "delta_vs_joint_ns": 2921.0,
+        "cost_ratio_vs_joint_1000": 1.0478200682381027
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          9843984,
+          9843984,
+          9843984,
+          9843984,
+          9843984
+        ],
+        "latency_ns": 1544484.5,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "P": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          9843984,
+          9843984,
+          9843984,
+          9843984,
+          9843984
+        ],
+        "latency_ns": 1539978.0,
+        "delta_vs_joint_ns": -508.0,
+        "cost_ratio_vs_joint_1000": 1.0294612053948415
+      }
+    }
+  }
+}

@@ -22,4 +22,6 @@ The full BERT eight-site request passed all 15 processes. Paired grouping saved 
 
 ## Optional GPU test
 
+The matched CUDA and second-host CPU experiments are complete. See [ISPASS-XB-01](ispass2027-cross-backend.md) for the larger run and the trace results.
+
 Use one allocated GPU for the same BERT request and two synthetic contrasts from the CPU study. Keep inputs resident and return the same prediction and exact counts in every compared variant. Measure synchronized call cost in unprofiled runs. Capture optimized HLO, a short CUDA trace, and attributable observer launch counts separately. Collect hardware DRAM bytes when the environment exposes these counters. Distinguish planned temporary allocation from physical traffic. Compare schedules within each backend and report the same result when ordering changes or remains the same. This tests whether changes in observer materialization survive GPU lowering. The CPU task-cap and affinity results answer their own backend-specific question.

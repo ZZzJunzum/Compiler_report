@@ -24,7 +24,7 @@
 
 [IEEE 匿名稿](output/pdf/FusionScope-ISPASS.pdf) · [同模块 XLA 干预和实验状态](docs/experiments/ispass2027-partition.md) · [留出模型与输入哈希](docs/experiments/ispass2027-holdout.json)
 
-先在同一个编译模块里单独调整两路统计 fusion 的任务数，再检验一条基于任务粒度的编译规则。ResNet-18 和 BERT-Tiny 用于开发。ConvNeXt-Tiny 和 MobileNetV3-Small 用于独立验证。
+先在同一个编译模块里单独调整两路统计 fusion 的任务数，再检验一条基于任务粒度的编译规则。ResNet-18 和 BERT-Tiny 用于开发。ConvNeXt-Tiny 和 MobileNetV3-Small 用于独立验证。 Linux 双 CPU 和 RTX 5090 的同输入实验见[跨后端实验记录](docs/experiments/ispass2027-cross-backend.md)。
 
 ## 复现
 

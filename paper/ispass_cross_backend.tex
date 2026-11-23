@@ -1,0 +1,24 @@
+\section{Matched schedules across backends}
+We compare the same programs and inputs on both Linux CPUs and an RTX 5090. The 11 cases include four synthetic graphs and full BERT-Tiny and ResNet-18 requests. BERT observes two feed-forward expansions or eight attention projections at each of three sequence lengths. We add pairwise grouping (\(G\)), which computes disjoint pairs of counts in separate variadic reductions. This is a source schedule that XLA can combine during lowering. The CPU task cap is a separate intervention.
+
+Each condition uses five fresh processes with 20 warm-up and 50 shuffled measured rounds. Each CPU run allows four physical cores. We keep data resident and wait for every output after dispatch. Highest FP32 matmul precision is enabled. Each backend verifies integer outputs against counts computed on its own diagnostic activations. Main outputs also agree with the source framework references for pretrained models. Every variant passed. We compute paired median differences and use the 95th percentile of three absolute median paired differences between same-executable aliases as an empirical floor.
+
+\begin{table}[t]
+\caption{Paired grouping (\(G\)) minus joint (\(J\)) on eight-site workloads in \(\mu\)s. Each cell gives the paired latency difference and its same-executable floor. Negative values favor grouping.}
+\label{tab:matched-grouping}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Graph & AMD CPU & Intel CPU & RTX 5090\\\midrule
+Independent & $-17.20/1.03$ & $-14.35/10.15$ & $+1.81/0.62$\\
+Clipped & $-39.00/0.76$ & $-28.71/16.51$ & $+0.81/0.16$\\
+Residual & $-24.86/1.33$ & $+263.77/29.75$ & $-1.46/1.26$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Grouping wins on both CPUs for two large independent producer graphs and loses on the GPU for both (Table~\ref{tab:matched-grouping}). The clipped and residual graphs share the \(1536\times640\) shape and seeds. Their different producer and readout structures give different schedule orderings even across the two CPUs. BERT FFN favors joint over separate at all three lengths on both CPUs and on the GPU. The resolved GPU savings are 1.44--2.92\us{}, against 6.92--143.13\us{} on the CPUs. ResNet-18 batch one shows an unresolved joint versus separate difference on all three devices.
+
+\paragraph{What the GPU actually executes.}
+An independent Nsight Systems profile records ten synchronized requests per schedule. Each large independent graph uses one kernel per request for all three counting schedules. On the \(1024\times768\) case, planned temporary storage for separate and joint counting is 24.1\,MiB and 64 bytes on both CPUs, and 72 and 320 bytes on CUDA. The different lowerings leave a different opportunity for joint counting.
+
+On BERT attention at 64 tokens, the CUDA graph contains 32 kernel executions for the main-only request, 40 for separate, 33 for joint and 34 for paired grouping. Joint saves 7.60\us{} over separate in the unprofiled runs. Grouping adds 3.28\us{} to joint while reducing planned temporary storage from 1.97 to 1.64 million bytes. These comparisons show where source grouping changes the executed kernel count and where the compiler already consolidates the work. Hardware DRAM counters were unavailable on this GPU. We report XLA's planned temporary storage and the observed kernel activity separately.

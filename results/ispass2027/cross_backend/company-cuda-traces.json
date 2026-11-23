@@ -1,0 +1,571 @@
+{
+  "nsight_systems": "2025.5.2",
+  "nsight_compute": "2025.4.0",
+  "cases": {
+    "independent-1024x768-k8": {
+      "G": {
+        "session": "ispass-company-20261123-cuda-v3",
+        "requests": 10,
+        "kernel_launches": 10,
+        "kernel_launches_per_request": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 6902.5,
+        "kernel_names": {
+          "input_multiply_reduce_fusion": 10
+        }
+      },
+      "J": {
+        "session": "ispass-company-20261123-cuda-v3",
+        "requests": 10,
+        "kernel_launches": 10,
+        "kernel_launches_per_request": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 6524.8,
+        "kernel_names": {
+          "input_multiply_reduce_fusion": 10
+        }
+      },
+      "S": {
+        "session": "ispass-company-20261123-cuda-v3",
+        "requests": 10,
+        "kernel_launches": 10,
+        "kernel_launches_per_request": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 6880.1,
+        "kernel_names": {
+          "input_multiply_reduce_fusion": 10
+        }
+      },
+      "V0": {
+        "session": "ispass-company-20261123-cuda-v3",
+        "requests": 10,
+        "kernel_launches": 10,
+        "kernel_launches_per_request": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 4448.0,
+        "kernel_names": {
+          "loop_multiply_fusion": 10
+        }
+      }
+    },
+    "independent-64x128-k2": {
+      "G": {
+        "session": "ispass-company-20261123-cuda-v3",
+        "requests": 10,
+        "kernel_launches": 10,
+        "kernel_launches_per_request": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 950.4,
+        "kernel_names": {
+          "input_multiply_reduce_fusion": 10
+        }
+      },
+      "J": {
+        "session": "ispass-company-20261123-cuda-v3",
+        "requests": 10,
+        "kernel_launches": 10,
+        "kernel_launches_per_request": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 944.0,
+        "kernel_names": {
+          "input_multiply_reduce_fusion": 10
+        }
+      },
+      "S": {
+        "session": "ispass-company-20261123-cuda-v3",
+        "requests": 10,
+        "kernel_launches": 10,
+        "kernel_launches_per_request": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 950.5,
+        "kernel_names": {
+          "input_multiply_reduce_fusion": 10
+        }
+      },
+      "V0": {
+        "session": "ispass-company-20261123-cuda-v3",
+        "requests": 10,
+        "kernel_launches": 10,
+        "kernel_launches_per_request": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 902.4,
+        "kernel_names": {
+          "loop_multiply_fusion": 10
+        }
+      }
+    },
+    "independent-clipped-1536x640-k8": {
+      "G": {
+        "session": "ispass-company-20261123-cuda-v3",
+        "requests": 10,
+        "kernel_launches": 10,
+        "kernel_launches_per_request": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 7660.9,
+        "kernel_names": {
+          "input_multiply_reduce_fusion": 10
+        }
+      },
+      "J": {
+        "session": "ispass-company-20261123-cuda-v3",
+        "requests": 10,
+        "kernel_launches": 10,
+        "kernel_launches_per_request": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 7593.6,
+        "kernel_names": {
+          "input_multiply_reduce_fusion": 10
+        }
+      },
+      "S": {
+        "session": "ispass-company-20261123-cuda-v3",
+        "requests": 10,
+        "kernel_launches": 10,
+        "kernel_launches_per_request": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 7718.4,
+        "kernel_names": {
+          "input_multiply_reduce_fusion": 10
+        }
+      },
+      "V0": {
+        "session": "ispass-company-20261123-cuda-v3",
+        "requests": 10,
+        "kernel_launches": 10,
+        "kernel_launches_per_request": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 4588.8,
+        "kernel_names": {
+          "loop_multiply_fusion": 10
+        }
+      }
+    },
+    "bert-attention-s64": {
+      "G": {
+        "session": "ispass-company-20261123-cuda-node-profile",
+        "requests": 10,
+        "kernel_launches": 340,
+        "kernel_launches_per_request": [
+          34,
+          34,
+          34,
+          34,
+          34,
+          34,
+          34,
+          34,
+          34,
+          34
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 110212.0,
+        "kernel_names": {
+          "loop_add_fusion": 10,
+          "fusion_202": 10,
+          "wrapped_concatenate": 20,
+          "Kernel2": 80,
+          "loop_transpose_fusion_7": 20,
+          "loop_transpose_fusion_5": 20,
+          "loop_transpose_fusion_6": 20,
+          "magma_sgemmEx_kernel": 40,
+          "triton_softmax_24": 20,
+          "loop_transpose_fusion_1": 20,
+          "input_reduce_fusion": 20,
+          "fusion_199": 40,
+          "loop_multiply_fusion_1": 20
+        }
+      },
+      "J": {
+        "session": "ispass-company-20261123-cuda-node-profile",
+        "requests": 10,
+        "kernel_launches": 330,
+        "kernel_launches_per_request": [
+          33,
+          33,
+          33,
+          33,
+          33,
+          33,
+          33,
+          33,
+          33,
+          33
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 109271.2,
+        "kernel_names": {
+          "loop_add_fusion": 10,
+          "fusion_202": 10,
+          "wrapped_concatenate": 20,
+          "Kernel2": 80,
+          "loop_transpose_fusion_7": 20,
+          "loop_transpose_fusion_6": 20,
+          "magma_sgemmEx_kernel": 40,
+          "triton_softmax_24": 20,
+          "loop_transpose_fusion_5": 20,
+          "loop_transpose_fusion_1": 20,
+          "fusion_199": 40,
+          "loop_multiply_fusion_1": 20,
+          "input_reduce_fusion": 10
+        }
+      },
+      "S": {
+        "session": "ispass-company-20261123-cuda-node-profile",
+        "requests": 10,
+        "kernel_launches": 400,
+        "kernel_launches_per_request": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 114544.7,
+        "kernel_names": {
+          "loop_add_fusion": 10,
+          "fusion_200": 10,
+          "wrapped_concatenate": 20,
+          "Kernel2": 80,
+          "input_reduce_fusion_4": 20,
+          "input_reduce_fusion_5": 20,
+          "input_reduce_fusion_3": 20,
+          "loop_transpose_fusion_7": 20,
+          "loop_transpose_fusion_5": 20,
+          "loop_transpose_fusion_6": 20,
+          "magma_sgemmEx_kernel": 40,
+          "triton_softmax_24": 20,
+          "loop_transpose_fusion_1": 20,
+          "fusion_197": 40,
+          "input_reduce_fusion_7": 20,
+          "loop_multiply_fusion_1": 20
+        }
+      },
+      "V0": {
+        "session": "ispass-company-20261123-cuda-node-profile",
+        "requests": 10,
+        "kernel_launches": 320,
+        "kernel_launches_per_request": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 107978.3,
+        "kernel_names": {
+          "loop_add_fusion": 10,
+          "fusion_192": 10,
+          "wrapped_concatenate": 20,
+          "Kernel2": 80,
+          "loop_transpose_fusion_7": 20,
+          "loop_transpose_fusion_6": 20,
+          "magma_sgemmEx_kernel": 40,
+          "triton_softmax_24": 20,
+          "loop_transpose_fusion_5": 20,
+          "loop_transpose_fusion_1": 20,
+          "fusion_189": 40,
+          "loop_multiply_fusion_1": 20
+        }
+      }
+    },
+    "resnet18-b1": {
+      "J": {
+        "session": "ispass-company-20261123-cuda-node-profile",
+        "requests": 10,
+        "kernel_launches": 600,
+        "kernel_launches_per_request": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 1312807.0,
+        "kernel_names": {
+          "wrapped_transpose": 10,
+          "convolve_common_engine_float_NHWC": 200,
+          "loop_reduce_window_fusion": 10,
+          "wrapped_transpose_1": 40,
+          "loop_maximum_fusion": 20,
+          "input_maximum_reduce_fusion": 10,
+          "loop_maximum_fusion_2": 10,
+          "wrapped_transpose_5": 10,
+          "loop_maximum_fusion_3": 20,
+          "wrapped_transpose_6": 30,
+          "wrapped_transpose_7": 10,
+          "loop_maximum_fusion_4": 10,
+          "loop_maximum_fusion_6": 10,
+          "wrapped_transpose_10": 10,
+          "loop_maximum_fusion_7": 20,
+          "wrapped_transpose_11": 30,
+          "wrapped_transpose_12": 10,
+          "loop_maximum_fusion_8": 10,
+          "loop_maximum_fusion_10": 10,
+          "wrapped_transpose_15": 10,
+          "loop_maximum_fusion_11": 20,
+          "wrapped_transpose_16": 30,
+          "wrapped_transpose_17": 10,
+          "loop_maximum_fusion_12": 10,
+          "input_reduce_fusion": 10,
+          "loop_multiply_fusion": 10,
+          "input_reduce_fusion_1": 10,
+          "wrapped_add": 10
+        }
+      },
+      "S": {
+        "session": "ispass-company-20261123-cuda-node-profile",
+        "requests": 10,
+        "kernel_launches": 600,
+        "kernel_launches_per_request": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 1312880.4,
+        "kernel_names": {
+          "wrapped_transpose": 10,
+          "convolve_common_engine_float_NHWC": 200,
+          "loop_reduce_window_fusion": 10,
+          "wrapped_transpose_1": 40,
+          "input_maximum_reduce_fusion_1": 10,
+          "input_maximum_reduce_fusion": 10,
+          "loop_maximum_fusion": 10,
+          "loop_maximum_fusion_1": 10,
+          "wrapped_transpose_5": 10,
+          "loop_maximum_fusion_2": 20,
+          "wrapped_transpose_6": 30,
+          "wrapped_transpose_7": 10,
+          "loop_maximum_fusion_3": 10,
+          "loop_maximum_fusion_5": 10,
+          "wrapped_transpose_10": 10,
+          "loop_maximum_fusion_6": 20,
+          "wrapped_transpose_11": 30,
+          "wrapped_transpose_12": 10,
+          "loop_maximum_fusion_7": 10,
+          "loop_maximum_fusion_9": 10,
+          "wrapped_transpose_15": 10,
+          "loop_maximum_fusion_10": 20,
+          "wrapped_transpose_16": 30,
+          "wrapped_transpose_17": 10,
+          "loop_maximum_fusion_11": 10,
+          "input_reduce_fusion": 10,
+          "loop_multiply_fusion": 10,
+          "input_reduce_fusion_1": 10,
+          "wrapped_add": 10
+        }
+      },
+      "V0": {
+        "session": "ispass-company-20261123-cuda-node-profile",
+        "requests": 10,
+        "kernel_launches": 600,
+        "kernel_launches_per_request": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "unattributed_kernel_count": 0,
+        "gpu_kernel_busy_ns_per_request": 1312515.8,
+        "kernel_names": {
+          "wrapped_transpose": 10,
+          "convolve_common_engine_float_NHWC": 200,
+          "loop_reduce_window_fusion": 10,
+          "wrapped_transpose_1": 40,
+          "loop_maximum_fusion": 20,
+          "loop_maximum_fusion_1": 20,
+          "wrapped_transpose_5": 10,
+          "loop_maximum_fusion_4": 20,
+          "wrapped_transpose_6": 30,
+          "wrapped_transpose_7": 10,
+          "loop_maximum_fusion_5": 10,
+          "loop_maximum_fusion_7": 10,
+          "wrapped_transpose_10": 10,
+          "loop_maximum_fusion_8": 20,
+          "wrapped_transpose_11": 30,
+          "wrapped_transpose_12": 10,
+          "loop_maximum_fusion_9": 10,
+          "loop_maximum_fusion_11": 10,
+          "wrapped_transpose_15": 10,
+          "loop_maximum_fusion_12": 20,
+          "wrapped_transpose_16": 30,
+          "wrapped_transpose_17": 10,
+          "loop_maximum_fusion_13": 10,
+          "input_reduce_fusion": 10,
+          "loop_multiply_fusion": 10,
+          "input_reduce_fusion_1": 10,
+          "wrapped_add": 10
+        }
+      }
+    }
+  },
+  "dram_counter_attempts": {
+    "bert-attention-s64/J": "ERR_NVGPUCTRPERM",
+    "bert-attention-s64/S": "ERR_NVGPUCTRPERM",
+    "independent-1024x768-k8/J": "ERR_NVGPUCTRPERM",
+    "independent-1024x768-k8/S": "ERR_NVGPUCTRPERM"
+  }
+}

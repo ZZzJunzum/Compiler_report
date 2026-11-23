@@ -1,0 +1,764 @@
+{
+  "independent-64x128-k2": {
+    "processes": 5,
+    "backend": "cpu",
+    "device_kind": "cpu",
+    "joint_alias_floor_ns": 631.15,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "latency_ns": 14772.5,
+        "delta_vs_joint_ns": -16345.5,
+        "cost_ratio_vs_joint_1000": 0.6633296258488168
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          66560,
+          66560,
+          66560,
+          66560,
+          66560
+        ],
+        "latency_ns": 29544.5,
+        "delta_vs_joint_ns": -1037.0,
+        "cost_ratio_vs_joint_1000": 0.9418172069082142
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "latency_ns": 30590.5,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "latency_ns": 30412.5,
+        "delta_vs_joint_ns": -238.0,
+        "cost_ratio_vs_joint_1000": 0.9823975575822915
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          2064,
+          2064,
+          2064,
+          2064,
+          2064
+        ],
+        "latency_ns": 32420.5,
+        "delta_vs_joint_ns": 1834.0,
+        "cost_ratio_vs_joint_1000": 1.076916624840352
+      }
+    }
+  },
+  "independent-1024x768-k8": {
+    "processes": 5,
+    "backend": "cpu",
+    "device_kind": "cpu",
+    "joint_alias_floor_ns": 10152.1,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "latency_ns": 213542.5,
+        "delta_vs_joint_ns": -258068.5,
+        "cost_ratio_vs_joint_1000": 0.49586649579237946
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          25264128,
+          25264128,
+          25264128,
+          25264128,
+          25264128
+        ],
+        "latency_ns": 1485860.5,
+        "delta_vs_joint_ns": 1014249.5,
+        "cost_ratio_vs_joint_1000": 2.871280805069042
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "latency_ns": 471611.0,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          208,
+          208,
+          208,
+          208,
+          208
+        ],
+        "latency_ns": 458855.0,
+        "delta_vs_joint_ns": -14345.5,
+        "cost_ratio_vs_joint_1000": 0.9578597213973074
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          786496,
+          786496,
+          786496,
+          786496,
+          786496
+        ],
+        "latency_ns": 620444.5,
+        "delta_vs_joint_ns": 162731.5,
+        "cost_ratio_vs_joint_1000": 1.3081512831867557
+      }
+    }
+  },
+  "independent-clipped-1536x640-k8": {
+    "processes": 5,
+    "backend": "cpu",
+    "device_kind": "cpu",
+    "joint_alias_floor_ns": 16514.5,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "latency_ns": 309092.0,
+        "delta_vs_joint_ns": -371836.0,
+        "cost_ratio_vs_joint_1000": 0.4833728890822188
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          31580160,
+          31580160,
+          31580160,
+          31580160,
+          31580160
+        ],
+        "latency_ns": 2819378.0,
+        "delta_vs_joint_ns": 2121537.5,
+        "cost_ratio_vs_joint_1000": 3.894190237646461
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "latency_ns": 697840.5,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          208,
+          208,
+          208,
+          208,
+          208
+        ],
+        "latency_ns": 673483.5,
+        "delta_vs_joint_ns": -28709.5,
+        "cost_ratio_vs_joint_1000": 0.9454484288611529
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          983104,
+          983104,
+          983104,
+          983104,
+          983104
+        ],
+        "latency_ns": 991684.0,
+        "delta_vs_joint_ns": 282817.5,
+        "cost_ratio_vs_joint_1000": 1.390254505977726
+      }
+    }
+  },
+  "residual-heldout-1536x640-k8": {
+    "processes": 5,
+    "backend": "cpu",
+    "device_kind": "cpu",
+    "joint_alias_floor_ns": 29753.35,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "latency_ns": 580284.0,
+        "delta_vs_joint_ns": -627266.0,
+        "cost_ratio_vs_joint_1000": 0.49988874223103696
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          31580160,
+          31580160,
+          31580160,
+          31580160,
+          31580160
+        ],
+        "latency_ns": 3065049.0,
+        "delta_vs_joint_ns": 1882550.0,
+        "cost_ratio_vs_joint_1000": 2.491952968488024
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "latency_ns": 1198898.5,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          208,
+          208,
+          208,
+          208,
+          208
+        ],
+        "latency_ns": 1438210.5,
+        "delta_vs_joint_ns": 263775.0,
+        "cost_ratio_vs_joint_1000": 1.2176104236358007
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          983104,
+          983104,
+          983104,
+          983104,
+          983104
+        ],
+        "latency_ns": 1322879.5,
+        "delta_vs_joint_ns": 90344.0,
+        "cost_ratio_vs_joint_1000": 1.0954463101225853
+      }
+    }
+  },
+  "bert-ffn-s16": {
+    "processes": 5,
+    "backend": "cpu",
+    "device_kind": "cpu",
+    "joint_alias_floor_ns": 4229.45,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          295424,
+          295424,
+          295424,
+          295424,
+          295424
+        ],
+        "latency_ns": 766979.0,
+        "delta_vs_joint_ns": -1297.5,
+        "cost_ratio_vs_joint_1000": 1.0107231908201708
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          426240,
+          426240,
+          426240,
+          426240,
+          426240
+        ],
+        "latency_ns": 783978.0,
+        "delta_vs_joint_ns": 28898.5,
+        "cost_ratio_vs_joint_1000": 1.0111237179980457
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          426512,
+          426512,
+          426512,
+          426512,
+          426512
+        ],
+        "latency_ns": 753487.0,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "P": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          557056,
+          557056,
+          557056,
+          557056,
+          557056
+        ],
+        "latency_ns": 784197.5,
+        "delta_vs_joint_ns": 21076.5,
+        "cost_ratio_vs_joint_1000": 1.023246132307971
+      }
+    }
+  },
+  "bert-ffn-s64": {
+    "processes": 5,
+    "backend": "cpu",
+    "device_kind": "cpu",
+    "joint_alias_floor_ns": 97569.1,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1181696,
+          1181696,
+          1181696,
+          1181696,
+          1181696
+        ],
+        "latency_ns": 2519133.0,
+        "delta_vs_joint_ns": 41296.5,
+        "cost_ratio_vs_joint_1000": 1.018375262225149
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1703936,
+          1703936,
+          1703936,
+          1703936,
+          1703936
+        ],
+        "latency_ns": 2574024.0,
+        "delta_vs_joint_ns": 115223.0,
+        "cost_ratio_vs_joint_1000": 1.0439060300394762
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1574928,
+          1574928,
+          1574928,
+          1574928,
+          1574928
+        ],
+        "latency_ns": 2394160.0,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "P": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          2097152,
+          2097152,
+          2097152,
+          2097152,
+          2097152
+        ],
+        "latency_ns": 2545031.5,
+        "delta_vs_joint_ns": 142243.0,
+        "cost_ratio_vs_joint_1000": 1.0535168124646979
+      }
+    }
+  },
+  "bert-ffn-s128": {
+    "processes": 5,
+    "backend": "cpu",
+    "device_kind": "cpu",
+    "joint_alias_floor_ns": 48773.45,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          2363392,
+          2363392,
+          2363392,
+          2363392,
+          2363392
+        ],
+        "latency_ns": 4437052.0,
+        "delta_vs_joint_ns": 4324.0,
+        "cost_ratio_vs_joint_1000": 0.9942340926561778
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          3409920,
+          3409920,
+          3409920,
+          3409920,
+          3409920
+        ],
+        "latency_ns": 4386521.0,
+        "delta_vs_joint_ns": 143135.0,
+        "cost_ratio_vs_joint_1000": 1.033119209279963
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          3411984,
+          3411984,
+          3411984,
+          3411984,
+          3411984
+        ],
+        "latency_ns": 4354822.0,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "P": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          4456448,
+          4456448,
+          4456448,
+          4456448,
+          4456448
+        ],
+        "latency_ns": 4455274.0,
+        "delta_vs_joint_ns": 77545.0,
+        "cost_ratio_vs_joint_1000": 1.0200192483891375
+      }
+    }
+  },
+  "bert-attention-s16": {
+    "processes": 5,
+    "backend": "cpu",
+    "device_kind": "cpu",
+    "joint_alias_floor_ns": 4343.2,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          295424,
+          295424,
+          295424,
+          295424,
+          295424
+        ],
+        "latency_ns": 739460.0,
+        "delta_vs_joint_ns": -49271.0,
+        "cost_ratio_vs_joint_1000": 0.9355025530377972
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          295424,
+          295424,
+          295424,
+          295424,
+          295424
+        ],
+        "latency_ns": 782797.5,
+        "delta_vs_joint_ns": 1002.5,
+        "cost_ratio_vs_joint_1000": 1.0176718362311357
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          426048,
+          426048,
+          426048,
+          426048,
+          426048
+        ],
+        "latency_ns": 788731.0,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          295632,
+          295632,
+          295632,
+          295632,
+          295632
+        ],
+        "latency_ns": 788778.5,
+        "delta_vs_joint_ns": 11947.0,
+        "cost_ratio_vs_joint_1000": 1.0075836837333982
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          426048,
+          426048,
+          426048,
+          426048,
+          426048
+        ],
+        "latency_ns": 791081.0,
+        "delta_vs_joint_ns": 15089.5,
+        "cost_ratio_vs_joint_1000": 1.0434236766915719
+      }
+    }
+  },
+  "bert-attention-s64": {
+    "processes": 5,
+    "backend": "cpu",
+    "device_kind": "cpu",
+    "joint_alias_floor_ns": 22999.95,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1181696,
+          1181696,
+          1181696,
+          1181696,
+          1181696
+        ],
+        "latency_ns": 2589234.5,
+        "delta_vs_joint_ns": -50596.0,
+        "cost_ratio_vs_joint_1000": 0.9642228074845118
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1179648,
+          1179648,
+          1179648,
+          1179648,
+          1179648
+        ],
+        "latency_ns": 2768802.5,
+        "delta_vs_joint_ns": 128972.0,
+        "cost_ratio_vs_joint_1000": 1.0361552819979665
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1704000,
+          1704000,
+          1704000,
+          1704000,
+          1704000
+        ],
+        "latency_ns": 2637421.5,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1179856,
+          1179856,
+          1179856,
+          1179856,
+          1179856
+        ],
+        "latency_ns": 2680574.0,
+        "delta_vs_joint_ns": 60662.0,
+        "cost_ratio_vs_joint_1000": 1.0029592560080554
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          1704000,
+          1704000,
+          1704000,
+          1704000,
+          1704000
+        ],
+        "latency_ns": 2678896.0,
+        "delta_vs_joint_ns": 41474.5,
+        "cost_ratio_vs_joint_1000": 1.020656095934184
+      }
+    }
+  },
+  "bert-attention-s128": {
+    "processes": 5,
+    "backend": "cpu",
+    "device_kind": "cpu",
+    "joint_alias_floor_ns": 28806.35,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          2363392,
+          2363392,
+          2363392,
+          2363392,
+          2363392
+        ],
+        "latency_ns": 4219507.0,
+        "delta_vs_joint_ns": -62782.0,
+        "cost_ratio_vs_joint_1000": 0.9866845054201663
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          2363392,
+          2363392,
+          2363392,
+          2363392,
+          2363392
+        ],
+        "latency_ns": 4436240.5,
+        "delta_vs_joint_ns": 121706.0,
+        "cost_ratio_vs_joint_1000": 1.0406162563296377
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          3407936,
+          3407936,
+          3407936,
+          3407936,
+          3407936
+        ],
+        "latency_ns": 4295595.0,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "G": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          2363600,
+          2363600,
+          2363600,
+          2363600,
+          2363600
+        ],
+        "latency_ns": 4283478.0,
+        "delta_vs_joint_ns": -3445.5,
+        "cost_ratio_vs_joint_1000": 1.0075271993276085
+      },
+      "T": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          3407936,
+          3407936,
+          3407936,
+          3407936,
+          3407936
+        ],
+        "latency_ns": 4320241.0,
+        "delta_vs_joint_ns": 51719.5,
+        "cost_ratio_vs_joint_1000": 1.01582205310867
+      }
+    }
+  },
+  "resnet18-b1": {
+    "processes": 5,
+    "backend": "cpu",
+    "device_kind": "cpu",
+    "joint_alias_floor_ns": 227750.1,
+    "reference_passed_in": 5,
+    "variants": {
+      "V0": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          4014080,
+          4014080,
+          4014080,
+          4014080,
+          4014080
+        ],
+        "latency_ns": 16580547.0,
+        "delta_vs_joint_ns": -181966.0,
+        "cost_ratio_vs_joint_1000": 0.9870475761163049
+      },
+      "S": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          4014080,
+          4014080,
+          4014080,
+          4014080,
+          4014080
+        ],
+        "latency_ns": 16841452.0,
+        "delta_vs_joint_ns": -18529.5,
+        "cost_ratio_vs_joint_1000": 0.9992982490181554
+      },
+      "J": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          4014096,
+          4014096,
+          4014096,
+          4014096,
+          4014096
+        ],
+        "latency_ns": 16769974.0,
+        "delta_vs_joint_ns": 0.0,
+        "cost_ratio_vs_joint_1000": 1.0
+      },
+      "P": {
+        "valid_processes": 5,
+        "planned_temp_bytes": [
+          4014080,
+          4014080,
+          4014080,
+          4014080,
+          4014080
+        ],
+        "latency_ns": 16717672.5,
+        "delta_vs_joint_ns": -41610.5,
+        "cost_ratio_vs_joint_1000": 0.9970697114336514
+      }
+    }
+  }
+}
