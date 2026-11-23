@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import mean, median, quantiles
 
 
-def load(paths, expected):
+def load(paths, expected, process_count=5):
     groups = defaultdict(dict)
     for path in paths:
         run = json.loads(path.read_text())
@@ -19,8 +19,8 @@ def load(paths, expected):
         if index in groups[key]:
             raise ValueError(f"Duplicate process {index} for {key}")
         groups[key][index] = run
-    if not groups or any(set(processes) != set(range(5)) for processes in groups.values()):
-        raise ValueError("Expected runs from exactly five fresh processes in every cell")
+    if not groups or any(set(processes) != set(range(process_count)) for processes in groups.values()):
+        raise ValueError(f"Expected runs from exactly {process_count} fresh processes in every cell")
     return {key: list(group.values()) for key, group in groups.items()}
 
 
@@ -83,9 +83,10 @@ def main():
     parser.add_argument("lock", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("runs", type=Path, nargs="+")
+    parser.add_argument("--processes", type=int, default=5)
     args = parser.parse_args()
     policy = tuple(json.loads(args.lock.read_text())["policy"])
-    groups = load(args.runs, policy)
+    groups = load(args.runs, policy, args.processes)
     result = report(groups)
     with args.output.open("x", encoding="utf8") as stream:
         json.dump(result, stream, indent=2)

@@ -26,7 +26,7 @@
 \input{paper/partition_numbers.tex}
 
 \newcommand{\PaperAbstract}{
-Returning activation summaries alongside a neural network's main output changes which intermediate tensors XLA materializes and which CPU loops it parallelizes. In an affine chain, computing two row counts jointly eliminates two intermediate masks. Relative to independent counting, it takes 74.47\us{} longer with one allowed logical CPU and saves 23.73\us{} at the host's default affinity. We trace task assignment through the generated code and show that partitioning can either hurt or help an isolated counting kernel at default affinity. A matched split control separates task assignment from executable boundaries. In one case, splitting and disabling assignment makes the program faster overall, even though disabling assignment slows the same split program. On four previously unseen graph structures, a fixed scoped decision rule increases total cost by 17.1\% at 1,000 calls with cold builds. These results establish when an isolated observer can mislead a compiler decision for a program with a downstream output.
+Returning activation summaries alongside a neural network's main output changes which intermediate tensors XLA materializes and which CPU loops it parallelizes. In an affine chain, computing two row counts jointly eliminates two intermediate masks. Relative to independent counting, it takes 74.47\us{} longer with one allowed logical CPU and saves 23.73\us{} at the host's default affinity. We trace task assignment through the generated code and show that partitioning can either hurt or help an isolated counting kernel at default affinity. A matched split control separates task assignment from executable boundaries. In one case, splitting and disabling assignment makes the program faster overall, even though disabling assignment slows the same split program. On four previously unseen graph structures, a fixed scoped decision rule increases total cost by 17.1\% at 1,000 calls with cold builds. \ifdefined\ISPASSReview A per-fusion intervention then preserves the executable boundary in real model fragments. Its frozen rule misses the performance target on both held-out model families. Full BERT requests and runtime traces show why joint counting can already leave little room for further scheduling improvements. \else These results establish when an isolated observer can mislead a compiler decision for a program with a downstream output. \fi
 }
 \begin{document}
 \ifdefined\ISPASSReview
@@ -141,8 +141,12 @@ For the scoped rule, \ScopedFaster{} cells run faster than native joint, \Scoped
 
 \input{paper/partition_deployment.tex}
 
+\ifdefined\ISPASSReview
+\input{paper/ispass_full_requests.tex}
+\fi
+
 \section{Scope and conclusion}
-One machine, one default-affinity environment and four held-out structures establish a boundary for this case study. A restricted affinity can reverse joint versus separate counting. Small partitioned observers can still regress under the default affinity, and large observers can need their parallel path. On the same graph a source rewrite can both save end-to-end time and remove useful parallelism. Output cardinality exposes the partition opportunity. Workload, available resources and the cost of the real readout determine its value. At 1,000 calls with cold builds, the held-out results favor native joint counting. A per-fusion compiler patch evaluated on independent models and machines would be a further method result.
+\ifdefined\ISPASSReview The study covers two CPU hosts, with the controlled BERT and ResNet requests and the independent task-cap panel measured on the AMD host. \else One machine, one default-affinity environment and four held-out structures establish a boundary for this case study. \fi A restricted affinity can reverse joint versus separate counting. Small partitioned observers can still regress under the default affinity, and large observers can need their parallel path. On the same graph a source rewrite can both save end-to-end time and remove useful parallelism. Output cardinality exposes the partition opportunity. Workload, available resources and the cost of the real readout determine its value. At 1,000 calls with cold builds, the held-out results favor native joint counting. \ifdefined\ISPASSReview The per-fusion intervention and its negative holdout locate the limit of this task-count optimization. \else A per-fusion compiler patch evaluated on independent models and machines would be a further method result. \fi
 
 \appendix
 \section{Other evidence and artifact}

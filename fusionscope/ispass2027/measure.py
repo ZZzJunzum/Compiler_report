@@ -90,7 +90,15 @@ def run(options):
     affinity = psutil_process.cpu_affinity() if hasattr(psutil_process, "cpu_affinity") else None
 
     if options.fixture:
-        if options.model == "bert":
+        if options.model == "bert-request":
+            from fusionscope.ispass2027.request import fixture, program
+            arguments, reference = fixture(options.fixture)
+            make_program = program
+        elif options.model == "resnet18-request":
+            from fusionscope.ispass2027.vision_request import fixture, program
+            arguments, reference = fixture(options.fixture)
+            make_program = program
+        elif options.model == "bert":
             from fusionscope.ispass2027.bert_block import fixture, program
             arguments, reference = fixture(options.fixture)
             make_program = program
@@ -157,6 +165,14 @@ def run(options):
         raise ValueError("Compiler artifact capture requires a measurement run")
 
     compile_order = ["J"] if options.probe else ["V0", "S", "J", *override]
+    if options.fixture and options.model.endswith("-request") and not options.probe:
+        compile_order.append("P")
+        if options.model == "resnet18-request":
+            compile_order.append("R")
+    if options.narrow_counts:
+        if options.probe or options.model not in ("bert-request", "resnet18-request") or not options.fixture:
+            raise ValueError("Narrow counts need a full request fixture and a benchmark run")
+        compile_order.append("N")
     if options.global_off:
         compile_order.append("module-off")
     random.Random(519 + options.process_index).shuffle(compile_order)
@@ -256,6 +272,9 @@ def run(options):
 
     rng = random.Random(137 + options.process_index)
     lanes = {**candidates, **{f"J-aa{idx}": candidates["J"] for idx in range(1, 4)}}
+    if options.request_controls:
+        for baseline in ("V0", "S"):
+            lanes.update({f"{baseline}-aa{idx}": candidates[baseline] for idx in range(1, 4)})
     durations = {key: [] for key in lanes}
     for round_index in range(-options.warmup, options.rounds):
         order = list(lanes)
@@ -297,7 +316,7 @@ def main():
     workload = parser.add_mutually_exclusive_group(required=True)
     workload.add_argument("--case")
     workload.add_argument("--fixture", type=Path)
-    parser.add_argument("--model", choices=("resnet18", "bert", "convnext", "mobilenet"), default="resnet18")
+    parser.add_argument("--model", choices=("resnet18", "bert", "bert-request", "resnet18-request", "convnext", "mobilenet"), default="resnet18")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--caps", type=int, nargs="+")
     parser.add_argument("--target")
@@ -305,6 +324,8 @@ def main():
     parser.add_argument("--probe", action="store_true")
     parser.add_argument("--verify-only", action="store_true", help="Check outputs without timing")
     parser.add_argument("--dump-compiler", action="store_true")
+    parser.add_argument("--narrow-counts", action="store_true")
+    parser.add_argument("--request-controls", action="store_true")
     parser.add_argument("--global-off", action="store_true", help="Collect the whole-module pass-off control")
     parser.add_argument("--warmup", type=int, default=4)
     parser.add_argument("--rounds", type=int, default=12)

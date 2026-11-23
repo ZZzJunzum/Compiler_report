@@ -1,0 +1,24 @@
+\section{From individual fusions to full requests}
+We compiled a patched XLA CPU backend that changes the task cap of one identified fusion within a single module. On an AMD Ryzen Threadripper PRO 9975WX, the intervention changed the target LLVM function, its object file and the buffer assignment report for ResNet-18 and BERT-Tiny fragments. The other optimized functions and object files matched. The two-task cap reproduced the native artifacts in these two fragments. This intervention tests partitioning while preserving the executable boundary.
+
+A frozen rule selected the cap from output rows, operand elements and allowed CPUs. We chose its thresholds on a development set of four synthetic controls and two pretrained fragments. The independent panel consists of ConvNeXt-Tiny and MobileNetV3-Small blocks at two batch sizes and under one or four allowed logical CPUs. Each of three sessions used the same frozen rule and inputs. The second session used nine fresh processes per condition with 48 measured rounds. The third session used a different set of physical cores on the same host. At 1,000 calls including the selected build, the rule's total cost exceeded the strongest fixed comparator by 0.90\%, 0.27\% and 0.33\%, respectively. On the original four-CPU panel, choosing the best measured task cap retrospectively from candidates that changed the emitted partition reduced total cost by about 0.9\%. This estimates the observed opportunity in that menu before selection charges.
+
+\begin{table}[t]
+\caption{Full requests on three allowed physical cores. Values are medians of per-process paired latency differences in \(\mu\)s. \(J\) returns joint counts, \(S\) returns independent counts, and \(M\) returns the main result alone. The last column gives the maximum of the repeatability floors across same-executable alias groups.}
+\label{tab:full-requests}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Request & \(J-M\) & \(S-J\) & Floor \\\midrule
+BERT, 16 tokens & 3.43 & 3.19 & 1.03\\
+BERT, 64 tokens & 4.32 & 5.83 & 1.43\\
+BERT, 128 tokens & 4.39 & 13.09 & 1.32\\
+ResNet, batch 1 & 21.50 & 3.86 & 42.75\\
+ResNet, batch 3 & 51.46 & 59.39 & 24.72\\\bottomrule
+\end{tabular}
+\end{table}
+
+We also start BERT-Tiny from token IDs and ResNet-18 from preprocessed images, and time each prediction and any returned counts together. Parameters and inputs are resident on the CPU. The BERT counts summarize positive values in its two feed-forward expansions for each token position. The ResNet counts summarize two preactivations at each spatial location in the first residual block. Main outputs matched the original frameworks up to the stated tolerance. Both counts matched the diagnostic reference exactly on the tested inputs.
+
+Table~\ref{tab:full-requests} shows the replication on an alternate core set. It uses seven fresh processes, 10 warmups and 48 shuffled measured rounds, with identical-executable aliases for all three variants. BERT's joint implementation beats independent counting at all three lengths in both replication sessions, though the magnitude varies. A separate runtime trace of 15 requests at 64 tokens records two independent mask-generation events per request for \(S\) and one joint observer event per request for \(J\). The two exported boolean-conversion results in the separate variant are each \(256 \times 512\) 32-bit masks in optimized HLO. The joint path still allocates more temporary storage than the main-only version. ResNet shows smaller relative differences and greater sensitivity to the session.
+
+We tested narrower integer intermediates on the BERT pilot and a serial cap on the full requests. The former increased latency at all three lengths. The latter yielded no improvement above the empirical floor in a case where it changed the partition. The compiler intervention therefore measures scope, and the complete requests show how little end-to-end opportunity remains for task caps once the runtime already executes a joint observer efficiently.

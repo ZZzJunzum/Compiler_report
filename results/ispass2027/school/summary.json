@@ -1,0 +1,2221 @@
+{
+  "full-requests-v2": {
+    "bert-b4-s128": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 5,
+      "rounds": 36,
+      "latency_median_ns": {
+        "J": 1851550.0,
+        "P": 1863900.0,
+        "S": 1872395.0,
+        "V0": 1842380.0
+      },
+      "delta_vs_main_only_ns": {
+        "J": -3084.5,
+        "P": 24495.0,
+        "S": 34320.0
+      },
+      "delta_vs_joint_ns": {
+        "P": 38165.5,
+        "S": 46434.5
+      },
+      "joint_aa_floor_ns": 5477.625,
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.020325617486897,
+        "S": 1.0218351101392682
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 3411984
+        },
+        "P": {
+          "planned_temp_bytes": 4456448
+        },
+        "S": {
+          "planned_temp_bytes": 3409920
+        },
+        "V0": {
+          "planned_temp_bytes": 2363392
+        }
+      }
+    },
+    "bert-b4-s16": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 5,
+      "rounds": 36,
+      "latency_median_ns": {
+        "J": 273525.5,
+        "P": 294755.5,
+        "S": 300561.0,
+        "V0": 268710.0
+      },
+      "delta_vs_main_only_ns": {
+        "J": 4500.5,
+        "P": 23785.5,
+        "S": 31395.5
+      },
+      "delta_vs_joint_ns": {
+        "P": 20975.0,
+        "S": 28375.5
+      },
+      "joint_aa_floor_ns": 2857.25,
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.043887748991814,
+        "S": 1.0557567558567356
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 426512
+        },
+        "P": {
+          "planned_temp_bytes": 557056
+        },
+        "S": {
+          "planned_temp_bytes": 426240
+        },
+        "V0": {
+          "planned_temp_bytes": 295424
+        }
+      }
+    },
+    "bert-b4-s64": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 5,
+      "rounds": 36,
+      "latency_median_ns": {
+        "J": 1074463.0,
+        "P": 1105903.5,
+        "S": 1115793.0,
+        "V0": 1080172.5
+      },
+      "delta_vs_main_only_ns": {
+        "J": -6344.5,
+        "P": 26950.0,
+        "S": 33020.0
+      },
+      "delta_vs_joint_ns": {
+        "P": 24220.0,
+        "S": 41730.5
+      },
+      "joint_aa_floor_ns": 1702.375,
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.0263149422484525,
+        "S": 1.0303287552154903
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 1574928
+        },
+        "P": {
+          "planned_temp_bytes": 2097152
+        },
+        "S": {
+          "planned_temp_bytes": 1703936
+        },
+        "V0": {
+          "planned_temp_bytes": 1181696
+        }
+      }
+    },
+    "resnet18-b1": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 5,
+      "rounds": 36,
+      "latency_median_ns": {
+        "J": 8073291.0,
+        "P": 8045227.0,
+        "R": 8044976.5,
+        "S": 8033926.0,
+        "V0": 8039051.0
+      },
+      "delta_vs_main_only_ns": {
+        "J": 34240.0,
+        "P": 24069.5,
+        "R": 39000.0,
+        "S": 24384.5
+      },
+      "delta_vs_joint_ns": {
+        "P": -27380.5,
+        "R": -13689.5,
+        "S": -23325.0
+      },
+      "joint_aa_floor_ns": 20231.625,
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 0.9981907772723728,
+        "R": 0.9986852787255048,
+        "S": 0.9974864650016769
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 4014096
+        },
+        "P": {
+          "planned_temp_bytes": 4014080
+        },
+        "R": {
+          "planned_temp_bytes": 4014096
+        },
+        "S": {
+          "planned_temp_bytes": 4014080
+        },
+        "V0": {
+          "planned_temp_bytes": 4014080
+        }
+      }
+    },
+    "resnet18-b3": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 5,
+      "rounds": 36,
+      "latency_median_ns": {
+        "J": 22984216.0,
+        "P": 22970291.0,
+        "R": 23780178.0,
+        "S": 23336452.0,
+        "V0": 25885353.5
+      },
+      "delta_vs_main_only_ns": {
+        "J": -20565.0,
+        "P": -48274.5,
+        "R": 5270.0,
+        "S": -227445.5
+      },
+      "delta_vs_joint_ns": {
+        "P": -13925.0,
+        "R": 25835.0,
+        "S": 48095.0
+      },
+      "joint_aa_floor_ns": 187481.875,
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.0001871257351826,
+        "R": 1.000714031348194,
+        "S": 1.001194863100849
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 12042256
+        },
+        "P": {
+          "planned_temp_bytes": 12042240
+        },
+        "R": {
+          "planned_temp_bytes": 12042256
+        },
+        "S": {
+          "planned_temp_bytes": 12042240
+        },
+        "V0": {
+          "planned_temp_bytes": 12042240
+        }
+      }
+    }
+  },
+  "full-requests-replication": {
+    "bert-b4-s128": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 7,
+      "rounds": 48,
+      "latency_median_ns": {
+        "J": 2077310.5,
+        "P": 2114446.0,
+        "S": 2135921.0,
+        "V0": 2062770.0
+      },
+      "delta_vs_main_only_ns": {
+        "J": 6709.5,
+        "P": 50535.0,
+        "S": 62385.0
+      },
+      "delta_vs_joint_ns": {
+        "P": 37135.5,
+        "S": 58135.0
+      },
+      "aa_floor_ns": {
+        "J": 1683.625,
+        "S": 3062.125,
+        "V0": 2344.375
+      },
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.0193272578016848,
+        "S": 1.0207231155472005
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 3411984
+        },
+        "P": {
+          "planned_temp_bytes": 4456448
+        },
+        "S": {
+          "planned_temp_bytes": 3409920
+        },
+        "V0": {
+          "planned_temp_bytes": 2363392
+        }
+      }
+    },
+    "bert-b4-s16": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 7,
+      "rounds": 48,
+      "latency_median_ns": {
+        "J": 265871.0,
+        "P": 288825.0,
+        "S": 272440.5,
+        "V0": 257615.0
+      },
+      "delta_vs_main_only_ns": {
+        "J": 6936.0,
+        "P": 23255.5,
+        "S": 12859.5
+      },
+      "delta_vs_joint_ns": {
+        "P": 16319.5,
+        "S": 6569.5
+      },
+      "aa_floor_ns": {
+        "J": 1908.25,
+        "S": 1793.0,
+        "V0": 1958.75
+      },
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.0303079091036607,
+        "S": 1.0102895521730129
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 426512
+        },
+        "P": {
+          "planned_temp_bytes": 557056
+        },
+        "S": {
+          "planned_temp_bytes": 426240
+        },
+        "V0": {
+          "planned_temp_bytes": 295424
+        }
+      }
+    },
+    "bert-b4-s64": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 7,
+      "rounds": 48,
+      "latency_median_ns": {
+        "J": 976962.5,
+        "P": 987772.5,
+        "S": 983062.5,
+        "V0": 969142.5
+      },
+      "delta_vs_main_only_ns": {
+        "J": 4980.0,
+        "P": 20190.0,
+        "S": 13920.0
+      },
+      "delta_vs_joint_ns": {
+        "P": 15200.0,
+        "S": 8379.5
+      },
+      "aa_floor_ns": {
+        "J": 545.25,
+        "S": 1400.0,
+        "V0": 896.125
+      },
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.0224468079537758,
+        "S": 1.0040316008596746
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 1574928
+        },
+        "P": {
+          "planned_temp_bytes": 2097152
+        },
+        "S": {
+          "planned_temp_bytes": 1703936
+        },
+        "V0": {
+          "planned_temp_bytes": 1181696
+        }
+      }
+    },
+    "resnet18-b1": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 7,
+      "rounds": 48,
+      "latency_median_ns": {
+        "J": 10268392.5,
+        "P": 10301797.0,
+        "R": 10268372.5,
+        "S": 10234532.0,
+        "V0": 10091177.0
+      },
+      "delta_vs_main_only_ns": {
+        "J": 50255.0,
+        "P": 103925.5,
+        "R": 49469.5,
+        "S": 40215.0
+      },
+      "delta_vs_joint_ns": {
+        "P": 53695.0,
+        "R": -22440.5,
+        "S": -14580.0
+      },
+      "aa_floor_ns": {
+        "J": 20034.0,
+        "S": 17893.625,
+        "V0": 48127.375
+      },
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.0053797580202073,
+        "R": 0.996858189081236,
+        "S": 0.9993316531498273
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 4014096
+        },
+        "P": {
+          "planned_temp_bytes": 4014080
+        },
+        "R": {
+          "planned_temp_bytes": 4014096
+        },
+        "S": {
+          "planned_temp_bytes": 4014080
+        },
+        "V0": {
+          "planned_temp_bytes": 4014080
+        }
+      }
+    },
+    "resnet18-b3": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 7,
+      "rounds": 48,
+      "latency_median_ns": {
+        "J": 28093884.0,
+        "P": 28131649.5,
+        "R": 28129164.0,
+        "S": 28095744.5,
+        "V0": 28084439.5
+      },
+      "delta_vs_main_only_ns": {
+        "J": -15669.5,
+        "P": 65810.0,
+        "R": 63100.0,
+        "S": 47840.0
+      },
+      "delta_vs_joint_ns": {
+        "P": 54750.0,
+        "R": 21955.0,
+        "S": 24235.0
+      },
+      "aa_floor_ns": {
+        "J": 48663.375,
+        "S": 93458.0,
+        "V0": 103813.75
+      },
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.0024488326789873,
+        "R": 1.0012772007192756,
+        "S": 1.0005587716540334
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 12042256
+        },
+        "P": {
+          "planned_temp_bytes": 12042240
+        },
+        "R": {
+          "planned_temp_bytes": 12042256
+        },
+        "S": {
+          "planned_temp_bytes": 12042240
+        },
+        "V0": {
+          "planned_temp_bytes": 12042240
+        }
+      }
+    }
+  },
+  "alt-cores-full-requests": {
+    "bert-b4-s128": {
+      "affinity": [
+        20,
+        21,
+        22
+      ],
+      "processes": 7,
+      "rounds": 48,
+      "latency_median_ns": {
+        "J": 1697279.5,
+        "P": 1707994.5,
+        "S": 1710219.5,
+        "V0": 1692739.5
+      },
+      "delta_vs_main_only_ns": {
+        "J": 4395.0,
+        "P": 15255.0,
+        "S": 17480.0
+      },
+      "delta_vs_joint_ns": {
+        "P": 10449.5,
+        "S": 13085.0
+      },
+      "aa_floor_ns": {
+        "J": 640.375,
+        "S": 1077.125,
+        "V0": 1322.125
+      },
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.0053536060021449,
+        "S": 1.0015719866106971
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 3411984
+        },
+        "P": {
+          "planned_temp_bytes": 4456448
+        },
+        "S": {
+          "planned_temp_bytes": 3409920
+        },
+        "V0": {
+          "planned_temp_bytes": 2363392
+        }
+      }
+    },
+    "bert-b4-s16": {
+      "affinity": [
+        20,
+        21,
+        22
+      ],
+      "processes": 7,
+      "rounds": 48,
+      "latency_median_ns": {
+        "J": 234306.0,
+        "P": 235615.5,
+        "S": 237701.0,
+        "V0": 231460.5
+      },
+      "delta_vs_main_only_ns": {
+        "J": 3434.5,
+        "P": 5265.5,
+        "S": 6374.5
+      },
+      "delta_vs_joint_ns": {
+        "P": 1794.5,
+        "S": 3194.5
+      },
+      "aa_floor_ns": {
+        "J": 967.125,
+        "S": 1032.0,
+        "V0": 761.0
+      },
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.0000623652643914,
+        "S": 1.00835370013811
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 426512
+        },
+        "P": {
+          "planned_temp_bytes": 557056
+        },
+        "S": {
+          "planned_temp_bytes": 426240
+        },
+        "V0": {
+          "planned_temp_bytes": 295424
+        }
+      }
+    },
+    "bert-b4-s64": {
+      "affinity": [
+        20,
+        21,
+        22
+      ],
+      "processes": 7,
+      "rounds": 48,
+      "latency_median_ns": {
+        "J": 898127.5,
+        "P": 903727.5,
+        "S": 903462.5,
+        "V0": 893807.0
+      },
+      "delta_vs_main_only_ns": {
+        "J": 4320.5,
+        "P": 10835.0,
+        "S": 10145.5
+      },
+      "delta_vs_joint_ns": {
+        "P": 5949.5,
+        "S": 5825.0
+      },
+      "aa_floor_ns": {
+        "J": 1036.5,
+        "S": 781.25,
+        "V0": 1429.25
+      },
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.0041200012595592,
+        "S": 0.9978423398501354
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 1574928
+        },
+        "P": {
+          "planned_temp_bytes": 2097152
+        },
+        "S": {
+          "planned_temp_bytes": 1703936
+        },
+        "V0": {
+          "planned_temp_bytes": 1181696
+        }
+      }
+    },
+    "resnet18-b1": {
+      "affinity": [
+        20,
+        21,
+        22
+      ],
+      "processes": 7,
+      "rounds": 48,
+      "latency_median_ns": {
+        "J": 8015386.0,
+        "P": 8018896.0,
+        "R": 8013712.0,
+        "S": 8023026.0,
+        "V0": 7984836.0
+      },
+      "delta_vs_main_only_ns": {
+        "J": 21505.0,
+        "P": 34705.5,
+        "R": 58715.0,
+        "S": 83840.0
+      },
+      "delta_vs_joint_ns": {
+        "P": 26570.5,
+        "R": 10071.0,
+        "S": 3860.0
+      },
+      "aa_floor_ns": {
+        "J": 42748.875,
+        "S": 31144.375,
+        "V0": 32868.375
+      },
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.00468429005505,
+        "R": 1.000700973991219,
+        "S": 1.0003676961458863
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 4014096
+        },
+        "P": {
+          "planned_temp_bytes": 4014080
+        },
+        "R": {
+          "planned_temp_bytes": 4014096
+        },
+        "S": {
+          "planned_temp_bytes": 4014080
+        },
+        "V0": {
+          "planned_temp_bytes": 4014080
+        }
+      }
+    },
+    "resnet18-b3": {
+      "affinity": [
+        20,
+        21,
+        22
+      ],
+      "processes": 7,
+      "rounds": 48,
+      "latency_median_ns": {
+        "J": 21080355.5,
+        "P": 21131335.0,
+        "R": 21087620.5,
+        "S": 21125180.5,
+        "V0": 21006010.5
+      },
+      "delta_vs_main_only_ns": {
+        "J": 51464.5,
+        "P": 88220.0,
+        "R": 51480.0,
+        "S": 128920.5
+      },
+      "delta_vs_joint_ns": {
+        "P": 36755.5,
+        "R": 15670.0,
+        "S": 59394.5
+      },
+      "aa_floor_ns": {
+        "J": 14044.375,
+        "S": 24718.625,
+        "V0": 12063.5
+      },
+      "ratio_to_joint_1000": {
+        "J": 1.0,
+        "P": 1.0021927136422741,
+        "R": 1.000845680636499,
+        "S": 1.0031027133136052
+      },
+      "evidence": {
+        "J": {
+          "planned_temp_bytes": 12042256
+        },
+        "P": {
+          "planned_temp_bytes": 12042240
+        },
+        "R": {
+          "planned_temp_bytes": 12042256
+        },
+        "S": {
+          "planned_temp_bytes": 12042240
+        },
+        "V0": {
+          "planned_temp_bytes": 12042240
+        }
+      }
+    }
+  },
+  "confirmation-repeat": {
+    "cells": [
+      {
+        "case": "convnext-1-b1",
+        "affinity": [
+          24
+        ],
+        "fixture_sha256": "bc2a83115cbf41d87ee3db4a2d18059f1a2effbdb1a503e480b3b8e1eca1a99f",
+        "policy_minus_native_ns": 8631.0,
+        "repeatability_floor_ns": 7375.875,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-1-b1",
+        "affinity": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "fixture_sha256": "bc2a83115cbf41d87ee3db4a2d18059f1a2effbdb1a503e480b3b8e1eca1a99f",
+        "policy_minus_native_ns": -51265.0,
+        "repeatability_floor_ns": 242388.25,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-1-b2",
+        "affinity": [
+          24
+        ],
+        "fixture_sha256": "45e6152bd944f25f6f48990ab5066d8d46de2419bb4c5a90249b1f03e84d6d47",
+        "policy_minus_native_ns": 34665.0,
+        "repeatability_floor_ns": 37601.375,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-1-b2",
+        "affinity": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "fixture_sha256": "45e6152bd944f25f6f48990ab5066d8d46de2419bb4c5a90249b1f03e84d6d47",
+        "policy_minus_native_ns": 248930.0,
+        "repeatability_floor_ns": 490893.875,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-3-b1",
+        "affinity": [
+          24
+        ],
+        "fixture_sha256": "ef9a4659b668994e5b2eefb57d05da67daa3d877c2fd89f9468936d4420ef8fa",
+        "policy_minus_native_ns": 2081.0,
+        "repeatability_floor_ns": 4680.0,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-3-b1",
+        "affinity": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "fixture_sha256": "ef9a4659b668994e5b2eefb57d05da67daa3d877c2fd89f9468936d4420ef8fa",
+        "policy_minus_native_ns": 10080.0,
+        "repeatability_floor_ns": 20559.5,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-3-b2",
+        "affinity": [
+          24
+        ],
+        "fixture_sha256": "ede8379424665edb7a2b3eeb3d57cb71fb1f0b5354deba41bb3829f7c9294511",
+        "policy_minus_native_ns": -3025.0,
+        "repeatability_floor_ns": 8390.375,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-3-b2",
+        "affinity": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "fixture_sha256": "ede8379424665edb7a2b3eeb3d57cb71fb1f0b5354deba41bb3829f7c9294511",
+        "policy_minus_native_ns": 390321.0,
+        "repeatability_floor_ns": 359971.375,
+        "full_affinity_regression": true,
+        "partition_changed": false
+      },
+      {
+        "case": "mobilenet-10-b1",
+        "affinity": [
+          24
+        ],
+        "fixture_sha256": "1e65b34040f8efaa61d5abcbb18a5e9b67b67161e3473f2d1f31acb672eb5cf3",
+        "policy_minus_native_ns": 7895.0,
+        "repeatability_floor_ns": 2356.25,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "mobilenet-10-b1",
+        "affinity": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "fixture_sha256": "1e65b34040f8efaa61d5abcbb18a5e9b67b67161e3473f2d1f31acb672eb5cf3",
+        "policy_minus_native_ns": -974.5,
+        "repeatability_floor_ns": 296.125,
+        "full_affinity_regression": false,
+        "partition_changed": true
+      },
+      {
+        "case": "mobilenet-10-b2",
+        "affinity": [
+          24
+        ],
+        "fixture_sha256": "de30d21f5240db99179d72092a7eddc52af82a880558de26d60efe824e8f2865",
+        "policy_minus_native_ns": 7559.5,
+        "repeatability_floor_ns": 8368.5,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "mobilenet-10-b2",
+        "affinity": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "fixture_sha256": "de30d21f5240db99179d72092a7eddc52af82a880558de26d60efe824e8f2865",
+        "policy_minus_native_ns": 3385.5,
+        "repeatability_floor_ns": 1133.625,
+        "full_affinity_regression": true,
+        "partition_changed": true
+      },
+      {
+        "case": "mobilenet-5-b1",
+        "affinity": [
+          24
+        ],
+        "fixture_sha256": "3e984be44b324cf3fd29dc9ad3cf1f7a1864e4e04f769b1666832defc7cc2646",
+        "policy_minus_native_ns": 4395.0,
+        "repeatability_floor_ns": 1118.25,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "mobilenet-5-b1",
+        "affinity": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "fixture_sha256": "3e984be44b324cf3fd29dc9ad3cf1f7a1864e4e04f769b1666832defc7cc2646",
+        "policy_minus_native_ns": 2565.0,
+        "repeatability_floor_ns": 723.75,
+        "full_affinity_regression": true,
+        "partition_changed": true
+      },
+      {
+        "case": "mobilenet-5-b2",
+        "affinity": [
+          24
+        ],
+        "fixture_sha256": "92db74e174a8abd5dd7c553775e6c9b8f658af96f54da9af40711b77c8b1b6cc",
+        "policy_minus_native_ns": -1559.5,
+        "repeatability_floor_ns": 6161.375,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "mobilenet-5-b2",
+        "affinity": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "fixture_sha256": "92db74e174a8abd5dd7c553775e6c9b8f658af96f54da9af40711b77c8b1b6cc",
+        "policy_minus_native_ns": 3805.5,
+        "repeatability_floor_ns": 931.5,
+        "full_affinity_regression": true,
+        "partition_changed": true
+      }
+    ],
+    "budgets": {
+      "1": {
+        "fixed_relative_to_native": {
+          "native": 1.0,
+          "independent": 1.1542695554458657,
+          "serial": 0.9916710399627037,
+          "fixed-2": 1.0025158568704324,
+          "fixed-3": 1.0011080909263588,
+          "fixed-4": 1.0000798323675393
+        },
+        "best_comparator": "serial",
+        "policy_relative_to_native": 0.9841766866044922,
+        "policy_relative_to_best": 0.9963063362220793
+      },
+      "100": {
+        "fixed_relative_to_native": {
+          "native": 1.0,
+          "independent": 1.0318588407058884,
+          "serial": 1.0005917765802683,
+          "fixed-2": 1.0003771562322805,
+          "fixed-3": 1.000134633658921,
+          "fixed-4": 1.0009266440969293
+        },
+        "best_comparator": "native",
+        "policy_relative_to_native": 1.0008456022598715,
+        "policy_relative_to_best": 1.0008456022598715
+      },
+      "1000": {
+        "fixed_relative_to_native": {
+          "native": 1.0,
+          "independent": 1.0103019669315967,
+          "serial": 1.00324846407987,
+          "fixed-2": 1.0016788353545583,
+          "fixed-3": 1.0006601538543878,
+          "fixed-4": 1.0021439449121337
+        },
+        "best_comparator": "native",
+        "policy_relative_to_native": 1.0026528395497472,
+        "policy_relative_to_best": 1.0026528395497472
+      },
+      "10000": {
+        "fixed_relative_to_native": {
+          "native": 1.0,
+          "independent": 1.0079479558121078,
+          "serial": 1.0035753099217921,
+          "fixed-2": 1.0019118485882084,
+          "fixed-3": 1.000677628414191,
+          "fixed-4": 1.0022667876162275
+        },
+        "best_comparator": "native",
+        "policy_relative_to_native": 1.003023401859912,
+        "policy_relative_to_best": 1.003023401859912
+      }
+    },
+    "meets_performance_gate": false
+  },
+  "alt-cores-confirmation": {
+    "cells": [
+      {
+        "case": "convnext-1-b1",
+        "affinity": [
+          20
+        ],
+        "fixture_sha256": "bc2a83115cbf41d87ee3db4a2d18059f1a2effbdb1a503e480b3b8e1eca1a99f",
+        "policy_minus_native_ns": 7025.0,
+        "repeatability_floor_ns": 5306.25,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-1-b1",
+        "affinity": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "fixture_sha256": "bc2a83115cbf41d87ee3db4a2d18059f1a2effbdb1a503e480b3b8e1eca1a99f",
+        "policy_minus_native_ns": 921043.0,
+        "repeatability_floor_ns": 695877.0,
+        "full_affinity_regression": true,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-1-b2",
+        "affinity": [
+          20
+        ],
+        "fixture_sha256": "45e6152bd944f25f6f48990ab5066d8d46de2419bb4c5a90249b1f03e84d6d47",
+        "policy_minus_native_ns": -2585.0,
+        "repeatability_floor_ns": 17260.375,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-1-b2",
+        "affinity": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "fixture_sha256": "45e6152bd944f25f6f48990ab5066d8d46de2419bb4c5a90249b1f03e84d6d47",
+        "policy_minus_native_ns": -169490.5,
+        "repeatability_floor_ns": 403270.75,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-3-b1",
+        "affinity": [
+          20
+        ],
+        "fixture_sha256": "ef9a4659b668994e5b2eefb57d05da67daa3d877c2fd89f9468936d4420ef8fa",
+        "policy_minus_native_ns": 3880.0,
+        "repeatability_floor_ns": 2323.75,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-3-b1",
+        "affinity": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "fixture_sha256": "ef9a4659b668994e5b2eefb57d05da67daa3d877c2fd89f9468936d4420ef8fa",
+        "policy_minus_native_ns": 61245.0,
+        "repeatability_floor_ns": 1452853.875,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-3-b2",
+        "affinity": [
+          20
+        ],
+        "fixture_sha256": "ede8379424665edb7a2b3eeb3d57cb71fb1f0b5354deba41bb3829f7c9294511",
+        "policy_minus_native_ns": 6955.5,
+        "repeatability_floor_ns": 7285.25,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "convnext-3-b2",
+        "affinity": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "fixture_sha256": "ede8379424665edb7a2b3eeb3d57cb71fb1f0b5354deba41bb3829f7c9294511",
+        "policy_minus_native_ns": 664436.5,
+        "repeatability_floor_ns": 144480.125,
+        "full_affinity_regression": true,
+        "partition_changed": false
+      },
+      {
+        "case": "mobilenet-10-b1",
+        "affinity": [
+          20
+        ],
+        "fixture_sha256": "1e65b34040f8efaa61d5abcbb18a5e9b67b67161e3473f2d1f31acb672eb5cf3",
+        "policy_minus_native_ns": -30.0,
+        "repeatability_floor_ns": 1174.125,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "mobilenet-10-b1",
+        "affinity": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "fixture_sha256": "1e65b34040f8efaa61d5abcbb18a5e9b67b67161e3473f2d1f31acb672eb5cf3",
+        "policy_minus_native_ns": -1010.0,
+        "repeatability_floor_ns": 847.5,
+        "full_affinity_regression": false,
+        "partition_changed": true
+      },
+      {
+        "case": "mobilenet-10-b2",
+        "affinity": [
+          20
+        ],
+        "fixture_sha256": "de30d21f5240db99179d72092a7eddc52af82a880558de26d60efe824e8f2865",
+        "policy_minus_native_ns": -975.0,
+        "repeatability_floor_ns": 2169.375,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "mobilenet-10-b2",
+        "affinity": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "fixture_sha256": "de30d21f5240db99179d72092a7eddc52af82a880558de26d60efe824e8f2865",
+        "policy_minus_native_ns": 2035.0,
+        "repeatability_floor_ns": 651.125,
+        "full_affinity_regression": true,
+        "partition_changed": true
+      },
+      {
+        "case": "mobilenet-5-b1",
+        "affinity": [
+          20
+        ],
+        "fixture_sha256": "3e984be44b324cf3fd29dc9ad3cf1f7a1864e4e04f769b1666832defc7cc2646",
+        "policy_minus_native_ns": -95.0,
+        "repeatability_floor_ns": 1391.0,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "mobilenet-5-b1",
+        "affinity": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "fixture_sha256": "3e984be44b324cf3fd29dc9ad3cf1f7a1864e4e04f769b1666832defc7cc2646",
+        "policy_minus_native_ns": -245.0,
+        "repeatability_floor_ns": 1964.875,
+        "full_affinity_regression": false,
+        "partition_changed": true
+      },
+      {
+        "case": "mobilenet-5-b2",
+        "affinity": [
+          20
+        ],
+        "fixture_sha256": "92db74e174a8abd5dd7c553775e6c9b8f658af96f54da9af40711b77c8b1b6cc",
+        "policy_minus_native_ns": 970.0,
+        "repeatability_floor_ns": 1368.75,
+        "full_affinity_regression": false,
+        "partition_changed": false
+      },
+      {
+        "case": "mobilenet-5-b2",
+        "affinity": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "fixture_sha256": "92db74e174a8abd5dd7c553775e6c9b8f658af96f54da9af40711b77c8b1b6cc",
+        "policy_minus_native_ns": 3910.5,
+        "repeatability_floor_ns": 1631.375,
+        "full_affinity_regression": true,
+        "partition_changed": true
+      }
+    ],
+    "budgets": {
+      "1": {
+        "fixed_relative_to_native": {
+          "native": 1.0,
+          "independent": 1.1496443725855319,
+          "serial": 0.9647441496087105,
+          "fixed-2": 0.9743424386730131,
+          "fixed-3": 1.010763273585175,
+          "fixed-4": 1.039320566451423
+        },
+        "best_comparator": "serial",
+        "policy_relative_to_native": 0.9912537729283588,
+        "policy_relative_to_best": 1.0130489963301674
+      },
+      "100": {
+        "fixed_relative_to_native": {
+          "native": 1.0,
+          "independent": 1.034530005587414,
+          "serial": 0.9955740492348979,
+          "fixed-2": 0.9918574645523138,
+          "fixed-3": 1.0067378922580206,
+          "fixed-4": 1.016196280969599
+        },
+        "best_comparator": "fixed-2",
+        "policy_relative_to_native": 1.0069013611024764,
+        "policy_relative_to_best": 1.0058573724268167
+      },
+      "1000": {
+        "fixed_relative_to_native": {
+          "native": 1.0,
+          "independent": 1.013532317007931,
+          "serial": 1.005863402709677,
+          "fixed-2": 0.9987722215946564,
+          "fixed-3": 1.0063335174295602,
+          "fixed-4": 1.0115378075144619
+        },
+        "best_comparator": "fixed-2",
+        "policy_relative_to_native": 1.0114341548944903,
+        "policy_relative_to_best": 1.003258838278163
+      },
+      "10000": {
+        "fixed_relative_to_native": {
+          "native": 1.0,
+          "independent": 1.0103723407641318,
+          "serial": 1.0072886906275171,
+          "fixed-2": 0.9998672461261467,
+          "fixed-3": 1.006322833028578,
+          "fixed-4": 1.0103966849035513
+        },
+        "best_comparator": "fixed-2",
+        "policy_relative_to_native": 1.012194971538067,
+        "policy_relative_to_best": 1.0028784904386376
+      }
+    },
+    "meets_performance_gate": false
+  },
+  "bert-requests-profile": {
+    "V0": {
+      "complete_spans": 3592,
+      "request_spans": 15,
+      "events": {
+        "$<unknown> __exit__": 1,
+        "$<unknown> append": 15,
+        "$api.py:3097 block_until_ready": 15,
+        "$api.py:3108 try_to_block": 15,
+        "$builtins isinstance": 15,
+        "$builtins len": 15,
+        "$contextlib.py:132 __enter__": 1,
+        "$contextlib.py:141 __exit__": 1,
+        "$profiler.py:101 start_trace": 1,
+        "$profiler.py:213 stop_trace": 1,
+        "$profiler.py:246 trace": 2,
+        "$stages.py:883 __call__": 15,
+        "$tree_util.py:88 tree_leaves": 15,
+        "CommonPjRtBuffer::Await": 30,
+        "CommonPjRtClient::CreateOutputs": 15,
+        "Handle inputs": 15,
+        "ParseArguments": 15,
+        "PjRtCpuExecutable::Execute": 15,
+        "PjRtCpuExecutable::ExecuteHelper": 15,
+        "PjitFunction(jit(forward))": 30,
+        "PythonRefManager::CollectGarbage": 15,
+        "SlinkyThreadPool::Await": 20,
+        "ThreadpoolListener::Record": 286,
+        "ThreadpoolListener::StartRegion": 286,
+        "ThreadpoolListener::StopRegion": 285,
+        "ThunkExecutor::Execute": 83,
+        "ThunkExecutor::Execute (wait for completion)": 15,
+        "Wait for donation holds": 15,
+        "Wait for usage holds": 15,
+        "add_add_fusion": 15,
+        "add_add_fusion.1": 15,
+        "add_add_fusion.2": 15,
+        "add_add_fusion.3": 15,
+        "add_bitcast_fusion": 15,
+        "add_bitcast_fusion.1": 15,
+        "add_bitcast_fusion.2": 15,
+        "add_bitcast_fusion.3": 15,
+        "add_rsqrt_fusion": 15,
+        "add_rsqrt_fusion.1": 15,
+        "add_rsqrt_fusion.2": 15,
+        "add_rsqrt_fusion.3": 15,
+        "add_rsqrt_fusion.4": 15,
+        "broadcast_add_fusion": 15,
+        "broadcast_add_fusion.1": 15,
+        "broadcast_divide_fusion": 15,
+        "broadcast_divide_fusion.1": 15,
+        "broadcast_select_fusion": 15,
+        "copy_bitcast_fusion": 15,
+        "copy_bitcast_fusion.1": 15,
+        "copy_gather_fusion": 15,
+        "copy_gather_fusion.1": 15,
+        "dot": 15,
+        "dot.1": 15,
+        "dot.10": 15,
+        "dot.11": 15,
+        "dot.2": 15,
+        "dot.3": 15,
+        "dot.4": 15,
+        "dot.5": 15,
+        "dot.6": 15,
+        "dot.7": 15,
+        "dot.8": 15,
+        "dot.9": 15,
+        "dot_general.19": 15,
+        "dot_general.20": 15,
+        "dot_general.27": 15,
+        "dot_general.28": 15,
+        "end: add_add_fusion": 15,
+        "end: add_add_fusion.1": 15,
+        "end: add_add_fusion.2": 15,
+        "end: add_add_fusion.3": 15,
+        "end: add_bitcast_fusion": 15,
+        "end: add_bitcast_fusion.1": 15,
+        "end: add_bitcast_fusion.2": 15,
+        "end: add_bitcast_fusion.3": 15,
+        "end: add_rsqrt_fusion": 15,
+        "end: add_rsqrt_fusion.1": 15,
+        "end: add_rsqrt_fusion.2": 15,
+        "end: add_rsqrt_fusion.3": 15,
+        "end: add_rsqrt_fusion.4": 15,
+        "end: broadcast_add_fusion": 15,
+        "end: broadcast_add_fusion.1": 15,
+        "end: broadcast_divide_fusion": 15,
+        "end: broadcast_divide_fusion.1": 15,
+        "end: broadcast_select_fusion": 15,
+        "end: copy_bitcast_fusion": 15,
+        "end: copy_bitcast_fusion.1": 15,
+        "end: copy_gather_fusion": 15,
+        "end: copy_gather_fusion.1": 15,
+        "end: dot": 15,
+        "end: dot.1": 15,
+        "end: dot.10": 15,
+        "end: dot.11": 15,
+        "end: dot.2": 15,
+        "end: dot.3": 15,
+        "end: dot.4": 15,
+        "end: dot.5": 15,
+        "end: dot.6": 15,
+        "end: dot.7": 15,
+        "end: dot.8": 15,
+        "end: dot.9": 15,
+        "end: dot_general.19": 15,
+        "end: dot_general.20": 15,
+        "end: dot_general.27": 15,
+        "end: dot_general.28": 15,
+        "end: multiply_bitcast_fusion": 15,
+        "end: multiply_bitcast_fusion.1": 15,
+        "end: multiply_select_fusion": 15,
+        "end: subtract_exponential_fusion": 15,
+        "end: subtract_exponential_fusion.1": 15,
+        "end: subtract_multiply_fusion": 15,
+        "end: subtract_multiply_fusion.1": 15,
+        "end: subtract_multiply_fusion.2": 15,
+        "end: subtract_multiply_fusion.3": 15,
+        "end: subtract_multiply_fusion.4": 15,
+        "end: transpose_copy_fusion": 15,
+        "end: transpose_copy_fusion.1": 15,
+        "end: transpose_copy_fusion.2": 15,
+        "end: transpose_copy_fusion.3": 15,
+        "end: transpose_copy_fusion.4": 15,
+        "end: transpose_copy_fusion.5": 15,
+        "end: wrapped_reduce": 15,
+        "end: wrapped_reduce-window": 15,
+        "end: wrapped_reduce-window.1": 15,
+        "end: wrapped_reduce-window.10": 15,
+        "end: wrapped_reduce-window.11": 15,
+        "end: wrapped_reduce-window.12": 15,
+        "end: wrapped_reduce-window.13": 15,
+        "end: wrapped_reduce-window.2": 15,
+        "end: wrapped_reduce-window.3": 15,
+        "end: wrapped_reduce-window.4": 15,
+        "end: wrapped_reduce-window.5": 15,
+        "end: wrapped_reduce-window.6": 15,
+        "end: wrapped_reduce-window.7": 15,
+        "end: wrapped_reduce-window.8": 15,
+        "end: wrapped_reduce-window.9": 15,
+        "end: wrapped_reduce.1": 15,
+        "end: wrapped_reduce.2": 15,
+        "end: wrapped_reduce.3": 15,
+        "end: wrapped_reduce.4": 15,
+        "end: wrapped_reduce.5": 15,
+        "end: wrapped_reduce.6": 15,
+        "end: wrapped_reduce.7": 15,
+        "end: wrapped_reduce.8": 15,
+        "multiply_bitcast_fusion": 15,
+        "multiply_bitcast_fusion.1": 15,
+        "multiply_select_fusion": 15,
+        "request_V0": 15,
+        "subtract_exponential_fusion": 15,
+        "subtract_exponential_fusion.1": 15,
+        "subtract_multiply_fusion": 15,
+        "subtract_multiply_fusion.1": 15,
+        "subtract_multiply_fusion.2": 15,
+        "subtract_multiply_fusion.3": 15,
+        "subtract_multiply_fusion.4": 15,
+        "transpose_copy_fusion": 15,
+        "transpose_copy_fusion.1": 15,
+        "transpose_copy_fusion.2": 15,
+        "transpose_copy_fusion.3": 15,
+        "transpose_copy_fusion.4": 15,
+        "transpose_copy_fusion.5": 15,
+        "wrapped_reduce": 15,
+        "wrapped_reduce-window": 15,
+        "wrapped_reduce-window.1": 15,
+        "wrapped_reduce-window.10": 15,
+        "wrapped_reduce-window.11": 15,
+        "wrapped_reduce-window.12": 15,
+        "wrapped_reduce-window.13": 15,
+        "wrapped_reduce-window.2": 15,
+        "wrapped_reduce-window.3": 15,
+        "wrapped_reduce-window.4": 15,
+        "wrapped_reduce-window.5": 15,
+        "wrapped_reduce-window.6": 15,
+        "wrapped_reduce-window.7": 15,
+        "wrapped_reduce-window.8": 15,
+        "wrapped_reduce-window.9": 15,
+        "wrapped_reduce.1": 15,
+        "wrapped_reduce.2": 15,
+        "wrapped_reduce.3": 15,
+        "wrapped_reduce.4": 15,
+        "wrapped_reduce.5": 15,
+        "wrapped_reduce.6": 15,
+        "wrapped_reduce.7": 15,
+        "wrapped_reduce.8": 15
+      }
+    },
+    "S": {
+      "complete_spans": 4142,
+      "request_spans": 15,
+      "events": {
+        "$<unknown> __exit__": 1,
+        "$<unknown> append": 45,
+        "$api.py:3097 block_until_ready": 15,
+        "$builtins isinstance": 45,
+        "$builtins len": 15,
+        "$contextlib.py:132 __enter__": 1,
+        "$contextlib.py:141 __exit__": 1,
+        "$profiler.py:101 start_trace": 1,
+        "$profiler.py:213 stop_trace": 1,
+        "$profiler.py:246 trace": 2,
+        "$stages.py:883 __call__": 15,
+        "$tree_util.py:88 tree_leaves": 15,
+        "CommonPjRtClient::CreateOutputs": 15,
+        "Handle inputs": 15,
+        "ParseArguments": 15,
+        "PjRtCpuExecutable::Execute": 15,
+        "PjRtCpuExecutable::ExecuteHelper": 15,
+        "PjitFunction(jit(forward))": 30,
+        "PythonRefManager::CollectGarbage": 30,
+        "SlinkyThreadPool::Await": 39,
+        "ThreadpoolListener::Record": 360,
+        "ThreadpoolListener::StartRegion": 360,
+        "ThreadpoolListener::StopRegion": 360,
+        "ThunkExecutor::Execute": 121,
+        "ThunkExecutor::Execute (wait for completion)": 15,
+        "Wait for donation holds": 45,
+        "Wait for usage holds": 45,
+        "add_add_fusion": 15,
+        "add_add_fusion.1": 15,
+        "add_add_fusion.2": 15,
+        "add_add_fusion.3": 15,
+        "add_bitcast_fusion": 15,
+        "add_bitcast_fusion.1": 15,
+        "add_bitcast_fusion.2": 15,
+        "add_bitcast_fusion.3": 15,
+        "add_rsqrt_fusion": 15,
+        "add_rsqrt_fusion.1": 15,
+        "add_rsqrt_fusion.2": 15,
+        "add_rsqrt_fusion.3": 15,
+        "add_rsqrt_fusion.4": 15,
+        "broadcast_add_fusion": 15,
+        "broadcast_add_fusion.1": 15,
+        "broadcast_divide_fusion": 15,
+        "broadcast_divide_fusion.1": 15,
+        "broadcast_select_fusion": 15,
+        "convert_bitcast_fusion": 15,
+        "convert_bitcast_fusion.1": 15,
+        "copy_bitcast_fusion": 15,
+        "copy_bitcast_fusion.1": 15,
+        "copy_gather_fusion": 15,
+        "copy_gather_fusion.1": 15,
+        "dot": 15,
+        "dot.1": 15,
+        "dot.10": 15,
+        "dot.11": 15,
+        "dot.2": 15,
+        "dot.3": 15,
+        "dot.4": 15,
+        "dot.5": 15,
+        "dot.6": 15,
+        "dot.7": 15,
+        "dot.8": 15,
+        "dot.9": 15,
+        "dot_general.19": 15,
+        "dot_general.20": 15,
+        "dot_general.27": 15,
+        "dot_general.28": 15,
+        "end: add_add_fusion": 15,
+        "end: add_add_fusion.1": 15,
+        "end: add_add_fusion.2": 15,
+        "end: add_add_fusion.3": 15,
+        "end: add_bitcast_fusion": 15,
+        "end: add_bitcast_fusion.1": 15,
+        "end: add_bitcast_fusion.2": 15,
+        "end: add_bitcast_fusion.3": 15,
+        "end: add_rsqrt_fusion": 15,
+        "end: add_rsqrt_fusion.1": 15,
+        "end: add_rsqrt_fusion.2": 15,
+        "end: add_rsqrt_fusion.3": 15,
+        "end: add_rsqrt_fusion.4": 15,
+        "end: broadcast_add_fusion": 15,
+        "end: broadcast_add_fusion.1": 15,
+        "end: broadcast_divide_fusion": 15,
+        "end: broadcast_divide_fusion.1": 15,
+        "end: broadcast_select_fusion": 15,
+        "end: convert_bitcast_fusion": 15,
+        "end: convert_bitcast_fusion.1": 15,
+        "end: copy_bitcast_fusion": 15,
+        "end: copy_bitcast_fusion.1": 15,
+        "end: copy_gather_fusion": 15,
+        "end: copy_gather_fusion.1": 15,
+        "end: dot": 15,
+        "end: dot.1": 15,
+        "end: dot.10": 15,
+        "end: dot.11": 15,
+        "end: dot.2": 15,
+        "end: dot.3": 15,
+        "end: dot.4": 15,
+        "end: dot.5": 15,
+        "end: dot.6": 15,
+        "end: dot.7": 15,
+        "end: dot.8": 15,
+        "end: dot.9": 15,
+        "end: dot_general.19": 15,
+        "end: dot_general.20": 15,
+        "end: dot_general.27": 15,
+        "end: dot_general.28": 15,
+        "end: multiply_bitcast_fusion": 15,
+        "end: multiply_bitcast_fusion.1": 15,
+        "end: multiply_select_fusion": 15,
+        "end: subtract_exponential_fusion": 15,
+        "end: subtract_exponential_fusion.1": 15,
+        "end: subtract_multiply_fusion": 15,
+        "end: subtract_multiply_fusion.1": 15,
+        "end: subtract_multiply_fusion.2": 15,
+        "end: subtract_multiply_fusion.3": 15,
+        "end: subtract_multiply_fusion.4": 15,
+        "end: transpose_copy_fusion": 15,
+        "end: transpose_copy_fusion.1": 15,
+        "end: transpose_copy_fusion.2": 15,
+        "end: transpose_copy_fusion.3": 15,
+        "end: transpose_copy_fusion.4": 15,
+        "end: transpose_copy_fusion.5": 15,
+        "end: wrapped_reduce": 15,
+        "end: wrapped_reduce-window": 15,
+        "end: wrapped_reduce-window.1": 15,
+        "end: wrapped_reduce-window.10": 15,
+        "end: wrapped_reduce-window.11": 15,
+        "end: wrapped_reduce-window.12": 15,
+        "end: wrapped_reduce-window.13": 15,
+        "end: wrapped_reduce-window.14": 15,
+        "end: wrapped_reduce-window.15": 15,
+        "end: wrapped_reduce-window.2": 15,
+        "end: wrapped_reduce-window.3": 15,
+        "end: wrapped_reduce-window.4": 15,
+        "end: wrapped_reduce-window.5": 15,
+        "end: wrapped_reduce-window.6": 15,
+        "end: wrapped_reduce-window.7": 15,
+        "end: wrapped_reduce-window.8": 15,
+        "end: wrapped_reduce-window.9": 15,
+        "end: wrapped_reduce.1": 15,
+        "end: wrapped_reduce.10": 15,
+        "end: wrapped_reduce.2": 15,
+        "end: wrapped_reduce.3": 15,
+        "end: wrapped_reduce.4": 15,
+        "end: wrapped_reduce.5": 15,
+        "end: wrapped_reduce.6": 15,
+        "end: wrapped_reduce.7": 15,
+        "end: wrapped_reduce.8": 15,
+        "end: wrapped_reduce.9": 15,
+        "multiply_bitcast_fusion": 15,
+        "multiply_bitcast_fusion.1": 15,
+        "multiply_select_fusion": 15,
+        "request_S": 15,
+        "subtract_exponential_fusion": 15,
+        "subtract_exponential_fusion.1": 15,
+        "subtract_multiply_fusion": 15,
+        "subtract_multiply_fusion.1": 15,
+        "subtract_multiply_fusion.2": 15,
+        "subtract_multiply_fusion.3": 15,
+        "subtract_multiply_fusion.4": 15,
+        "transpose_copy_fusion": 15,
+        "transpose_copy_fusion.1": 15,
+        "transpose_copy_fusion.2": 15,
+        "transpose_copy_fusion.3": 15,
+        "transpose_copy_fusion.4": 15,
+        "transpose_copy_fusion.5": 15,
+        "wrapped_reduce": 15,
+        "wrapped_reduce-window": 15,
+        "wrapped_reduce-window.1": 15,
+        "wrapped_reduce-window.10": 15,
+        "wrapped_reduce-window.11": 15,
+        "wrapped_reduce-window.12": 15,
+        "wrapped_reduce-window.13": 15,
+        "wrapped_reduce-window.14": 15,
+        "wrapped_reduce-window.15": 15,
+        "wrapped_reduce-window.2": 15,
+        "wrapped_reduce-window.3": 15,
+        "wrapped_reduce-window.4": 15,
+        "wrapped_reduce-window.5": 15,
+        "wrapped_reduce-window.6": 15,
+        "wrapped_reduce-window.7": 15,
+        "wrapped_reduce-window.8": 15,
+        "wrapped_reduce-window.9": 15,
+        "wrapped_reduce.1": 15,
+        "wrapped_reduce.10": 15,
+        "wrapped_reduce.2": 15,
+        "wrapped_reduce.3": 15,
+        "wrapped_reduce.4": 15,
+        "wrapped_reduce.5": 15,
+        "wrapped_reduce.6": 15,
+        "wrapped_reduce.7": 15,
+        "wrapped_reduce.8": 15,
+        "wrapped_reduce.9": 15
+      }
+    },
+    "J": {
+      "complete_spans": 3772,
+      "request_spans": 15,
+      "events": {
+        "$<unknown> __exit__": 1,
+        "$<unknown> append": 45,
+        "$api.py:3097 block_until_ready": 15,
+        "$builtins isinstance": 45,
+        "$builtins len": 15,
+        "$contextlib.py:132 __enter__": 1,
+        "$contextlib.py:141 __exit__": 1,
+        "$profiler.py:101 start_trace": 1,
+        "$profiler.py:213 stop_trace": 1,
+        "$profiler.py:246 trace": 2,
+        "$stages.py:883 __call__": 15,
+        "$tree_util.py:88 tree_leaves": 15,
+        "CommonPjRtClient::CreateOutputs": 15,
+        "Handle inputs": 15,
+        "ParseArguments": 15,
+        "PjRtCpuExecutable::Execute": 15,
+        "PjRtCpuExecutable::ExecuteHelper": 15,
+        "PjitFunction(jit(forward))": 30,
+        "PythonRefManager::CollectGarbage": 30,
+        "SlinkyThreadPool::Await": 21,
+        "ThreadpoolListener::Record": 300,
+        "ThreadpoolListener::StartRegion": 300,
+        "ThreadpoolListener::StopRegion": 300,
+        "ThunkExecutor::Execute": 99,
+        "ThunkExecutor::Execute (wait for completion)": 15,
+        "Wait for donation holds": 45,
+        "Wait for usage holds": 45,
+        "add_add_fusion": 15,
+        "add_add_fusion.1": 15,
+        "add_add_fusion.2": 15,
+        "add_add_fusion.3": 15,
+        "add_bitcast_fusion": 15,
+        "add_bitcast_fusion.1": 15,
+        "add_bitcast_fusion.2": 15,
+        "add_bitcast_fusion.3": 15,
+        "add_rsqrt_fusion": 15,
+        "add_rsqrt_fusion.1": 15,
+        "add_rsqrt_fusion.2": 15,
+        "add_rsqrt_fusion.3": 15,
+        "add_rsqrt_fusion.4": 15,
+        "bitcast_reduce_fusion": 15,
+        "broadcast_add_fusion": 15,
+        "broadcast_add_fusion.1": 15,
+        "broadcast_divide_fusion": 15,
+        "broadcast_divide_fusion.1": 15,
+        "broadcast_select_fusion": 15,
+        "copy_bitcast_fusion": 15,
+        "copy_bitcast_fusion.1": 15,
+        "copy_gather_fusion": 15,
+        "copy_gather_fusion.1": 15,
+        "dot": 15,
+        "dot.1": 15,
+        "dot.10": 15,
+        "dot.11": 15,
+        "dot.2": 15,
+        "dot.3": 15,
+        "dot.4": 15,
+        "dot.5": 15,
+        "dot.6": 15,
+        "dot.7": 15,
+        "dot.8": 15,
+        "dot.9": 15,
+        "dot_general.19": 15,
+        "dot_general.20": 15,
+        "dot_general.27": 15,
+        "dot_general.28": 15,
+        "end: add_add_fusion": 15,
+        "end: add_add_fusion.1": 15,
+        "end: add_add_fusion.2": 15,
+        "end: add_add_fusion.3": 15,
+        "end: add_bitcast_fusion": 15,
+        "end: add_bitcast_fusion.1": 15,
+        "end: add_bitcast_fusion.2": 15,
+        "end: add_bitcast_fusion.3": 15,
+        "end: add_rsqrt_fusion": 15,
+        "end: add_rsqrt_fusion.1": 15,
+        "end: add_rsqrt_fusion.2": 15,
+        "end: add_rsqrt_fusion.3": 15,
+        "end: add_rsqrt_fusion.4": 15,
+        "end: bitcast_reduce_fusion": 15,
+        "end: broadcast_add_fusion": 15,
+        "end: broadcast_add_fusion.1": 15,
+        "end: broadcast_divide_fusion": 15,
+        "end: broadcast_divide_fusion.1": 15,
+        "end: broadcast_select_fusion": 15,
+        "end: copy_bitcast_fusion": 15,
+        "end: copy_bitcast_fusion.1": 15,
+        "end: copy_gather_fusion": 15,
+        "end: copy_gather_fusion.1": 15,
+        "end: dot": 15,
+        "end: dot.1": 15,
+        "end: dot.10": 15,
+        "end: dot.11": 15,
+        "end: dot.2": 15,
+        "end: dot.3": 15,
+        "end: dot.4": 15,
+        "end: dot.5": 15,
+        "end: dot.6": 15,
+        "end: dot.7": 15,
+        "end: dot.8": 15,
+        "end: dot.9": 15,
+        "end: dot_general.19": 15,
+        "end: dot_general.20": 15,
+        "end: dot_general.27": 15,
+        "end: dot_general.28": 15,
+        "end: multiply_bitcast_fusion": 15,
+        "end: multiply_bitcast_fusion.1": 15,
+        "end: multiply_select_fusion": 15,
+        "end: subtract_exponential_fusion": 15,
+        "end: subtract_exponential_fusion.1": 15,
+        "end: subtract_multiply_fusion": 15,
+        "end: subtract_multiply_fusion.1": 15,
+        "end: subtract_multiply_fusion.2": 15,
+        "end: subtract_multiply_fusion.3": 15,
+        "end: subtract_multiply_fusion.4": 15,
+        "end: transpose_copy_fusion": 15,
+        "end: transpose_copy_fusion.1": 15,
+        "end: transpose_copy_fusion.2": 15,
+        "end: transpose_copy_fusion.3": 15,
+        "end: transpose_copy_fusion.4": 15,
+        "end: transpose_copy_fusion.5": 15,
+        "end: wrapped_reduce": 15,
+        "end: wrapped_reduce-window": 15,
+        "end: wrapped_reduce-window.1": 15,
+        "end: wrapped_reduce-window.10": 15,
+        "end: wrapped_reduce-window.11": 15,
+        "end: wrapped_reduce-window.12": 15,
+        "end: wrapped_reduce-window.13": 15,
+        "end: wrapped_reduce-window.2": 15,
+        "end: wrapped_reduce-window.3": 15,
+        "end: wrapped_reduce-window.4": 15,
+        "end: wrapped_reduce-window.5": 15,
+        "end: wrapped_reduce-window.6": 15,
+        "end: wrapped_reduce-window.7": 15,
+        "end: wrapped_reduce-window.8": 15,
+        "end: wrapped_reduce-window.9": 15,
+        "end: wrapped_reduce.1": 15,
+        "end: wrapped_reduce.2": 15,
+        "end: wrapped_reduce.3": 15,
+        "end: wrapped_reduce.4": 15,
+        "end: wrapped_reduce.5": 15,
+        "end: wrapped_reduce.6": 15,
+        "end: wrapped_reduce.7": 15,
+        "end: wrapped_reduce.8": 15,
+        "multiply_bitcast_fusion": 15,
+        "multiply_bitcast_fusion.1": 15,
+        "multiply_select_fusion": 15,
+        "request_J": 15,
+        "subtract_exponential_fusion": 15,
+        "subtract_exponential_fusion.1": 15,
+        "subtract_multiply_fusion": 15,
+        "subtract_multiply_fusion.1": 15,
+        "subtract_multiply_fusion.2": 15,
+        "subtract_multiply_fusion.3": 15,
+        "subtract_multiply_fusion.4": 15,
+        "transpose_copy_fusion": 15,
+        "transpose_copy_fusion.1": 15,
+        "transpose_copy_fusion.2": 15,
+        "transpose_copy_fusion.3": 15,
+        "transpose_copy_fusion.4": 15,
+        "transpose_copy_fusion.5": 15,
+        "wrapped_reduce": 15,
+        "wrapped_reduce-window": 15,
+        "wrapped_reduce-window.1": 15,
+        "wrapped_reduce-window.10": 15,
+        "wrapped_reduce-window.11": 15,
+        "wrapped_reduce-window.12": 15,
+        "wrapped_reduce-window.13": 15,
+        "wrapped_reduce-window.2": 15,
+        "wrapped_reduce-window.3": 15,
+        "wrapped_reduce-window.4": 15,
+        "wrapped_reduce-window.5": 15,
+        "wrapped_reduce-window.6": 15,
+        "wrapped_reduce-window.7": 15,
+        "wrapped_reduce-window.8": 15,
+        "wrapped_reduce-window.9": 15,
+        "wrapped_reduce.1": 15,
+        "wrapped_reduce.2": 15,
+        "wrapped_reduce.3": 15,
+        "wrapped_reduce.4": 15,
+        "wrapped_reduce.5": 15,
+        "wrapped_reduce.6": 15,
+        "wrapped_reduce.7": 15,
+        "wrapped_reduce.8": 15
+      }
+    }
+  },
+  "narrow-screen": {
+    "bert-b4-s128": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 5,
+      "fixture_sha256": "b905bc56017662f72ac7aba1b291d69799469935b4e0bbd4b6ef39490018e858",
+      "delta_vs_joint_ns": {
+        "N": 16959.5
+      },
+      "joint_aa_floor_ns": 5702.875,
+      "partitions": null
+    },
+    "bert-b4-s16": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 5,
+      "fixture_sha256": "4f959d56372341ec7796c708cece265ccb680512e8e986bbf9c604e25520d124",
+      "delta_vs_joint_ns": {
+        "N": 2079.5
+      },
+      "joint_aa_floor_ns": 869.0,
+      "partitions": null
+    },
+    "bert-b4-s64": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 5,
+      "fixture_sha256": "abe06352b9c7e394e770970fe74ba2c5e81a5b88aac4b08c8609669e2b0c92bc",
+      "delta_vs_joint_ns": {
+        "N": 5099.5
+      },
+      "joint_aa_floor_ns": 3858.75,
+      "partitions": null
+    }
+  },
+  "full-request-cap": {
+    "bert-b4-s128": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 5,
+      "fixture_sha256": "d305a9c4bb39e25083f089caab285da8bc450ce5e94204c06a9903b0de512da6",
+      "delta_vs_joint_ns": {
+        "cap-1": 12555.0,
+        "cap-2": 5854.5
+      },
+      "joint_aa_floor_ns": 4785.875,
+      "partitions": {
+        "J": [
+          2
+        ],
+        "cap-1": [],
+        "cap-2": [
+          2
+        ]
+      }
+    },
+    "bert-b4-s16": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 5,
+      "fixture_sha256": "4cfa63d5816f99e1cf9bd6b66736813995886defca7165ccd48d9b04596ed875",
+      "delta_vs_joint_ns": {
+        "cap-1": -534.5,
+        "cap-2": 370.5
+      },
+      "joint_aa_floor_ns": 1014.875,
+      "partitions": {
+        "J": [],
+        "cap-1": [],
+        "cap-2": []
+      }
+    },
+    "bert-b4-s64": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 5,
+      "fixture_sha256": "9aa3ed5c90360df3a8ec5e8da053e46b14b754c1bccc457c552cc70a5847a678",
+      "delta_vs_joint_ns": {
+        "cap-1": 2870.0,
+        "cap-2": 1090.5
+      },
+      "joint_aa_floor_ns": 2138.0,
+      "partitions": {
+        "J": [
+          2
+        ],
+        "cap-1": [],
+        "cap-2": [
+          2
+        ]
+      }
+    },
+    "resnet18-b1": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 5,
+      "fixture_sha256": "89b917b9ef9af9a9911cdd87ff52f58d6724793083d014ca0d733cb644300281",
+      "delta_vs_joint_ns": {
+        "cap-1": 41925.0,
+        "cap-2": 16529.5
+      },
+      "joint_aa_floor_ns": 23649.25,
+      "partitions": {
+        "J": [
+          2
+        ],
+        "cap-1": [],
+        "cap-2": [
+          2
+        ]
+      }
+    },
+    "resnet18-b3": {
+      "affinity": [
+        28,
+        29,
+        30
+      ],
+      "processes": 5,
+      "fixture_sha256": "7483a47d206e4849d696632abd66722ba5c21eb12047ae821d08feb97d9a8368",
+      "delta_vs_joint_ns": {
+        "cap-1": 23630.5,
+        "cap-2": -113124.5
+      },
+      "joint_aa_floor_ns": 69969.625,
+      "partitions": {
+        "J": [
+          2
+        ],
+        "cap-1": [],
+        "cap-2": [
+          2
+        ]
+      }
+    }
+  },
+  "mechanism-repeat": [
+    {
+      "case": "large_work",
+      "affinity": [
+        20
+      ],
+      "processes": 5,
+      "partitions": [],
+      "joint_minus_separate_ns": -394169.0,
+      "serial_minus_joint_ns": 2639.0,
+      "module_off_minus_joint_ns": 1260.0,
+      "repeatability_floor_ns": 2769.625
+    },
+    {
+      "case": "large_work",
+      "affinity": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "processes": 5,
+      "partitions": [
+        4
+      ],
+      "joint_minus_separate_ns": -220457.0,
+      "serial_minus_joint_ns": 63084.5,
+      "module_off_minus_joint_ns": 61829.5,
+      "repeatability_floor_ns": 3461.125
+    },
+    {
+      "case": "t_E1_chain",
+      "affinity": [
+        20
+      ],
+      "processes": 5,
+      "partitions": [],
+      "joint_minus_separate_ns": -10965.0,
+      "serial_minus_joint_ns": 184.5,
+      "module_off_minus_joint_ns": 115.0,
+      "repeatability_floor_ns": 84.875
+    },
+    {
+      "case": "t_E1_chain",
+      "affinity": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "processes": 5,
+      "partitions": [
+        4
+      ],
+      "joint_minus_separate_ns": -11464.5,
+      "serial_minus_joint_ns": 70.0,
+      "module_off_minus_joint_ns": 999.5,
+      "repeatability_floor_ns": 468.875
+    },
+    {
+      "case": "two_sites_large",
+      "affinity": [
+        20
+      ],
+      "processes": 5,
+      "partitions": [],
+      "joint_minus_separate_ns": -9389.5,
+      "serial_minus_joint_ns": 234.5,
+      "module_off_minus_joint_ns": 220.0,
+      "repeatability_floor_ns": 447.875
+    },
+    {
+      "case": "two_sites_large",
+      "affinity": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "processes": 5,
+      "partitions": [
+        4
+      ],
+      "joint_minus_separate_ns": -7020.5,
+      "serial_minus_joint_ns": -955.0,
+      "module_off_minus_joint_ns": -920.0,
+      "repeatability_floor_ns": 103.75
+    },
+    {
+      "case": "two_sites_small",
+      "affinity": [
+        20
+      ],
+      "processes": 5,
+      "partitions": [],
+      "joint_minus_separate_ns": -760.0,
+      "serial_minus_joint_ns": -35.0,
+      "module_off_minus_joint_ns": -10.0,
+      "repeatability_floor_ns": 27.25
+    },
+    {
+      "case": "two_sites_small",
+      "affinity": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "processes": 5,
+      "partitions": [],
+      "joint_minus_separate_ns": -390.0,
+      "serial_minus_joint_ns": 10.0,
+      "module_off_minus_joint_ns": 15.0,
+      "repeatability_floor_ns": 42.5
+    }
+  ],
+  "full-cap-audit": {
+    "bert-b4-s128": {
+      "target": "bitcast_reduce_fusion",
+      "case": "bert-b4-s128",
+      "candidates": {
+        "cap-1": {
+          "artifact_deltas": {
+            "bitcast_reduce_fusion_kernel_module.ir-with-opt.ll": {
+              "before": "b3ee357cd6f6d1808cf115acba9a79a81a25efef530427837cfc51ff29428865",
+              "after": "a64f33a1e3bf918933819fc524c2d1f48a06ee4aee9a08cf3ec39b0605567c8f"
+            },
+            "cpu_after_optimizations-buffer-assignment.txt": {
+              "before": "1957db438b53c79e15c63cca214357c4ac59f05d4b6648f568871f8fd002c9ee",
+              "after": "070bc739452fd933257971463bb9850b706ed4b800b1f508c3ab6216c8ba1dd1"
+            },
+            "obj-file.bitcast_reduce_fusion_kernel_module.o": {
+              "before": "fe8ab2aecbd9f23d5081156632805344335f0e4125e2e711ceb8cd2bef9b49ce",
+              "after": "11ed5859ba2c3384c5f71209ad48e5d9b5877ef0e9b9f9821e106b49197fb0ac"
+            }
+          },
+          "optimized_function_deltas": {
+            "bitcast_reduce_fusion": {
+              "before": "771eb765179f0a5546f105ecbe8ac94c8c7f77e83d84076a3946d170855a2a1c",
+              "after": "67ef019ce8f79a676efa923ca92e4ccfe68757230e2cea1d6b43f58f6f052e52"
+            }
+          }
+        },
+        "cap-2": {
+          "artifact_deltas": {},
+          "optimized_function_deltas": {}
+        }
+      }
+    },
+    "bert-b4-s64": {
+      "target": "bitcast_reduce_fusion",
+      "case": "bert-b4-s64",
+      "candidates": {
+        "cap-1": {
+          "artifact_deltas": {
+            "bitcast_reduce_fusion_kernel_module.ir-with-opt.ll": {
+              "before": "17d879b635f06c2583bf8bf8850b8ca9d783665fba220ffa344a58c87b20531a",
+              "after": "ce0dd5ec4d2278d4657e31e90a026d32d53e66919615c86d3d9a1246f93c73b6"
+            },
+            "cpu_after_optimizations-buffer-assignment.txt": {
+              "before": "044f32a5ff78c39d0f355197f94c5a8a509ec8afcdca0cf839e7acc811b7dd05",
+              "after": "6cc8e28c24fba5d3ee43a8f4f61add12ed1f8e680dc40492e9370dde13e8a0dc"
+            },
+            "obj-file.bitcast_reduce_fusion_kernel_module.o": {
+              "before": "f6b35d3406efa2a19a8728bf34ed89b59f9fe4df8fd8057d023b87f87d999893",
+              "after": "a23ccbb1f92d68f31fd98aea81e2fff0817caa1c04488db89bb47e478e0ce043"
+            }
+          },
+          "optimized_function_deltas": {
+            "bitcast_reduce_fusion": {
+              "before": "35a29969a899767c063efeaacdfcaa6fd7e1d9c4467ed2e435133643a2ff46d1",
+              "after": "9550df879512828b66509fe54fa07717622ae650a7d4ff0614e6f45e3be9cf0a"
+            }
+          }
+        },
+        "cap-2": {
+          "artifact_deltas": {},
+          "optimized_function_deltas": {}
+        }
+      }
+    },
+    "resnet18-b1": {
+      "target": "bitcast_reduce_fusion",
+      "case": "resnet18-b1",
+      "candidates": {
+        "cap-1": {
+          "artifact_deltas": {
+            "bitcast_reduce_fusion_kernel_module.ir-with-opt.ll": {
+              "before": "a4dddde0df565e3f2473460592041856bfda185200c77b3366496cb3fb498e85",
+              "after": "e6cd9313d7bc5c00f63f0d4fbf8c58dfaf28827dc08cc4f202a614fbfee32759"
+            },
+            "cpu_after_optimizations-buffer-assignment.txt": {
+              "before": "aca5a0a6fdcc6e3af6e40aa39f3db109e5a89ede34e0d3f50dbc01adb90a2c48",
+              "after": "b83a5d68cb9bd51e142921ab052fcf0bf936fc1f1f8e77d8eaf09f348a92046e"
+            },
+            "obj-file.bitcast_reduce_fusion_kernel_module.o": {
+              "before": "43fd369341956e630ed1990a40d3f7fc1d67b68e831cab11899f6f98dc181948",
+              "after": "3285df5be57b6578f62b3c637a69e6833113f62648fdded17b3741de14c0a900"
+            }
+          },
+          "optimized_function_deltas": {
+            "bitcast_reduce_fusion": {
+              "before": "411f4a180fb6985908adb7a8e112ee9b290749cd5c22b94989dc6d0d9815ea39",
+              "after": "41a0c8009cb43a7017ddc367be8c4913c525170e4a0196a9ae54ecf14df86423"
+            }
+          }
+        },
+        "cap-2": {
+          "artifact_deltas": {},
+          "optimized_function_deltas": {}
+        }
+      }
+    }
+  }
+}

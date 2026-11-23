@@ -14,7 +14,7 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def export(model_dir, texts, length, output):
+def export(model_dir, texts, length, output, full_request=False):
     torch.set_num_threads(1)
     model = AutoModel.from_pretrained(model_dir, local_files_only=True,
                                       use_safetensors=True, attn_implementation="eager").eval()
@@ -35,6 +35,17 @@ def export(model_dir, texts, length, output):
             "input": features.numpy(), "mask": inputs["attention_mask"].numpy(),
             "reference": reference.numpy(),
         }
+        if full_request:
+            embeddings = model.embeddings
+            arrays.update(
+                token_ids=inputs["input_ids"].numpy().astype(np.int32),
+                token_types=inputs["token_type_ids"].numpy().astype(np.int32),
+                word_table=embeddings.word_embeddings.weight.numpy(),
+                position_table=embeddings.position_embeddings.weight.numpy(),
+                type_table=embeddings.token_type_embeddings.weight.numpy(),
+                embedding_scale=embeddings.LayerNorm.weight.numpy(),
+                embedding_bias=embeddings.LayerNorm.bias.numpy(),
+            )
         for idx, layer in enumerate(model.encoder.layer):
             modules = {
                 "query": layer.attention.self.query, "key": layer.attention.self.key,
@@ -50,7 +61,7 @@ def export(model_dir, texts, length, output):
             np.savez(file, **arrays)
     metadata = {
         "model": "google/bert_uncased_L-2_H-128_A-2", "torch": torch.__version__,
-        "length": length, "examples": len(lines), "texts_sha256": sha(texts),
+        "full_request": full_request, "length": length, "examples": len(lines), "texts_sha256": sha(texts),
         "sources": {name: sha(model_dir / name) for name in ("config.json", "vocab.txt", "model.safetensors")},
         "fixture_sha256": sha(output),
     }
@@ -63,5 +74,6 @@ if __name__ == "__main__":
     parser.add_argument("texts", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--length", type=int, default=64)
+    parser.add_argument("--full-request", action="store_true")
     args = parser.parse_args()
-    export(args.model, args.texts, args.length, args.output)
+    export(args.model, args.texts, args.length, args.output, args.full_request)
