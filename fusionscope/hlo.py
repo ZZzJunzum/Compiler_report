@@ -265,3 +265,29 @@ def is_zero(v):
     while v.op.kind in ("broadcast","reshape","bitcast") and len(v.parents)==1:
         v=v.parents[0]
     return v.op.kind=="constant" and v.op.operands in ("0","0.0","-0","-0.0")
+
+
+def kernel_structure(hlo):
+    mod = Module(hlo)
+    ops = {op.name:op for op in mod.comps[mod.entry]}
+    root = next(op for op in ops.values() if op.root)
+    outputs = REF.findall(root.operands) if root.kind == "tuple" else [root.name]
+
+    def dependencies(roots):
+        seen, stack = set(), list(roots)
+        while stack:
+            name = stack.pop()
+            if name not in seen:
+                seen.add(name)
+                stack.extend(REF.findall(ops[name].operands))
+        return seen
+
+    main, obs = dependencies(outputs[:1]), dependencies(outputs[1:])
+    result = []
+    for name, op in ops.items():
+        if op.kind in ("fusion", "custom-call", "reduce", "reduce-window", "while"):
+            role = "shared" if name in main and name in obs else "main" if name in main else "observer"
+            annotation = re.search(r'"outer_dimension_partitions"\s*:\s*\[([^\]]+)\]', op.attrs)
+            partitions = list(map(int,re.findall(r"\d+",annotation[1]))) if annotation else []
+            result.append(dict(name=name, kind=op.kind, role=role, partitions=partitions))
+    return result

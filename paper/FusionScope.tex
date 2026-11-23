@@ -1,4 +1,15 @@
 % Build from the repository root using the commands in README.md.
+\ifdefined\ISPASSReview
+  \documentclass[conference,10pt,letterpaper]{IEEEtran}
+  \usepackage{graphicx}
+  \usepackage{amsmath}
+  \usepackage{cite}
+  \usepackage[hidelinks]{hyperref}
+  \pdfstringdefDisableCommands{\def\us{ microseconds}}
+  \newcommand{\Description}[1]{}
+  \title{When Activation Statistics Change the Schedule: A Controlled Study of XLA CPU}
+  \author{\IEEEauthorblockN{Anonymous Author(s)}}
+\else
 \documentclass[sigplan,10pt,review,anonymous,nonacm]{acmart}
 \setcopyright{none}
 \settopmatter{printacmref=false,printfolios=true}
@@ -6,20 +17,31 @@
 \acmConference[CS323 Research Report]{CS323 Research Report}{Fall 2026}{}
 \acmDOI{}
 \acmISBN{}
+  \title[Partitioning Row-Wise Activation Counts]{When Does Partitioning a Row-Wise Count Pay? A Controlled Study of Output Shape and CPU Availability in XLA}
+  \author{Anonymous Author(s)}
+  \renewcommand{\shortauthors}{Anonymous Author(s)}
+\fi
 \usepackage{booktabs}
 \newcommand{\us}{\ensuremath{\,\mu\mathrm{s}}}
 \input{paper/partition_numbers.tex}
-\title[Partitioning Row-Wise Activation Counts]{When Does Partitioning a Row-Wise Count Pay? A Controlled Study of Output Shape and CPU Availability in XLA}
-\author{Anonymous Author(s)}
-\renewcommand{\shortauthors}{Anonymous Author(s)}
+
+\newcommand{\PaperAbstract}{
+Returning activation summaries alongside a neural network's main output changes which intermediate tensors XLA materializes and which CPU loops it parallelizes. In an affine chain, computing two row counts jointly eliminates two intermediate masks. Relative to independent counting, it takes 74.47\us{} longer with one allowed logical CPU and saves 23.73\us{} at the host's default affinity. We trace task assignment through the generated code and show that partitioning can either hurt or help an isolated counting kernel at default affinity. A matched split control separates task assignment from executable boundaries. In one case, splitting and disabling assignment makes the program faster overall, even though disabling assignment slows the same split program. On four previously unseen graph structures, a fixed scoped decision rule increases total cost by 17.1\% at 1,000 calls with cold builds. These results establish when an isolated observer can mislead a compiler decision for a program with a downstream output.
+}
 \begin{document}
+\ifdefined\ISPASSReview
+  \maketitle
+  \pagestyle{plain}
+  \thispagestyle{plain}
+\fi
 \begin{abstract}
-Returning the primary output of a neural-network fragment together with two activation counts gives a CPU compiler a choice about where to parallelize the reductions. On an affine chain, joint row counting costs 74.47\us{} more than independent counting with one allowed logical CPU and saves 23.73\us{} at the machine's default affinity of twelve. An identity-readout reduction isolates the counting kernel. Even at default affinity, its partitioned binary costs an extra 32.20\us{} at $288\times160$ but saves 852.63\us{} at $1536\times1024$. A second calendar date reproduces the single-CPU reversal and the large and small intervention controls, with different effect sizes. A constant-work shape sweep, compiler-pass intervention, object-code comparison and thread CPU times distinguish the output-shape trigger from the runtime crossover. We evaluate two local alternatives, a checked packed reduction and a separately compiled observer with its own assignment setting. Four previously unseen graph structures test frozen decision rules against fixed, resource-only and grain-only policies, with selection and every required build charged. At 1,000 calls their total-cost ratios to the strongest simple comparator are \PackedRatio{} and \ScopedRatio{}. The measurements identify a reproducible failure mode and the limits of transferring a rule from a reduced program to a program that must compute a downstream output.
+\PaperAbstract
 \end{abstract}
-\maketitle
+\ifdefined\ISPASSReview\else\maketitle\fi
+
 
 \section{Problem and relation to prior work}
-An instrumentation client requests the normal tensor $y$ and the numbers of positive preactivations at two specified sites. For a two-dimensional site, a global count returns a scalar. A last-axis count returns one integer per row. A compiler may combine both counters, eliminate intermediate masks, and change how the counting loop is divided across CPU tasks. Each of these decisions can affect the time until the caller receives all its outputs.
+Activation monitoring can return a compact summary alongside a model prediction. The extra output creates dependencies on intermediate activations that can change materialization and scheduling. We study a concrete request for the normal tensor $y$ and the numbers of positive preactivations at two specified sites. For a two-dimensional site, a global count returns a scalar. A last-axis count returns one integer per row. A compiler may combine both counters, eliminate intermediate masks, and change how the counting loop is divided across CPU tasks. Each of these decisions can affect the time until the caller receives all its outputs.
 
 Real et al.\ already described a closely related mechanism in the 2023 version of AutoNumerics-Zero~\cite{autonumericszero}. In their single-thread exponential benchmark, XLA routed a long fusion through its CPU parallel dispatcher. Two shorter fusions in an evolved implementation avoided that path. TapirXLA had also studied the representation and optimization of parallelism in XLA on multicore CPUs~\cite{tapirxla}. Combining aggregates over shared inputs and jointly producing an array and a scalar have precedents in SystemML and Weld~\cite{systemml,weld}. We examine three properties of the resulting program. With the same two producer sites, we ask which output shapes admit partitioning, whether the partition pays at the machine's original affinity, and whether a choice that works for the isolated observer survives the cost of computing the real output.
 
@@ -62,6 +84,7 @@ Figure~\ref{fig:sweep} follows the same mathematical program at 1, 4, 12, 48, 14
 \caption{Native joint minus pass-disabled row latency in \(\mu\)s. Each cell gives the paired difference and its floor. Positive values favor disabling assignment.}
 \label{tab:scale}
 \centering\small
+\ifdefined\ISPASSReview\setlength{\tabcolsep}{3pt}\fi
 \begin{tabular}{@{}lrrr@{}}\toprule
 Allowed CPUs & Full chain & $288\times160$ & $1536\times1024$\\\midrule
 1 & $+215.27/3.04$ & $+113.60/7.23$ & $+92.28/88.96$\\
@@ -100,8 +123,9 @@ Static choices have zero selection cost apart from the packed legality check. Th
 \caption{Held-out total cost relative to fixed native joint. The first three alternatives pay every selected build. The final column credits the scoped rule for an existing native main executable.}
 \label{tab:budget}
 \centering\small
+\ifdefined\ISPASSReview\setlength{\tabcolsep}{3pt}\fi
 \begin{tabular}{@{}rcccc@{}}\toprule
-Calls & Fixed packed & Packed rule & Scoped rule & Reuse main\\\midrule
+Calls & Fixed packed & Pack rule & Scope rule & Reuse main\\\midrule
 1 & \FixedPackedOne & \PackedOneNative & \ScopedOneNative & \ReusableOne\\
 100 & \FixedPackedHundred & \PackedHundredNative & \ScopedHundredNative & \ReusableHundred\\
 1,000 & \FixedPackedThousand & \PackedThousandNative & \ScopedThousandNative & \ReusableThousand\\
@@ -130,6 +154,10 @@ Earlier experiments measured 82 pairs in which joint reduction eliminated the ta
 
 \paragraph{Reproducibility.}
 We publish the rules, timings, per-seed output checks, affinity masks, per-thread samples, pass snapshots, LLVM, objects and charged builds. The documented replay reconstructs the repeatability floors, fitted rules and all held-out cells. The dates come from the original axis and intervention sessions.
-\bibliographystyle{ACM-Reference-Format}
+\ifdefined\ISPASSReview
+  \bibliographystyle{IEEEtran}
+\else
+  \bibliographystyle{ACM-Reference-Format}
+\fi
 \bibliography{paper/references}
 \end{document}

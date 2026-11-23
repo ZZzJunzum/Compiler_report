@@ -1,0 +1,168 @@
+diff --git a/xla/service/cpu/parallel_task_assignment.cc b/xla/service/cpu/parallel_task_assignment.cc
+index 9cf4515..99df318 100644
+--- a/xla/service/cpu/parallel_task_assignment.cc
++++ b/xla/service/cpu/parallel_task_assignment.cc
+@@ -20,6 +20,7 @@ limitations under the License.
+ #include <cmath>
+ #include <cstdint>
+ #include <cstdlib>
++#include <limits>
+ #include <memory>
+ #include <string_view>
+ #include <utility>
+@@ -205,6 +206,119 @@ int64_t ParallelTaskAssignment::GetTargetParallelTaskCount(
+   return 1;
+ }
+ 
++namespace {
++
++bool IsPredicateCountInput(const HloInstruction* input) {
++  while (input->opcode() == HloOpcode::kBitcast ||
++         input->opcode() == HloOpcode::kReshape) {
++    input = input->operand(0);
++  }
++  return input->opcode() == HloOpcode::kConvert &&
++         input->operand(0)->shape().element_type() == PRED;
++}
++
++bool IsPairedPredicateReduction(const HloInstruction* reduce) {
++  if (reduce->opcode() != HloOpcode::kReduce || reduce->operand_count() != 4 ||
++      !reduce->shape().IsTuple() || reduce->shape().tuple_shapes_size() != 2) {
++    return false;
++  }
++  const HloInstruction* combine = reduce->to_apply()->root_instruction();
++  return combine->opcode() == HloOpcode::kTuple &&
++         combine->operand_count() == 2 &&
++         combine->operand(0)->opcode() == HloOpcode::kAdd &&
++         combine->operand(1)->opcode() == HloOpcode::kAdd &&
++         IsPredicateCountInput(reduce->operand(0)) &&
++         IsPredicateCountInput(reduce->operand(1));
++}
++
++HloInstruction* FindRowCountFusion(HloInstruction* root) {
++  if (root->opcode() != HloOpcode::kTuple || root->operand_count() != 3) {
++    return nullptr;
++  }
++  HloInstruction* first = root->mutable_operand(1);
++  HloInstruction* second = root->mutable_operand(2);
++  const Shape& shape = first->shape();
++  if (first->opcode() != HloOpcode::kGetTupleElement ||
++      second->opcode() != HloOpcode::kGetTupleElement ||
++      first->tuple_index() != 0 || second->tuple_index() != 1 ||
++      !shape.IsArray() || shape.element_type() != S32 ||
++      shape.dimensions().size() != 1 || shape.dimensions(0) == 0 ||
++      second->shape().element_type() != S32 ||
++      second->shape().dimensions().size() != 1 ||
++      shape.dimensions(0) != second->shape().dimensions(0)) {
++    return nullptr;
++  }
++  HloInstruction* fusion = first->mutable_operand(0);
++  if (fusion != second->operand(0) || fusion->opcode() != HloOpcode::kFusion ||
++      fusion->shape().tuple_shapes_size() != 2 || fusion->user_count() != 2 ||
++      first->user_count() != 1 || second->user_count() != 1) {
++    return nullptr;
++  }
++  // The fusion's two direct users feed only the output tuple. Its task count
++  // cannot affect a producer on the path to the main result.
++  const HloInstruction* fused_root = fusion->fused_expression_root();
++  const HloInstruction* reduce = fused_root;
++  if (fused_root->opcode() == HloOpcode::kTuple &&
++      fused_root->operand_count() == 2) {
++    const HloInstruction* left = fused_root->operand(0);
++    const HloInstruction* right = fused_root->operand(1);
++    if (left->opcode() == HloOpcode::kGetTupleElement &&
++        right->opcode() == HloOpcode::kGetTupleElement &&
++        left->operand(0) == right->operand(0)) {
++      reduce = left->operand(0);
++    }
++  }
++  if (!IsPairedPredicateReduction(reduce)) {
++    return nullptr;
++  }
++  return fusion;
++}
++
++int64_t LargestOperandElementCount(const HloInstruction& fusion) {
++  int64_t largest = 0;
++  for (const HloInstruction* operand : fusion.operands()) {
++    if (!operand->shape().IsArray()) {
++      continue;
++    }
++    int64_t elements = 1;
++    for (int64_t dim : operand->shape().dimensions()) {
++      if (dim != 0 && elements > std::numeric_limits<int64_t>::max() / dim) {
++        elements = std::numeric_limits<int64_t>::max();
++        break;
++      }
++      elements *= dim;
++    }
++    largest = std::max(largest, elements);
++  }
++  return largest;
++}
++
++absl::StatusOr<std::vector<int64_t>> ParsePartitionPolicy(std::string_view spec) {
++  std::vector<int64_t> fields;
++  while (!spec.empty()) {
++    const size_t separator = spec.find(':');
++    const std::string_view field = spec.substr(0, separator);
++    const char* end = field.data() + field.size();
++    int64_t value = 0;
++    const auto parsed = std::from_chars(field.data(), end, value);
++    if (parsed.ec != std::errc() || parsed.ptr != end || value < 1) {
++      break;
++    }
++    fields.push_back(value);
++    if (separator == std::string_view::npos && fields.size() == 3) {
++      return fields;
++    }
++    if (separator == std::string_view::npos || fields.size() == 3) {
++      break;
++    }
++    spec.remove_prefix(separator + 1);
++  }
++  return absl::InvalidArgumentError(
++      "FUSIONSCOPE_CPU_PARTITION_POLICY expects <cpus>:<elements>:<rows>");
++}
++
++}  // namespace
++
+ absl::StatusOr<bool> ParallelTaskAssigner::RunImpl(
+     HloModule* module,
+     const absl::flat_hash_set<absl::string_view>& execution_threads) {
+@@ -258,6 +372,35 @@ absl::StatusOr<bool> ParallelTaskAssigner::RunImpl(
+               << " native=" << native_count << " requested=" << requested;
+   }
+ 
++  // Calibrated caps preserve the upstream cost model as an upper bound.
++  if (const char* setting = std::getenv("FUSIONSCOPE_CPU_PARTITION_POLICY")) {
++    if (std::getenv("FUSIONSCOPE_CPU_PARTITION") != nullptr) {
++      return absl::InvalidArgumentError("Partition interventions are exclusive");
++    }
++    auto fields_or_status = ParsePartitionPolicy(setting);
++    if (!fields_or_status.ok()) {
++      return fields_or_status.status();
++    }
++    const auto& fields = *fields_or_status;
++    HloInstruction* fusion =
++        FindRowCountFusion(module->entry_computation()->root_instruction());
++    auto it = hlo_to_parallel_tasks.find(fusion);
++    if (fusion != nullptr && it != hlo_to_parallel_tasks.end()) {
++      const int64_t rows = fusion->shape().tuple_shapes(0).dimensions(0);
++      const int64_t elements = LargestOperandElementCount(*fusion);
++      const int64_t requested =
++          std::max(int64_t{1}, std::min({it->second, fields[0],
++                                        elements / fields[1], rows / fields[2]}));
++      VLOG(1) << "FusionScope CPU calibrated partition: " << fusion->name()
++              << " native=" << it->second << " requested=" << requested;
++      if (requested == 1) {
++        hlo_to_parallel_tasks.erase(it);
++      } else {
++        it->second = requested;
++      }
++    }
++  }
++
+   // Assign parallel tasks to target specific instructions in 'module'.
+   // TODO(b/27458679) Support inter-op parallelism.
+   bool changed = AssignParallelTasks(module, hlo_to_parallel_tasks);

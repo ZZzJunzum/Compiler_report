@@ -15,6 +15,7 @@ from time import perf_counter_ns
 from zipfile import ZipFile
 
 from fusionscope.common import ROOT, dump, read, sha
+from fusionscope.hlo import kernel_structure
 from fusionscope.axis_probe.collect import identities
 from fusionscope.axis_probe.design import now
 from fusionscope.phase2.experiment import csv_text, zip_write
@@ -50,33 +51,6 @@ def lock(phase):
     if phase == "holdout":
         paths += [SEAL, Path(__file__).with_name("policies.py")]
     return {p.name:sha(p) for p in paths}
-
-
-def kernel_structure(hlo):
-    from fusionscope.hlo import Module, REF
-    mod = Module(hlo)
-    ops = {op.name:op for op in mod.comps[mod.entry]}
-    root = next(op for op in ops.values() if op.root)
-    outputs = REF.findall(root.operands) if root.kind == "tuple" else [root.name]
-
-    def dependencies(roots):
-        seen, stack = set(), list(roots)
-        while stack:
-            name = stack.pop()
-            if name not in seen:
-                seen.add(name)
-                stack.extend(REF.findall(ops[name].operands))
-        return seen
-
-    main, obs = dependencies(outputs[:1]), dependencies(outputs[1:])
-    result = []
-    for name, op in ops.items():
-        if op.kind in ("fusion", "custom-call", "reduce", "reduce-window", "while"):
-            role = "shared" if name in main and name in obs else "main" if name in main else "observer"
-            annotation = re.search(r'"outer_dimension_partitions"\s*:\s*\[([^\]]+)\]', op.attrs)
-            partitions = list(map(int,re.findall(r"\d+",annotation[1]))) if annotation else []
-            result.append(dict(name=name, kind=op.kind, role=role, partitions=partitions))
-    return result
 
 
 def capture(folder, phase, env):

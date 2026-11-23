@@ -1,0 +1,183 @@
+{
+  "revision": "1d11871",
+  "phase": "holdout",
+  "probes_only": true,
+  "fixtures": {
+    "convnext-1-b1": {
+      "model": "convnext",
+      "layer": 1,
+      "torch": "2.9.1+cpu",
+      "checkpoint_url": "https://download.pytorch.org/models/convnext_tiny-983f1562.pth",
+      "checkpoint_sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+      "fixture_sha256": "bc2a83115cbf41d87ee3db4a2d18059f1a2effbdb1a503e480b3b8e1eca1a99f",
+      "images": [
+        {
+          "name": "dog1.jpg",
+          "sha256": "828986ba0cdd909e3f6029d357938efba67d236350f724224b2e45cf0af0841f"
+        }
+      ],
+      "observer_fusions": {
+        "bitcast_reduce_fusion": [
+          2
+        ]
+      },
+      "main_output_matches_torchvision": true
+    },
+    "convnext-1-b2": {
+      "model": "convnext",
+      "layer": 1,
+      "torch": "2.9.1+cpu",
+      "checkpoint_url": "https://download.pytorch.org/models/convnext_tiny-983f1562.pth",
+      "checkpoint_sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+      "fixture_sha256": "45e6152bd944f25f6f48990ab5066d8d46de2419bb4c5a90249b1f03e84d6d47",
+      "images": [
+        {
+          "name": "dog1.jpg",
+          "sha256": "828986ba0cdd909e3f6029d357938efba67d236350f724224b2e45cf0af0841f"
+        },
+        {
+          "name": "dog2.jpg",
+          "sha256": "91c383f13fe7baf1c5306def5f50cc5bb0241e64065c081ad57671d33c503891"
+        }
+      ],
+      "observer_fusions": {
+        "bitcast_reduce_fusion": [
+          2
+        ]
+      },
+      "main_output_matches_torchvision": true
+    },
+    "convnext-3-b1": {
+      "model": "convnext",
+      "layer": 3,
+      "torch": "2.9.1+cpu",
+      "checkpoint_url": "https://download.pytorch.org/models/convnext_tiny-983f1562.pth",
+      "checkpoint_sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+      "fixture_sha256": "ef9a4659b668994e5b2eefb57d05da67daa3d877c2fd89f9468936d4420ef8fa",
+      "images": [
+        {
+          "name": "dog1.jpg",
+          "sha256": "828986ba0cdd909e3f6029d357938efba67d236350f724224b2e45cf0af0841f"
+        }
+      ],
+      "observer_fusions": {
+        "bitcast_reduce_fusion": [
+          2
+        ]
+      },
+      "main_output_matches_torchvision": true
+    },
+    "convnext-3-b2": {
+      "model": "convnext",
+      "layer": 3,
+      "torch": "2.9.1+cpu",
+      "checkpoint_url": "https://download.pytorch.org/models/convnext_tiny-983f1562.pth",
+      "checkpoint_sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+      "fixture_sha256": "ede8379424665edb7a2b3eeb3d57cb71fb1f0b5354deba41bb3829f7c9294511",
+      "images": [
+        {
+          "name": "dog1.jpg",
+          "sha256": "828986ba0cdd909e3f6029d357938efba67d236350f724224b2e45cf0af0841f"
+        },
+        {
+          "name": "dog2.jpg",
+          "sha256": "91c383f13fe7baf1c5306def5f50cc5bb0241e64065c081ad57671d33c503891"
+        }
+      ],
+      "observer_fusions": {
+        "bitcast_reduce_fusion": [
+          2
+        ]
+      },
+      "main_output_matches_torchvision": true
+    },
+    "mobilenet-10-b1": {
+      "model": "mobilenet",
+      "layer": 10,
+      "torch": "2.9.1+cpu",
+      "checkpoint_url": "https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth",
+      "checkpoint_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+      "fixture_sha256": "1e65b34040f8efaa61d5abcbb18a5e9b67b67161e3473f2d1f31acb672eb5cf3",
+      "images": [
+        {
+          "name": "dog1.jpg",
+          "sha256": "828986ba0cdd909e3f6029d357938efba67d236350f724224b2e45cf0af0841f"
+        }
+      ],
+      "observer_fusions": {
+        "bitcast_reduce_fusion": [
+          2
+        ]
+      },
+      "main_output_matches_torchvision": true
+    },
+    "mobilenet-10-b2": {
+      "model": "mobilenet",
+      "layer": 10,
+      "torch": "2.9.1+cpu",
+      "checkpoint_url": "https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth",
+      "checkpoint_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+      "fixture_sha256": "de30d21f5240db99179d72092a7eddc52af82a880558de26d60efe824e8f2865",
+      "images": [
+        {
+          "name": "dog1.jpg",
+          "sha256": "828986ba0cdd909e3f6029d357938efba67d236350f724224b2e45cf0af0841f"
+        },
+        {
+          "name": "dog2.jpg",
+          "sha256": "91c383f13fe7baf1c5306def5f50cc5bb0241e64065c081ad57671d33c503891"
+        }
+      ],
+      "observer_fusions": {
+        "bitcast_reduce_fusion": [
+          2
+        ]
+      },
+      "main_output_matches_torchvision": true
+    },
+    "mobilenet-5-b1": {
+      "model": "mobilenet",
+      "layer": 5,
+      "torch": "2.9.1+cpu",
+      "checkpoint_url": "https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth",
+      "checkpoint_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+      "fixture_sha256": "3e984be44b324cf3fd29dc9ad3cf1f7a1864e4e04f769b1666832defc7cc2646",
+      "images": [
+        {
+          "name": "dog1.jpg",
+          "sha256": "828986ba0cdd909e3f6029d357938efba67d236350f724224b2e45cf0af0841f"
+        }
+      ],
+      "observer_fusions": {
+        "bitcast_reduce_fusion": [
+          2
+        ]
+      },
+      "main_output_matches_torchvision": true
+    },
+    "mobilenet-5-b2": {
+      "model": "mobilenet",
+      "layer": 5,
+      "torch": "2.9.1+cpu",
+      "checkpoint_url": "https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth",
+      "checkpoint_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+      "fixture_sha256": "92db74e174a8abd5dd7c553775e6c9b8f658af96f54da9af40711b77c8b1b6cc",
+      "images": [
+        {
+          "name": "dog1.jpg",
+          "sha256": "828986ba0cdd909e3f6029d357938efba67d236350f724224b2e45cf0af0841f"
+        },
+        {
+          "name": "dog2.jpg",
+          "sha256": "91c383f13fe7baf1c5306def5f50cc5bb0241e64065c081ad57671d33c503891"
+        }
+      ],
+      "observer_fusions": {
+        "bitcast_reduce_fusion": [
+          2
+        ]
+      },
+      "main_output_matches_torchvision": true
+    }
+  }
+}

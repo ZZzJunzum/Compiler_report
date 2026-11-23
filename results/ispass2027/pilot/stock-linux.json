@@ -1,0 +1,149 @@
+{
+  "runs": {
+    "stock-linux-controls-two_sites_small": {
+      "case": "two_sites_small",
+      "affinity": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "rounds": 4,
+      "fixture_sha256": null,
+      "output_checks_passed": true,
+      "joint_hlo_sha256": "d3af7a870e9339c6b0e1741848eba1bc3b9e4bfb349bf383c3ad5b76a1780ab9",
+      "partitions": {
+        "convert_reduce_fusion": []
+      }
+    },
+    "stock-linux-controls-two_sites_large": {
+      "case": "two_sites_large",
+      "affinity": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "rounds": 4,
+      "fixture_sha256": null,
+      "output_checks_passed": true,
+      "joint_hlo_sha256": "1bf886c321d7718f8dd77f7f35cddb3d757caa666d108171322c3214377ca0c3",
+      "partitions": {
+        "convert_reduce_fusion": [
+          4
+        ]
+      }
+    },
+    "stock-linux-controls-large_work": {
+      "case": "large_work",
+      "affinity": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "rounds": 4,
+      "fixture_sha256": null,
+      "output_checks_passed": true,
+      "joint_hlo_sha256": "97dbe9da702e5647d6e0e06d6f04cf1477ea77b3dd78bcc07bc2a2368bcbb15a",
+      "partitions": {
+        "convert_reduce_fusion": [
+          4
+        ]
+      }
+    },
+    "stock-linux-confirm-chain": {
+      "case": "t_E1_chain",
+      "affinity": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "rounds": 4,
+      "fixture_sha256": null,
+      "output_checks_passed": true,
+      "joint_hlo_sha256": "309d9564e53b564bb47cf375cdf08e4da349efa6d117e98ffa31ee8b7bcdb4bf",
+      "partitions": {
+        "convert_reduce_fusion": [
+          4
+        ]
+      }
+    },
+    "stock-linux-resnet18": {
+      "case": "resnet18-layer1.0-dog",
+      "affinity": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "rounds": 4,
+      "fixture_sha256": "08bb3777211efdb03fb952a4d28ce1642cd594848cc21aebc1a76e37511961f7",
+      "output_checks_passed": true,
+      "joint_hlo_sha256": "2d68cf65a1b830a5c1fa0b4dc48506de20568da770618907a14eac46159438dc",
+      "partitions": {
+        "bitcast_reduce_fusion": [
+          2
+        ]
+      }
+    },
+    "stock-linux-bert": {
+      "case": "bert-tiny-b4-s64",
+      "affinity": [
+        26,
+        27
+      ],
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "rounds": 4,
+      "fixture_sha256": "ebf47594b6ca8d06932bd21b8710ec456a0af508b7a0239ecca7ed3b232449b1",
+      "output_checks_passed": true,
+      "joint_hlo_sha256": "15df5b7a2b172a1a058ccb6a7785921b22a92dee0093d600e115b8bd679d2462",
+      "partitions": {
+        "bitcast_reduce_fusion": [
+          2
+        ]
+      }
+    }
+  },
+  "fixtures": {
+    "resnet18-layer1.0-dog": {
+      "checkpoint_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "torch": "2.9.1+cpu",
+      "model": "torchvision ResNet-18",
+      "block": "layer1.0",
+      "images": [
+        {
+          "name": "dog.jpg",
+          "sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a"
+        }
+      ],
+      "fixture_sha256": "08bb3777211efdb03fb952a4d28ce1642cd594848cc21aebc1a76e37511961f7"
+    },
+    "bert-tiny-b4-s64": {
+      "model": "google/bert_uncased_L-2_H-128_A-2",
+      "torch": "2.9.1+cpu",
+      "length": 64,
+      "examples": 4,
+      "texts_sha256": "7615b02a0a153cfb18950ad27b27bef1fee665e5807de668435ab1fa02c27c26",
+      "sources": {
+        "config.json": "508e1f01aae55d73355cbdd82609be2f43ba5a0d3428837adbe56cf8391f8b39",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "model.safetensors": "7fb69ad9f6866d8983183c930e33828f326470bf6ad8bbb2ad4ed957a92e9414"
+      },
+      "fixture_sha256": "ebf47594b6ca8d06932bd21b8710ec456a0af508b7a0239ecca7ed3b232449b1"
+    }
+  }
+}

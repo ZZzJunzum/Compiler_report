@@ -5,3 +5,6 @@
 *.png binary
 *.pdf binary
 results/**/*.json -text
+
+# Unified diffs encode empty context lines with a leading space.
+patches/xla/*.patch whitespace=-blank-at-eol

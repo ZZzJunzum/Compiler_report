@@ -20,6 +20,12 @@
 
 下面保留早期实验的完整复现命令。当前论文的独立复算与重新计时命令见[本轮实验报告](results/partition_boundary/README.md#复现)。
 
+## ISPASS 2027 扩展研究
+
+[IEEE 匿名稿](output/pdf/FusionScope-ISPASS.pdf) · [同模块 XLA 干预和实验状态](docs/experiments/ispass2027-partition.md) · [留出模型与输入哈希](docs/experiments/ispass2027-holdout.json)
+
+先在同一个编译模块里单独调整两路统计 fusion 的任务数，再检验一条基于任务粒度的编译规则。ResNet-18 和 BERT-Tiny 用于开发。ConvNeXt-Tiny 和 MobileNetV3-Small 用于独立验证。
+
 ## 复现
 
 在仓库根目录，用 Python 3.12 建立环境。下列命令在 Windows PowerShell 中运行。完整环境版本见 [Windows 依赖锁](requirements-windows-lock.txt)。

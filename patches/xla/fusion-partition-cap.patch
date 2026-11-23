@@ -1,0 +1,68 @@
+diff --git a/xla/service/cpu/parallel_task_assignment.cc b/xla/service/cpu/parallel_task_assignment.cc
+index 6386d3c..9cf4515 100644
+--- a/xla/service/cpu/parallel_task_assignment.cc
++++ b/xla/service/cpu/parallel_task_assignment.cc
+@@ -16,9 +16,12 @@ limitations under the License.
+ #include "xla/service/cpu/parallel_task_assignment.h"
+ 
+ #include <algorithm>
++#include <charconv>
+ #include <cmath>
+ #include <cstdint>
++#include <cstdlib>
+ #include <memory>
++#include <string_view>
+ #include <utility>
+ #include <vector>
+ 
+@@ -211,6 +214,50 @@ absl::StatusOr<bool> ParallelTaskAssigner::RunImpl(
+   HloToParallelTasks hlo_to_parallel_tasks;
+   ComputeTargetParallelTasks(module, &hlo_to_parallel_tasks);
+ 
++  // Research intervention. An exact entry fusion receives a task cap while
++  // every other instruction follows the normal assignment path.
++  if (const char* setting = std::getenv("FUSIONSCOPE_CPU_PARTITION")) {
++    std::string_view spec(setting);
++    const auto separator = spec.find(':');
++    int64_t cap = 0;
++    if (separator == 0 || separator == std::string_view::npos ||
++        separator + 1 == spec.size()) {
++      return absl::InvalidArgumentError(
++          "FUSIONSCOPE_CPU_PARTITION expects <entry-fusion>:<positive-cap>");
++    }
++    const char* end = spec.data() + spec.size();
++    const auto parsed = std::from_chars(spec.data() + separator + 1, end, cap);
++    if (parsed.ec != std::errc() || parsed.ptr != end || cap < 1) {
++      return absl::InvalidArgumentError(
++          "FUSIONSCOPE_CPU_PARTITION cap must be a positive integer");
++    }
++    HloInstruction* target = nullptr;
++    for (auto* instruction : module->entry_computation()->instructions()) {
++      if (instruction->name() == spec.substr(0, separator) &&
++          instruction->opcode() == HloOpcode::kFusion) {
++        target = instruction;
++        break;
++      }
++    }
++    if (target == nullptr) {
++      return absl::InvalidArgumentError(
++          "FUSIONSCOPE_CPU_PARTITION did not match an entry fusion");
++    }
++    auto it = hlo_to_parallel_tasks.find(target);
++    const int64_t native_count =
++        it == hlo_to_parallel_tasks.end() ? 1 : it->second;
++    const int64_t requested = std::min(native_count, cap);
++    if (it != hlo_to_parallel_tasks.end()) {
++      if (requested == 1) {
++        hlo_to_parallel_tasks.erase(it);
++      } else {
++        it->second = requested;
++      }
++    }
++    LOG(INFO) << "FusionScope CPU partition: " << target->name()
++              << " native=" << native_count << " requested=" << requested;
++  }
++
+   // Assign parallel tasks to target specific instructions in 'module'.
+   // TODO(b/27458679) Support inter-op parallelism.
+   bool changed = AssignParallelTasks(module, hlo_to_parallel_tasks);
