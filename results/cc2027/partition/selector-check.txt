@@ -1,0 +1,3 @@
+shared Expected one auxiliary-only reduction fusion, found []
+ambiguous Expected one auxiliary-only reduction fusion, found ['wrapped_reduce', 'wrapped_reduce.1']
+unrelated Expected one auxiliary-only reduction fusion, found []

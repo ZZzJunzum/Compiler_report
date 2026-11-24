@@ -1,0 +1,140 @@
+{
+  "maxabs-large-light": {
+    "targets": {
+      "add_abs_fusion": "observer",
+      "wrapped_reduce-window": "observer"
+    },
+    "floor_ns": 117561.75,
+    "effects": {
+      "add_abs_fusion": {
+        "ns": 260752.0,
+        "paired_ns": [
+          81588.5,
+          260752.0,
+          250971.5,
+          355472.5,
+          312870.0
+        ],
+        "resolved": true
+      },
+      "wrapped_reduce-window": {
+        "ns": 3619722.0,
+        "paired_ns": [
+          3849999.0,
+          3427720.5,
+          3619722.0,
+          4260294.5,
+          3603912.0
+        ],
+        "resolved": true
+      },
+      "pass-off": {
+        "ns": 3894294.5,
+        "paired_ns": [
+          3872135.0,
+          3775818.5,
+          3938979.0,
+          4216681.5,
+          3894294.5
+        ],
+        "resolved": true
+      }
+    }
+  },
+  "maxabs-large-heavy": {
+    "targets": {
+      "multiply_add_fusion": "main",
+      "add_abs_fusion": "observer",
+      "wrapped_reduce-window": "observer"
+    },
+    "floor_ns": 57433.75,
+    "effects": {
+      "multiply_add_fusion": {
+        "ns": 239372.5,
+        "paired_ns": [
+          239372.5,
+          342427.5,
+          655974.0,
+          110979.0,
+          103380.0
+        ],
+        "resolved": true
+      },
+      "add_abs_fusion": {
+        "ns": 355366.0,
+        "paired_ns": [
+          355366.0,
+          314093.5,
+          513328.5,
+          358082.0,
+          329635.0
+        ],
+        "resolved": true
+      },
+      "wrapped_reduce-window": {
+        "ns": 3744645.5,
+        "paired_ns": [
+          3942240.5,
+          3982707.5,
+          3744645.5,
+          3640053.0,
+          3478139.0
+        ],
+        "resolved": true
+      },
+      "pass-off": {
+        "ns": 4344977.0,
+        "paired_ns": [
+          4735845.5,
+          4307319.0,
+          4417952.0,
+          3943464.5,
+          4344977.0
+        ],
+        "resolved": true
+      }
+    }
+  },
+  "moments-medium-heavy": {
+    "targets": {
+      "multiply_add_fusion": "main",
+      "multiply_reduce_fusion": "observer"
+    },
+    "floor_ns": 28668.25,
+    "effects": {
+      "multiply_add_fusion": {
+        "ns": 206206.0,
+        "paired_ns": [
+          197539.0,
+          206206.0,
+          245381.5,
+          250752.0,
+          158958.0
+        ],
+        "resolved": true
+      },
+      "multiply_reduce_fusion": {
+        "ns": 3980.0,
+        "paired_ns": [
+          -44205.5,
+          991.0,
+          6594.5,
+          3980.0,
+          137271.5
+        ],
+        "resolved": false
+      },
+      "pass-off": {
+        "ns": 186000.0,
+        "paired_ns": [
+          156090.5,
+          199323.0,
+          252459.0,
+          186000.0,
+          85994.0
+        ],
+        "resolved": true
+      }
+    }
+  }
+}

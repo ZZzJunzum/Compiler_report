@@ -1,0 +1,2886 @@
+{
+  "one": {
+    "moments-small-light": {
+      "target": "multiply_reduce_fusion",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 434.25,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 57.5,
+          "paired_ns": [
+            -1066.0,
+            57.5,
+            927.0,
+            76.5,
+            -337.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": 166.0,
+          "paired_ns": [
+            -1044.0,
+            166.0,
+            262.0,
+            1069.5,
+            -278.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_target-off": {
+          "ns": 59.0,
+          "paired_ns": [
+            22.0,
+            108.5,
+            -665.0,
+            993.0,
+            59.0
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 28873.5,
+        "target-off": 27807.5,
+        "pass-off": 27829.5
+      },
+      "build_ns": {
+        "native": 73854968,
+        "target-off": 69571907,
+        "pass-off": 63978512
+      },
+      "planned_temp_bytes": {
+        "native": 16,
+        "pass-off": 16,
+        "target-off": 16
+      }
+    },
+    "moments-small-heavy": {
+      "target": "multiply_reduce_fusion",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 9055.875,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 6791.5,
+          "paired_ns": [
+            2603.5,
+            6791.5,
+            15967.0,
+            26565.5,
+            4264.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": 7589.0,
+          "paired_ns": [
+            -16246.0,
+            15300.5,
+            10560.0,
+            7589.0,
+            -50.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_target-off": {
+          "ns": -5407.0,
+          "paired_ns": [
+            -18849.5,
+            8509.0,
+            -5407.0,
+            -18976.5,
+            -4315.0
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 536261.0,
+        "target-off": 543052.5,
+        "pass-off": 545034.0
+      },
+      "build_ns": {
+        "native": 71838250,
+        "target-off": 62564205,
+        "pass-off": 76940892
+      },
+      "planned_temp_bytes": {
+        "native": 16,
+        "pass-off": 16,
+        "target-off": 16
+      }
+    },
+    "moments-medium-light": {
+      "target": "multiply_reduce_fusion",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 377.875,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": -356.5,
+          "paired_ns": [
+            6174.0,
+            -606.5,
+            -356.5,
+            1000.0,
+            -886.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": 660.0,
+          "paired_ns": [
+            2752.5,
+            660.0,
+            69.5,
+            1229.0,
+            -749.5
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_target-off": {
+          "ns": 229.0,
+          "paired_ns": [
+            -3421.5,
+            1266.5,
+            426.0,
+            229.0,
+            137.0
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 87684.0,
+        "target-off": 87077.5,
+        "pass-off": 88344.0
+      },
+      "build_ns": {
+        "native": 77031228,
+        "target-off": 67256453,
+        "pass-off": 79162138
+      },
+      "planned_temp_bytes": {
+        "native": 16,
+        "pass-off": 16,
+        "target-off": 16
+      }
+    },
+    "moments-medium-heavy": {
+      "target": "multiply_reduce_fusion",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 6222.5,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 3929.5,
+          "paired_ns": [
+            15365.0,
+            -6386.5,
+            3929.5,
+            2121.5,
+            4053.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": 4906.0,
+          "paired_ns": [
+            14804.0,
+            -7832.0,
+            5027.0,
+            4906.0,
+            -10836.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_target-off": {
+          "ns": -561.0,
+          "paired_ns": [
+            -561.0,
+            -1445.5,
+            1097.5,
+            2784.5,
+            -14889.5
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 643463.5,
+        "target-off": 647516.5,
+        "pass-off": 632627.0
+      },
+      "build_ns": {
+        "native": 84226252,
+        "target-off": 79030919,
+        "pass-off": 77486484
+      },
+      "planned_temp_bytes": {
+        "native": 16,
+        "pass-off": 16,
+        "target-off": 16
+      }
+    },
+    "moments-large-light": {
+      "target": "multiply_reduce_fusion",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 12411.375,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 11062.5,
+          "paired_ns": [
+            -35615.0,
+            15709.0,
+            11062.5,
+            29700.0,
+            -22359.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": -12642.5,
+          "paired_ns": [
+            -26514.0,
+            32067.0,
+            7064.0,
+            -61083.5,
+            -12642.5
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_target-off": {
+          "ns": 9101.0,
+          "paired_ns": [
+            9101.0,
+            16358.0,
+            -3998.5,
+            -90783.5,
+            9716.5
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 2173159.5,
+        "target-off": 2202859.5,
+        "pass-off": 2112076.0
+      },
+      "build_ns": {
+        "native": 61251819,
+        "target-off": 66938660,
+        "pass-off": 80397346
+      },
+      "planned_temp_bytes": {
+        "native": 16,
+        "pass-off": 16,
+        "target-off": 16
+      }
+    },
+    "moments-large-heavy": {
+      "target": "multiply_reduce_fusion",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 26396.125,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": -3949.0,
+          "paired_ns": [
+            -3949.0,
+            -16105.5,
+            -15456.5,
+            67682.0,
+            5134.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": 7788.5,
+          "paired_ns": [
+            -1940.5,
+            -97778.5,
+            63138.0,
+            7788.5,
+            14421.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_target-off": {
+          "ns": 2008.5,
+          "paired_ns": [
+            2008.5,
+            -81673.0,
+            78594.5,
+            -59893.5,
+            9287.0
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 3075540.5,
+        "target-off": 3060084.0,
+        "pass-off": 3098181.5
+      },
+      "build_ns": {
+        "native": 69029107,
+        "target-off": 61055779,
+        "pass-off": 71236251
+      },
+      "planned_temp_bytes": {
+        "native": 16,
+        "pass-off": 16,
+        "target-off": 16
+      }
+    },
+    "maxabs-small-light": {
+      "target": "wrapped_reduce",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 436.5,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": -49.0,
+          "paired_ns": [
+            147.0,
+            59.0,
+            -49.0,
+            -572.5,
+            -1641.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": 10.5,
+          "paired_ns": [
+            127.0,
+            10.5,
+            -291.0,
+            17.5,
+            -325.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_target-off": {
+          "ns": -20.0,
+          "paired_ns": [
+            -20.0,
+            -48.5,
+            -242.0,
+            590.0,
+            1315.5
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 33133.0,
+        "target-off": 32560.5,
+        "pass-off": 33150.5
+      },
+      "build_ns": {
+        "native": 155677647,
+        "target-off": 112825169,
+        "pass-off": 112520992
+      },
+      "planned_temp_bytes": {
+        "native": 2640,
+        "pass-off": 2640,
+        "target-off": 2640
+      }
+    },
+    "maxabs-small-heavy": {
+      "target": "wrapped_reduce",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 8237.125,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 6231.0,
+          "paired_ns": [
+            -4089.5,
+            4883.5,
+            11012.0,
+            14152.0,
+            6231.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": 7932.0,
+          "paired_ns": [
+            -8619.5,
+            7932.0,
+            10031.5,
+            26288.5,
+            7777.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_target-off": {
+          "ns": 1546.0,
+          "paired_ns": [
+            -4530.0,
+            3048.5,
+            -980.5,
+            12136.5,
+            1546.0
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 617707.5,
+        "target-off": 631859.5,
+        "pass-off": 637726.5
+      },
+      "build_ns": {
+        "native": 127762195,
+        "target-off": 121634281,
+        "pass-off": 125188809
+      },
+      "planned_temp_bytes": {
+        "native": 2640,
+        "pass-off": 2640,
+        "target-off": 2640
+      }
+    },
+    "maxabs-medium-light": {
+      "target": "wrapped_reduce",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 824.875,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 404.5,
+          "paired_ns": [
+            -130.5,
+            703.0,
+            404.5,
+            4582.5,
+            -726.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": 27.0,
+          "paired_ns": [
+            1944.0,
+            1858.5,
+            -7781.0,
+            -581.5,
+            27.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_target-off": {
+          "ns": 753.0,
+          "paired_ns": [
+            2074.5,
+            1155.5,
+            -8185.5,
+            -5164.0,
+            753.0
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 288218.5,
+        "target-off": 287605.0,
+        "pass-off": 288760.5
+      },
+      "build_ns": {
+        "native": 138991582,
+        "target-off": 144931617,
+        "pass-off": 129124632
+      },
+      "planned_temp_bytes": {
+        "native": 190080,
+        "pass-off": 190080,
+        "target-off": 190080
+      }
+    },
+    "maxabs-medium-heavy": {
+      "target": "wrapped_reduce",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 7939.25,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 7986.5,
+          "paired_ns": [
+            -3000.5,
+            7986.5,
+            14113.0,
+            10520.0,
+            -3771.0
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_native": {
+          "ns": 3684.0,
+          "paired_ns": [
+            3132.5,
+            3684.0,
+            17079.5,
+            14623.5,
+            -11637.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_target-off": {
+          "ns": 2966.5,
+          "paired_ns": [
+            6133.0,
+            -4302.5,
+            2966.5,
+            4103.5,
+            -7866.0
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 894181.5,
+        "target-off": 904701.5,
+        "pass-off": 908805.0
+      },
+      "build_ns": {
+        "native": 108911453,
+        "target-off": 112400970,
+        "pass-off": 136046480
+      },
+      "planned_temp_bytes": {
+        "native": 190080,
+        "pass-off": 190080,
+        "target-off": 190080
+      }
+    },
+    "maxabs-large-light": {
+      "target": "wrapped_reduce",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 73196.75,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 31525.5,
+          "paired_ns": [
+            21359.0,
+            -77882.5,
+            76924.0,
+            31525.5,
+            141548.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": -5585.5,
+          "paired_ns": [
+            -46322.0,
+            -108697.5,
+            59328.0,
+            -5585.5,
+            121246.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_target-off": {
+          "ns": -30815.0,
+          "paired_ns": [
+            -67681.0,
+            -30815.0,
+            -17596.0,
+            -37111.0,
+            -20302.5
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 8863765.0,
+        "target-off": 8885124.0,
+        "pass-off": 8817443.0
+      },
+      "build_ns": {
+        "native": 135085811,
+        "target-off": 139005957,
+        "pass-off": 116210825
+      },
+      "planned_temp_bytes": {
+        "native": 6488064,
+        "pass-off": 6488064,
+        "target-off": 6488064
+      }
+    },
+    "maxabs-large-heavy": {
+      "target": "wrapped_reduce",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 85455.75,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 94657.0,
+          "paired_ns": [
+            -132750.5,
+            135765.5,
+            94657.0,
+            214466.5,
+            36945.0
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_native": {
+          "ns": 29856.0,
+          "paired_ns": [
+            -25775.5,
+            198288.0,
+            109596.5,
+            -101883.0,
+            29856.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_target-off": {
+          "ns": 14939.5,
+          "paired_ns": [
+            106975.0,
+            62522.5,
+            14939.5,
+            -316349.5,
+            -7089.0
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 10126535.0,
+        "target-off": 10181183.0,
+        "pass-off": 10196122.5
+      },
+      "build_ns": {
+        "native": 118162451,
+        "target-off": 128038455,
+        "pass-off": 107950584
+      },
+      "planned_temp_bytes": {
+        "native": 6488064,
+        "pass-off": 6488064,
+        "target-off": 6488064
+      }
+    }
+  },
+  "four": {
+    "moments-small-light": {
+      "target": "multiply_reduce_fusion",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 468.5,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 777.5,
+          "paired_ns": [
+            965.0,
+            923.0,
+            777.5,
+            57.5,
+            486.0
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_native": {
+          "ns": 200.0,
+          "paired_ns": [
+            1868.5,
+            -279.5,
+            200.0,
+            -356.5,
+            544.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_target-off": {
+          "ns": -414.0,
+          "paired_ns": [
+            903.5,
+            -1202.5,
+            -577.5,
+            -414.0,
+            58.5
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 23112.5,
+        "target-off": 23170.0,
+        "pass-off": 23759.5
+      },
+      "build_ns": {
+        "native": 58353564,
+        "target-off": 59046454,
+        "pass-off": 58888732
+      },
+      "planned_temp_bytes": {
+        "native": 16,
+        "pass-off": 16,
+        "target-off": 16
+      }
+    },
+    "moments-small-heavy": {
+      "target": "multiply_reduce_fusion",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": [
+              2
+            ]
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": [
+              2
+            ]
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 10743.0,
+      "direction_reversal": false,
+      "collateral_delta_resolved": true,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": -359.0,
+          "paired_ns": [
+            -359.0,
+            12359.0,
+            -1109.5,
+            -5898.5,
+            9666.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": 221033.0,
+          "paired_ns": [
+            187898.5,
+            178422.5,
+            221033.0,
+            375826.5,
+            326304.5
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_target-off": {
+          "ns": 222142.5,
+          "paired_ns": [
+            188257.5,
+            166063.5,
+            222142.5,
+            381725.0,
+            316638.5
+          ],
+          "resolved": true
+        }
+      },
+      "median_ns": {
+        "native": 302851.5,
+        "target-off": 315210.5,
+        "pass-off": 547763.5
+      },
+      "build_ns": {
+        "native": 61625400,
+        "target-off": 56078896,
+        "pass-off": 62315527
+      },
+      "planned_temp_bytes": {
+        "native": 16,
+        "pass-off": 16,
+        "target-off": 16
+      }
+    },
+    "moments-medium-light": {
+      "target": "multiply_reduce_fusion",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": [
+              4
+            ]
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 2127.875,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 11689.0,
+          "paired_ns": [
+            11689.0,
+            17047.0,
+            -115353.0,
+            -57513.0,
+            12406.5
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_native": {
+          "ns": 11900.5,
+          "paired_ns": [
+            16451.5,
+            16960.5,
+            -113719.0,
+            -57682.5,
+            11900.5
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_target-off": {
+          "ns": -86.5,
+          "paired_ns": [
+            4762.5,
+            -86.5,
+            1634.0,
+            -169.5,
+            -506.0
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 76469.0,
+        "target-off": 88158.0,
+        "pass-off": 92920.5
+      },
+      "build_ns": {
+        "native": 61782299,
+        "target-off": 67187514,
+        "pass-off": 58917557
+      },
+      "planned_temp_bytes": {
+        "native": 16,
+        "pass-off": 16,
+        "target-off": 16
+      }
+    },
+    "moments-medium-heavy": {
+      "target": "multiply_reduce_fusion",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": [
+              2
+            ]
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": [
+              4
+            ]
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": [
+              2
+            ]
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 19145.875,
+      "direction_reversal": false,
+      "collateral_delta_resolved": true,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 7365.5,
+          "paired_ns": [
+            44109.5,
+            -10205.5,
+            25661.5,
+            7365.5,
+            6102.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": 248376.0,
+          "paired_ns": [
+            248315.5,
+            255669.0,
+            264113.5,
+            221190.0,
+            248376.0
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_target-off": {
+          "ns": 238452.0,
+          "paired_ns": [
+            204206.0,
+            265874.5,
+            238452.0,
+            213824.5,
+            242274.0
+          ],
+          "resolved": true
+        }
+      },
+      "median_ns": {
+        "native": 377199.0,
+        "target-off": 401546.0,
+        "pass-off": 632868.0
+      },
+      "build_ns": {
+        "native": 50628293,
+        "target-off": 56486816,
+        "pass-off": 49491623
+      },
+      "planned_temp_bytes": {
+        "native": 16,
+        "pass-off": 16,
+        "target-off": 16
+      }
+    },
+    "moments-large-light": {
+      "target": "multiply_reduce_fusion",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": [
+              4
+            ]
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 27149.75,
+      "direction_reversal": false,
+      "collateral_delta_resolved": true,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 1000953.5,
+          "paired_ns": [
+            1022712.0,
+            961472.5,
+            953771.5,
+            1022381.5,
+            1000953.5
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_native": {
+          "ns": 997407.0,
+          "paired_ns": [
+            997407.0,
+            953973.0,
+            989454.5,
+            1091454.5,
+            1031669.0
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_target-off": {
+          "ns": 30715.5,
+          "paired_ns": [
+            -25305.0,
+            -7499.5,
+            35683.0,
+            69073.0,
+            30715.5
+          ],
+          "resolved": true
+        }
+      },
+      "median_ns": {
+        "native": 1141621.5,
+        "target-off": 2106664.5,
+        "pass-off": 2137242.0
+      },
+      "build_ns": {
+        "native": 54022497,
+        "target-off": 57669258,
+        "pass-off": 54694497
+      },
+      "planned_temp_bytes": {
+        "native": 16,
+        "pass-off": 16,
+        "target-off": 16
+      }
+    },
+    "moments-large-heavy": {
+      "target": "multiply_reduce_fusion",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": [
+              2
+            ]
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": [
+              4
+            ]
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": [
+              2
+            ]
+          },
+          "multiply_reduce_fusion": {
+            "name": "multiply_reduce_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 53686.125,
+      "direction_reversal": false,
+      "collateral_delta_resolved": true,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 1095616.5,
+          "paired_ns": [
+            1095616.5,
+            1247368.0,
+            1013050.5,
+            874938.5,
+            1243982.5
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_native": {
+          "ns": 1387137.0,
+          "paired_ns": [
+            1387137.0,
+            1454967.0,
+            1215593.0,
+            1106905.0,
+            1442823.0
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_target-off": {
+          "ns": 207599.0,
+          "paired_ns": [
+            291520.5,
+            207599.0,
+            202542.5,
+            231966.5,
+            198840.5
+          ],
+          "resolved": true
+        }
+      },
+      "median_ns": {
+        "native": 1780152.0,
+        "target-off": 2745774.0,
+        "pass-off": 2948316.5
+      },
+      "build_ns": {
+        "native": 70189082,
+        "target-off": 67285506,
+        "pass-off": 63326866
+      },
+      "planned_temp_bytes": {
+        "native": 16,
+        "pass-off": 16,
+        "target-off": 16
+      }
+    },
+    "maxabs-small-light": {
+      "target": "wrapped_reduce",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 519.875,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 558.5,
+          "paired_ns": [
+            1125.0,
+            641.5,
+            558.5,
+            503.0,
+            3.0
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_native": {
+          "ns": 154.5,
+          "paired_ns": [
+            704.5,
+            -345.0,
+            154.5,
+            144.0,
+            294.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_target-off": {
+          "ns": -404.0,
+          "paired_ns": [
+            -420.5,
+            -986.5,
+            -404.0,
+            -359.0,
+            291.5
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 24371.5,
+        "target-off": 24930.0,
+        "pass-off": 24526.0
+      },
+      "build_ns": {
+        "native": 76558347,
+        "target-off": 80947836,
+        "pass-off": 76923793
+      },
+      "planned_temp_bytes": {
+        "native": 2640,
+        "pass-off": 2640,
+        "target-off": 2640
+      }
+    },
+    "maxabs-small-heavy": {
+      "target": "wrapped_reduce",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": [
+              2
+            ]
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": [
+              2
+            ]
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 8640.125,
+      "direction_reversal": false,
+      "collateral_delta_resolved": true,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": -6.5,
+          "paired_ns": [
+            20815.5,
+            -11417.5,
+            -5930.5,
+            -6.5,
+            13980.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": 249024.0,
+          "paired_ns": [
+            194003.0,
+            255781.5,
+            341113.5,
+            236546.5,
+            249024.0
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_target-off": {
+          "ns": 236553.0,
+          "paired_ns": [
+            173187.5,
+            267199.0,
+            347044.0,
+            236553.0,
+            235044.0
+          ],
+          "resolved": true
+        }
+      },
+      "median_ns": {
+        "native": 320796.5,
+        "target-off": 320790.0,
+        "pass-off": 609643.5
+      },
+      "build_ns": {
+        "native": 81840854,
+        "target-off": 81377987,
+        "pass-off": 99668535
+      },
+      "planned_temp_bytes": {
+        "native": 2640,
+        "pass-off": 2640,
+        "target-off": 2640
+      }
+    },
+    "maxabs-medium-light": {
+      "target": "wrapped_reduce",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 3457.625,
+      "direction_reversal": false,
+      "collateral_delta_resolved": false,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 2218.5,
+          "paired_ns": [
+            -5994.5,
+            3014.0,
+            2218.5,
+            -4775.0,
+            5893.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": -703.0,
+          "paired_ns": [
+            -3765.0,
+            2716.5,
+            1193.5,
+            -703.0,
+            -6767.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_target-off": {
+          "ns": -297.5,
+          "paired_ns": [
+            2229.5,
+            -297.5,
+            -1025.0,
+            4072.0,
+            -12660.5
+          ],
+          "resolved": false
+        }
+      },
+      "median_ns": {
+        "native": 280433.5,
+        "target-off": 278664.0,
+        "pass-off": 280893.5
+      },
+      "build_ns": {
+        "native": 74024833,
+        "target-off": 81319863,
+        "pass-off": 78823693
+      },
+      "planned_temp_bytes": {
+        "native": 190080,
+        "pass-off": 190080,
+        "target-off": 190080
+      }
+    },
+    "maxabs-medium-heavy": {
+      "target": "wrapped_reduce",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": [
+              2
+            ]
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": [
+              2
+            ]
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 20151.625,
+      "direction_reversal": false,
+      "collateral_delta_resolved": true,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 7073.0,
+          "paired_ns": [
+            7073.0,
+            3804.5,
+            61472.0,
+            -20918.5,
+            123424.5
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": 249101.5,
+          "paired_ns": [
+            259099.0,
+            120609.0,
+            314879.5,
+            249101.5,
+            198062.5
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_target-off": {
+          "ns": 252026.0,
+          "paired_ns": [
+            252026.0,
+            116804.5,
+            253407.5,
+            270020.0,
+            74638.0
+          ],
+          "resolved": true
+        }
+      },
+      "median_ns": {
+        "native": 647239.0,
+        "target-off": 651043.5,
+        "pass-off": 805800.0
+      },
+      "build_ns": {
+        "native": 74879019,
+        "target-off": 72555453,
+        "pass-off": 78315130
+      },
+      "planned_temp_bytes": {
+        "native": 190080,
+        "pass-off": 190080,
+        "target-off": 190080
+      }
+    },
+    "maxabs-large-light": {
+      "target": "wrapped_reduce",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": [
+              2
+            ]
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": [
+              2
+            ]
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": [
+              2
+            ]
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": [
+              2
+            ]
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 72250.0,
+      "direction_reversal": false,
+      "collateral_delta_resolved": true,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": 86014.5,
+          "paired_ns": [
+            162345.5,
+            170448.0,
+            -631.5,
+            86014.5,
+            -43675.5
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_native": {
+          "ns": 4147763.0,
+          "paired_ns": [
+            4496213.5,
+            3940690.5,
+            4147763.0,
+            4462757.5,
+            3852592.0
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_target-off": {
+          "ns": 4148394.5,
+          "paired_ns": [
+            4333868.0,
+            3770242.5,
+            4148394.5,
+            4376743.0,
+            3896267.5
+          ],
+          "resolved": true
+        }
+      },
+      "median_ns": {
+        "native": 4843499.0,
+        "target-off": 4929513.5,
+        "pass-off": 9212950.0
+      },
+      "build_ns": {
+        "native": 91005978,
+        "target-off": 94798970,
+        "pass-off": 83764014
+      },
+      "planned_temp_bytes": {
+        "native": 6488064,
+        "pass-off": 6488064,
+        "target-off": 6488064
+      }
+    },
+    "maxabs-large-heavy": {
+      "target": "wrapped_reduce",
+      "kernels": {
+        "native": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": [
+              2
+            ]
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": [
+              2
+            ]
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": [
+              2
+            ]
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "pass-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": []
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        },
+        "target-off": {
+          "multiply_add_fusion": {
+            "name": "multiply_add_fusion",
+            "kind": "fusion",
+            "role": "main",
+            "partitions": [
+              2
+            ]
+          },
+          "add_abs_fusion": {
+            "name": "add_abs_fusion",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": [
+              2
+            ]
+          },
+          "wrapped_reduce-window": {
+            "name": "wrapped_reduce-window",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": [
+              2
+            ]
+          },
+          "wrapped_reduce": {
+            "name": "wrapped_reduce",
+            "kind": "fusion",
+            "role": "observer",
+            "partitions": []
+          }
+        }
+      },
+      "alias_floor_ns": 43499.875,
+      "direction_reversal": false,
+      "collateral_delta_resolved": true,
+      "deltas": {
+        "target-off_minus_native": {
+          "ns": -1512.0,
+          "paired_ns": [
+            29034.5,
+            -26146.0,
+            -73956.5,
+            -1512.0,
+            15494.0
+          ],
+          "resolved": false
+        },
+        "pass-off_minus_native": {
+          "ns": 4517605.5,
+          "paired_ns": [
+            4608535.5,
+            4354246.0,
+            4517605.5,
+            4186643.5,
+            4598333.5
+          ],
+          "resolved": true
+        },
+        "pass-off_minus_target-off": {
+          "ns": 4579501.0,
+          "paired_ns": [
+            4579501.0,
+            4380392.0,
+            4591562.0,
+            4188155.5,
+            4582839.5
+          ],
+          "resolved": true
+        }
+      },
+      "median_ns": {
+        "native": 5414788.0,
+        "target-off": 5443822.5,
+        "pass-off": 9868158.0
+      },
+      "build_ns": {
+        "native": 73539800,
+        "target-off": 92795447,
+        "pass-off": 76881820
+      },
+      "planned_temp_bytes": {
+        "native": 6488064,
+        "pass-off": 6488064,
+        "target-off": 6488064
+      }
+    }
+  }
+}

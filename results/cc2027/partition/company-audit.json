@@ -1,0 +1,491 @@
+{
+  "cells": {
+    "one": {
+      "moments-small-light": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": 57.5,
+          "pass-off_minus_native": 166.0,
+          "pass-off_minus_target-off": 59.0
+        },
+        "floor_ns": 434.25,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "moments-small-heavy": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": 6791.5,
+          "pass-off_minus_native": 7589.0,
+          "pass-off_minus_target-off": -5407.0
+        },
+        "floor_ns": 9055.875,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "moments-medium-light": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": -356.5,
+          "pass-off_minus_native": 660.0,
+          "pass-off_minus_target-off": 229.0
+        },
+        "floor_ns": 377.875,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "moments-medium-heavy": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": 3929.5,
+          "pass-off_minus_native": 4906.0,
+          "pass-off_minus_target-off": -561.0
+        },
+        "floor_ns": 6222.5,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "moments-large-light": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": 11062.5,
+          "pass-off_minus_native": -12642.5,
+          "pass-off_minus_target-off": 9101.0
+        },
+        "floor_ns": 12411.375,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "moments-large-heavy": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": -3949.0,
+          "pass-off_minus_native": 7788.5,
+          "pass-off_minus_target-off": 2008.5
+        },
+        "floor_ns": 26396.125,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "maxabs-small-light": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": -49.0,
+          "pass-off_minus_native": 10.5,
+          "pass-off_minus_target-off": -20.0
+        },
+        "floor_ns": 436.5,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "maxabs-small-heavy": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": 6231.0,
+          "pass-off_minus_native": 7932.0,
+          "pass-off_minus_target-off": 1546.0
+        },
+        "floor_ns": 8237.125,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "maxabs-medium-light": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": 404.5,
+          "pass-off_minus_native": 27.0,
+          "pass-off_minus_target-off": 753.0
+        },
+        "floor_ns": 824.875,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "maxabs-medium-heavy": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": 7986.5,
+          "pass-off_minus_native": 3684.0,
+          "pass-off_minus_target-off": 2966.5
+        },
+        "floor_ns": 7939.25,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "maxabs-large-light": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": 31525.5,
+          "pass-off_minus_native": -5585.5,
+          "pass-off_minus_target-off": -30815.0
+        },
+        "floor_ns": 73196.75,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "maxabs-large-heavy": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": 94657.0,
+          "pass-off_minus_native": 29856.0,
+          "pass-off_minus_target-off": 14939.5
+        },
+        "floor_ns": 85455.75,
+        "reversal": false,
+        "collateral_resolved": false
+      }
+    },
+    "four": {
+      "moments-small-light": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": 777.5,
+          "pass-off_minus_native": 200.0,
+          "pass-off_minus_target-off": -414.0
+        },
+        "floor_ns": 468.5,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "moments-small-heavy": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [
+          "multiply_add_fusion"
+        ],
+        "latency": {
+          "target-off_minus_native": -359.0,
+          "pass-off_minus_native": 221033.0,
+          "pass-off_minus_target-off": 222142.5
+        },
+        "floor_ns": 10743.0,
+        "reversal": false,
+        "collateral_resolved": true
+      },
+      "moments-medium-light": {
+        "native_target_tasks": 4,
+        "scoped_functions": [
+          "multiply_reduce_fusion"
+        ],
+        "pass_off_functions": [
+          "multiply_reduce_fusion"
+        ],
+        "latency": {
+          "target-off_minus_native": 11689.0,
+          "pass-off_minus_native": 11900.5,
+          "pass-off_minus_target-off": -86.5
+        },
+        "floor_ns": 2127.875,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "moments-medium-heavy": {
+        "native_target_tasks": 4,
+        "scoped_functions": [
+          "multiply_reduce_fusion"
+        ],
+        "pass_off_functions": [
+          "multiply_add_fusion",
+          "multiply_reduce_fusion"
+        ],
+        "latency": {
+          "target-off_minus_native": 7365.5,
+          "pass-off_minus_native": 248376.0,
+          "pass-off_minus_target-off": 238452.0
+        },
+        "floor_ns": 19145.875,
+        "reversal": false,
+        "collateral_resolved": true
+      },
+      "moments-large-light": {
+        "native_target_tasks": 4,
+        "scoped_functions": [
+          "multiply_reduce_fusion"
+        ],
+        "pass_off_functions": [
+          "multiply_reduce_fusion"
+        ],
+        "latency": {
+          "target-off_minus_native": 1000953.5,
+          "pass-off_minus_native": 997407.0,
+          "pass-off_minus_target-off": 30715.5
+        },
+        "floor_ns": 27149.75,
+        "reversal": false,
+        "collateral_resolved": true
+      },
+      "moments-large-heavy": {
+        "native_target_tasks": 4,
+        "scoped_functions": [
+          "multiply_reduce_fusion"
+        ],
+        "pass_off_functions": [
+          "multiply_add_fusion",
+          "multiply_reduce_fusion"
+        ],
+        "latency": {
+          "target-off_minus_native": 1095616.5,
+          "pass-off_minus_native": 1387137.0,
+          "pass-off_minus_target-off": 207599.0
+        },
+        "floor_ns": 53686.125,
+        "reversal": false,
+        "collateral_resolved": true
+      },
+      "maxabs-small-light": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": 558.5,
+          "pass-off_minus_native": 154.5,
+          "pass-off_minus_target-off": -404.0
+        },
+        "floor_ns": 519.875,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "maxabs-small-heavy": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [
+          "multiply_add_fusion"
+        ],
+        "latency": {
+          "target-off_minus_native": -6.5,
+          "pass-off_minus_native": 249024.0,
+          "pass-off_minus_target-off": 236553.0
+        },
+        "floor_ns": 8640.125,
+        "reversal": false,
+        "collateral_resolved": true
+      },
+      "maxabs-medium-light": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [],
+        "latency": {
+          "target-off_minus_native": 2218.5,
+          "pass-off_minus_native": -703.0,
+          "pass-off_minus_target-off": -297.5
+        },
+        "floor_ns": 3457.625,
+        "reversal": false,
+        "collateral_resolved": false
+      },
+      "maxabs-medium-heavy": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [
+          "multiply_add_fusion"
+        ],
+        "latency": {
+          "target-off_minus_native": 7073.0,
+          "pass-off_minus_native": 249101.5,
+          "pass-off_minus_target-off": 252026.0
+        },
+        "floor_ns": 20151.625,
+        "reversal": false,
+        "collateral_resolved": true
+      },
+      "maxabs-large-light": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [
+          "add_abs_fusion",
+          "wrapped_reduce-window"
+        ],
+        "latency": {
+          "target-off_minus_native": 86014.5,
+          "pass-off_minus_native": 4147763.0,
+          "pass-off_minus_target-off": 4148394.5
+        },
+        "floor_ns": 72250.0,
+        "reversal": false,
+        "collateral_resolved": true
+      },
+      "maxabs-large-heavy": {
+        "native_target_tasks": 1,
+        "scoped_functions": [],
+        "pass_off_functions": [
+          "add_abs_fusion",
+          "multiply_add_fusion",
+          "wrapped_reduce-window"
+        ],
+        "latency": {
+          "target-off_minus_native": -1512.0,
+          "pass-off_minus_native": 4517605.5,
+          "pass-off_minus_target-off": 4579501.0
+        },
+        "floor_ns": 43499.875,
+        "reversal": false,
+        "collateral_resolved": true
+      }
+    }
+  },
+  "localization": {
+    "maxabs-large-light": {
+      "targets": {
+        "add_abs_fusion": "observer",
+        "wrapped_reduce-window": "observer"
+      },
+      "floor_ns": 117561.75,
+      "effects": {
+        "add_abs_fusion": {
+          "ns": 260752.0,
+          "paired_ns": [
+            81588.5,
+            260752.0,
+            250971.5,
+            355472.5,
+            312870.0
+          ],
+          "resolved": true
+        },
+        "wrapped_reduce-window": {
+          "ns": 3619722.0,
+          "paired_ns": [
+            3849999.0,
+            3427720.5,
+            3619722.0,
+            4260294.5,
+            3603912.0
+          ],
+          "resolved": true
+        },
+        "pass-off": {
+          "ns": 3894294.5,
+          "paired_ns": [
+            3872135.0,
+            3775818.5,
+            3938979.0,
+            4216681.5,
+            3894294.5
+          ],
+          "resolved": true
+        }
+      }
+    },
+    "maxabs-large-heavy": {
+      "targets": {
+        "multiply_add_fusion": "main",
+        "add_abs_fusion": "observer",
+        "wrapped_reduce-window": "observer"
+      },
+      "floor_ns": 57433.75,
+      "effects": {
+        "multiply_add_fusion": {
+          "ns": 239372.5,
+          "paired_ns": [
+            239372.5,
+            342427.5,
+            655974.0,
+            110979.0,
+            103380.0
+          ],
+          "resolved": true
+        },
+        "add_abs_fusion": {
+          "ns": 355366.0,
+          "paired_ns": [
+            355366.0,
+            314093.5,
+            513328.5,
+            358082.0,
+            329635.0
+          ],
+          "resolved": true
+        },
+        "wrapped_reduce-window": {
+          "ns": 3744645.5,
+          "paired_ns": [
+            3942240.5,
+            3982707.5,
+            3744645.5,
+            3640053.0,
+            3478139.0
+          ],
+          "resolved": true
+        },
+        "pass-off": {
+          "ns": 4344977.0,
+          "paired_ns": [
+            4735845.5,
+            4307319.0,
+            4417952.0,
+            3943464.5,
+            4344977.0
+          ],
+          "resolved": true
+        }
+      }
+    },
+    "moments-medium-heavy": {
+      "targets": {
+        "multiply_add_fusion": "main",
+        "multiply_reduce_fusion": "observer"
+      },
+      "floor_ns": 28668.25,
+      "effects": {
+        "multiply_add_fusion": {
+          "ns": 206206.0,
+          "paired_ns": [
+            197539.0,
+            206206.0,
+            245381.5,
+            250752.0,
+            158958.0
+          ],
+          "resolved": true
+        },
+        "multiply_reduce_fusion": {
+          "ns": 3980.0,
+          "paired_ns": [
+            -44205.5,
+            991.0,
+            6594.5,
+            3980.0,
+            137271.5
+          ],
+          "resolved": false
+        },
+        "pass-off": {
+          "ns": 186000.0,
+          "paired_ns": [
+            156090.5,
+            199323.0,
+            252459.0,
+            186000.0,
+            85994.0
+          ],
+          "resolved": true
+        }
+      }
+    }
+  }
+}
