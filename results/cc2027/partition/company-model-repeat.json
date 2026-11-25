@@ -1,0 +1,408 @@
+{
+  "bert-ffn-s16": {
+    "candidates": [
+      "bitcast_reduce_fusion"
+    ],
+    "processes": 5,
+    "affinity": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "probe_build_ns": 229963291,
+    "selection_ns": 11188381,
+    "fixture_sha256": "4cfa63d5816f99e1cf9bd6b66736813995886defca7165ccd48d9b04596ed875",
+    "tasks": 1,
+    "floor_ns": 4373.125,
+    "median_ns": {
+      "native": 604264.0,
+      "target-off": 620438.0,
+      "pass-off": 671002.5
+    },
+    "effects_ns": {
+      "target-off_minus_native": 18021.0,
+      "pass-off_minus_native": 70173.5,
+      "pass-off_minus_target-off": 52078.0
+    },
+    "scoped_build_ns": 228058088,
+    "function_changes": {
+      "target-off": [],
+      "pass-off": [
+        "copy_gather_fusion.1",
+        "multiply_bitcast_fusion.1"
+      ]
+    },
+    "object_changes": {
+      "target-off": [],
+      "pass-off": [
+        "obj-file.copy_gather_fusion.1_kernel_module.o",
+        "obj-file.multiply_bitcast_fusion.1_kernel_module.o"
+      ]
+    }
+  },
+  "bert-ffn-s64": {
+    "candidates": [
+      "bitcast_reduce_fusion"
+    ],
+    "processes": 5,
+    "affinity": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "probe_build_ns": 248653434,
+    "selection_ns": 11523570,
+    "fixture_sha256": "9aa3ed5c90360df3a8ec5e8da053e46b14b754c1bccc457c552cc70a5847a678",
+    "tasks": 2,
+    "floor_ns": 8193.875,
+    "median_ns": {
+      "native": 1910463.0,
+      "target-off": 1926410.0,
+      "pass-off": 2214864.5
+    },
+    "effects_ns": {
+      "target-off_minus_native": 16723.0,
+      "pass-off_minus_native": 283571.0,
+      "pass-off_minus_target-off": 262288.0
+    },
+    "scoped_build_ns": 220635776,
+    "function_changes": {
+      "target-off": [
+        "bitcast_reduce_fusion"
+      ],
+      "pass-off": [
+        "add_add_fusion.3",
+        "bitcast_reduce_fusion",
+        "copy_gather_fusion.1",
+        "multiply_bitcast_fusion.1"
+      ]
+    },
+    "object_changes": {
+      "target-off": [
+        "obj-file.bitcast_reduce_fusion_kernel_module.o"
+      ],
+      "pass-off": [
+        "obj-file.add_add_fusion.3_kernel_module.o",
+        "obj-file.bitcast_reduce_fusion_kernel_module.o",
+        "obj-file.copy_gather_fusion.1_kernel_module.o",
+        "obj-file.multiply_bitcast_fusion.1_kernel_module.o"
+      ]
+    }
+  },
+  "bert-ffn-s128": {
+    "candidates": [
+      "bitcast_reduce_fusion"
+    ],
+    "processes": 5,
+    "affinity": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "probe_build_ns": 221055459,
+    "selection_ns": 11523893,
+    "fixture_sha256": "d305a9c4bb39e25083f089caab285da8bc450ce5e94204c06a9903b0de512da6",
+    "tasks": 2,
+    "floor_ns": 17739.125,
+    "median_ns": {
+      "native": 3542215.0,
+      "target-off": 3574025.5,
+      "pass-off": 4730168.5
+    },
+    "effects_ns": {
+      "target-off_minus_native": 31810.5,
+      "pass-off_minus_native": 1187953.5,
+      "pass-off_minus_target-off": 1156143.0
+    },
+    "scoped_build_ns": 231972854,
+    "function_changes": {
+      "target-off": [
+        "bitcast_reduce_fusion"
+      ],
+      "pass-off": [
+        "add_add_fusion.2",
+        "add_add_fusion.3",
+        "add_bitcast_fusion.2",
+        "add_bitcast_fusion.3",
+        "bitcast_reduce_fusion",
+        "broadcast_add_fusion",
+        "broadcast_add_fusion.1",
+        "broadcast_divide_fusion.1",
+        "broadcast_select_fusion",
+        "copy_bitcast_fusion.1",
+        "copy_gather_fusion.1",
+        "multiply_bitcast_fusion.1",
+        "subtract_exponential_fusion.1",
+        "subtract_multiply_fusion.3",
+        "subtract_multiply_fusion.4",
+        "transpose_copy_fusion.5",
+        "wrapped_reduce-window.2",
+        "wrapped_reduce-window.3"
+      ]
+    },
+    "object_changes": {
+      "target-off": [
+        "obj-file.bitcast_reduce_fusion_kernel_module.o"
+      ],
+      "pass-off": [
+        "obj-file.add_add_fusion.2_kernel_module.o",
+        "obj-file.add_add_fusion.3_kernel_module.o",
+        "obj-file.add_bitcast_fusion.2_kernel_module.o",
+        "obj-file.add_bitcast_fusion.3_kernel_module.o",
+        "obj-file.bitcast_reduce_fusion_kernel_module.o",
+        "obj-file.broadcast_add_fusion.1_kernel_module.o",
+        "obj-file.broadcast_add_fusion_kernel_module.o",
+        "obj-file.broadcast_divide_fusion.1_kernel_module.o",
+        "obj-file.broadcast_select_fusion_kernel_module.o",
+        "obj-file.copy_bitcast_fusion.1_kernel_module.o",
+        "obj-file.copy_gather_fusion.1_kernel_module.o",
+        "obj-file.multiply_bitcast_fusion.1_kernel_module.o",
+        "obj-file.subtract_exponential_fusion.1_kernel_module.o",
+        "obj-file.subtract_multiply_fusion.3_kernel_module.o",
+        "obj-file.subtract_multiply_fusion.4_kernel_module.o",
+        "obj-file.transpose_copy_fusion.5_kernel_module.o",
+        "obj-file.wrapped_reduce-window.2_kernel_module.o",
+        "obj-file.wrapped_reduce-window.3_kernel_module.o"
+      ]
+    }
+  },
+  "bert-attention-s16": {
+    "candidates": [
+      "bitcast_reduce_fusion"
+    ],
+    "processes": 5,
+    "affinity": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "probe_build_ns": 242307770,
+    "selection_ns": 11777282,
+    "fixture_sha256": "4cfa63d5816f99e1cf9bd6b66736813995886defca7165ccd48d9b04596ed875",
+    "tasks": 1,
+    "floor_ns": 12599.875,
+    "median_ns": {
+      "native": 624945.0,
+      "target-off": 631660.0,
+      "pass-off": 681739.0
+    },
+    "effects_ns": {
+      "target-off_minus_native": -756.5,
+      "pass-off_minus_native": 56655.5,
+      "pass-off_minus_target-off": 51876.5
+    },
+    "scoped_build_ns": 245392623,
+    "function_changes": {
+      "target-off": [],
+      "pass-off": [
+        "copy_gather_fusion.1",
+        "multiply_bitcast_fusion.1"
+      ]
+    },
+    "object_changes": {
+      "target-off": [],
+      "pass-off": [
+        "obj-file.copy_gather_fusion.1_kernel_module.o",
+        "obj-file.multiply_bitcast_fusion.1_kernel_module.o"
+      ]
+    }
+  },
+  "bert-attention-s64": {
+    "candidates": [
+      "bitcast_reduce_fusion"
+    ],
+    "processes": 5,
+    "affinity": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "probe_build_ns": 237211375,
+    "selection_ns": 11907559,
+    "fixture_sha256": "9aa3ed5c90360df3a8ec5e8da053e46b14b754c1bccc457c552cc70a5847a678",
+    "tasks": 2,
+    "floor_ns": 28430.0,
+    "median_ns": {
+      "native": 1958775.5,
+      "target-off": 1970393.5,
+      "pass-off": 2233864.5
+    },
+    "effects_ns": {
+      "target-off_minus_native": 8185.0,
+      "pass-off_minus_native": 281365.5,
+      "pass-off_minus_target-off": 248756.0
+    },
+    "scoped_build_ns": 226595005,
+    "function_changes": {
+      "target-off": [
+        "bitcast_reduce_fusion"
+      ],
+      "pass-off": [
+        "add_add_fusion.3",
+        "bitcast_reduce_fusion",
+        "copy_gather_fusion.1",
+        "multiply_bitcast_fusion.1"
+      ]
+    },
+    "object_changes": {
+      "target-off": [
+        "obj-file.bitcast_reduce_fusion_kernel_module.o"
+      ],
+      "pass-off": [
+        "obj-file.add_add_fusion.3_kernel_module.o",
+        "obj-file.bitcast_reduce_fusion_kernel_module.o",
+        "obj-file.copy_gather_fusion.1_kernel_module.o",
+        "obj-file.multiply_bitcast_fusion.1_kernel_module.o"
+      ]
+    }
+  },
+  "bert-attention-s128": {
+    "candidates": [
+      "bitcast_reduce_fusion"
+    ],
+    "processes": 5,
+    "affinity": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "probe_build_ns": 225038026,
+    "selection_ns": 12486438,
+    "fixture_sha256": "d305a9c4bb39e25083f089caab285da8bc450ce5e94204c06a9903b0de512da6",
+    "tasks": 2,
+    "floor_ns": 21300.0,
+    "median_ns": {
+      "native": 3602754.5,
+      "target-off": 3630450.0,
+      "pass-off": 4709894.0
+    },
+    "effects_ns": {
+      "target-off_minus_native": 54909.5,
+      "pass-off_minus_native": 1149390.5,
+      "pass-off_minus_target-off": 1080553.0
+    },
+    "scoped_build_ns": 220675469,
+    "function_changes": {
+      "target-off": [
+        "bitcast_reduce_fusion"
+      ],
+      "pass-off": [
+        "add_add_fusion.2",
+        "add_add_fusion.3",
+        "add_bitcast_fusion.2",
+        "add_bitcast_fusion.3",
+        "bitcast_reduce_fusion",
+        "broadcast_add_fusion",
+        "broadcast_add_fusion.1",
+        "broadcast_divide_fusion.1",
+        "broadcast_select_fusion",
+        "copy_bitcast_fusion.1",
+        "copy_gather_fusion.1",
+        "multiply_bitcast_fusion.1",
+        "subtract_exponential_fusion.1",
+        "subtract_multiply_fusion.3",
+        "subtract_multiply_fusion.4",
+        "transpose_copy_fusion.5",
+        "wrapped_reduce-window.2",
+        "wrapped_reduce-window.3"
+      ]
+    },
+    "object_changes": {
+      "target-off": [
+        "obj-file.bitcast_reduce_fusion_kernel_module.o"
+      ],
+      "pass-off": [
+        "obj-file.add_add_fusion.2_kernel_module.o",
+        "obj-file.add_add_fusion.3_kernel_module.o",
+        "obj-file.add_bitcast_fusion.2_kernel_module.o",
+        "obj-file.add_bitcast_fusion.3_kernel_module.o",
+        "obj-file.bitcast_reduce_fusion_kernel_module.o",
+        "obj-file.broadcast_add_fusion.1_kernel_module.o",
+        "obj-file.broadcast_add_fusion_kernel_module.o",
+        "obj-file.broadcast_divide_fusion.1_kernel_module.o",
+        "obj-file.broadcast_select_fusion_kernel_module.o",
+        "obj-file.copy_bitcast_fusion.1_kernel_module.o",
+        "obj-file.copy_gather_fusion.1_kernel_module.o",
+        "obj-file.multiply_bitcast_fusion.1_kernel_module.o",
+        "obj-file.subtract_exponential_fusion.1_kernel_module.o",
+        "obj-file.subtract_multiply_fusion.3_kernel_module.o",
+        "obj-file.subtract_multiply_fusion.4_kernel_module.o",
+        "obj-file.transpose_copy_fusion.5_kernel_module.o",
+        "obj-file.wrapped_reduce-window.2_kernel_module.o",
+        "obj-file.wrapped_reduce-window.3_kernel_module.o"
+      ]
+    }
+  },
+  "resnet18-b1": {
+    "candidates": [
+      "bitcast_reduce_fusion"
+    ],
+    "processes": 5,
+    "affinity": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "probe_build_ns": 156505178,
+    "selection_ns": 5115640,
+    "fixture_sha256": "89b917b9ef9af9a9911cdd87ff52f58d6724793083d014ca0d733cb644300281",
+    "tasks": 2,
+    "floor_ns": 35022.625,
+    "median_ns": {
+      "native": 14207380.0,
+      "target-off": 14337657.0,
+      "pass-off": 15836726.5
+    },
+    "effects_ns": {
+      "target-off_minus_native": 46239.5,
+      "pass-off_minus_native": 1653427.5,
+      "pass-off_minus_target-off": 1521233.5
+    },
+    "scoped_build_ns": 163279960,
+    "function_changes": {
+      "target-off": [
+        "bitcast_reduce_fusion"
+      ],
+      "pass-off": [
+        "add_maximum_fusion.10",
+        "add_maximum_fusion.2",
+        "add_maximum_fusion.4",
+        "add_maximum_fusion.5",
+        "add_maximum_fusion.7",
+        "add_maximum_fusion.8",
+        "add_maximum_fusion.9",
+        "bitcast_reduce_fusion",
+        "broadcast_maximum_fusion.2",
+        "broadcast_maximum_fusion.3",
+        "broadcast_maximum_fusion.4",
+        "wrapped_reduce-window"
+      ]
+    },
+    "object_changes": {
+      "target-off": [
+        "obj-file.bitcast_reduce_fusion_kernel_module.o"
+      ],
+      "pass-off": [
+        "obj-file.add_maximum_fusion.10_kernel_module.o",
+        "obj-file.add_maximum_fusion.2_kernel_module.o",
+        "obj-file.add_maximum_fusion.4_kernel_module.o",
+        "obj-file.add_maximum_fusion.5_kernel_module.o",
+        "obj-file.add_maximum_fusion.7_kernel_module.o",
+        "obj-file.add_maximum_fusion.8_kernel_module.o",
+        "obj-file.add_maximum_fusion.9_kernel_module.o",
+        "obj-file.bitcast_reduce_fusion_kernel_module.o",
+        "obj-file.broadcast_maximum_fusion.2_kernel_module.o",
+        "obj-file.broadcast_maximum_fusion.3_kernel_module.o",
+        "obj-file.broadcast_maximum_fusion.4_kernel_module.o",
+        "obj-file.wrapped_reduce-window_kernel_module.o"
+      ]
+    }
+  }
+}

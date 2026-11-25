@@ -20,6 +20,8 @@ READOUTS = ("light", "heavy")
 CASES = tuple(f"{family}-{shape}-{readout}" for family in FAMILIES
               for shape in SHAPES for readout in READOUTS)
 MODES = ("native", "target-off", "pass-off")
+MODEL_CASES = ("bert-ffn-s16", "bert-ffn-s64", "bert-ffn-s128",
+               "bert-attention-s16", "bert-attention-s64", "bert-attention-s128", "resnet18-b1")
 ALIASES = ("alias-a", "alias-b", "alias-c")
 OVERRIDE = "FUSIONSCOPE_CPU_PARTITION"
 PASS = "cpu-parallel-task-assigner"
@@ -28,10 +30,13 @@ CALIBRATION_PAIRS = (("native", "alias-a"), ("alias-b", "alias-c"),
                      ("alias-a", "alias-c"), ("alias-b", "native"))
 
 
-def select_target(text):
-    """Require one auxiliary-only entry fusion containing a reduction."""
+def reduction_candidates(text):
+    """Find entry reduction fusions exclusive to the auxiliary output slice."""
     module = Module(text)
     entry = {op.name: op for op in module.comps[module.entry]}
+    root = next(op for op in entry.values() if op.root)
+    if root.kind != "tuple" or len(REF.findall(root.operands)) < 2:
+        return []
     candidates = []
     for row in kernel_structure(text):
         if row["role"] != "observer" or row["kind"] != "fusion":
@@ -39,6 +44,12 @@ def select_target(text):
         called = re.search(r"\bcalls=%([\w.$-]+)", entry[row["name"]].attrs)
         if called and any(op.kind == "reduce" for op in module.comps[called[1]]):
             candidates.append(row["name"])
+    return candidates
+
+
+def select_target(text):
+    """Require one auxiliary-only entry fusion containing a reduction."""
+    candidates = reduction_candidates(text)
     if len(candidates) != 1:
         raise ValueError(f"Expected one auxiliary-only reduction fusion, found {candidates}")
     return candidates[0]
@@ -110,6 +121,18 @@ def partition_count(row):
     return math.prod(row["partitions"])
 
 
+def model_request(case, assets):
+    from fusionscope.ispass2027.cross_backend import load
+    import jax
+    import numpy as np
+
+    inputs, framework, make, provenance = load(case, assets, 0)
+    logits, sites = jax.device_get(jax.jit(make("diagnostic"))(*inputs))
+    np.testing.assert_allclose(logits, framework, atol=3e-4, rtol=3e-4)
+    counts = [np.count_nonzero(site > 0, axis=-1).reshape(-1) for site in sites]
+    return provenance, inputs, make("J"), (logits, *counts)
+
+
 def run(args):
     import jax
     import jaxlib
@@ -119,13 +142,30 @@ def run(args):
         raise ValueError("Use CPU with no preset experiment overrides")
     jax.config.update("jax_enable_compilation_cache", False)
     args.out.mkdir(parents=True)
-    seed, host_inputs, reference = test_inputs(args.case, args.process)
-    inputs = jax.block_until_ready(jax.device_put(host_inputs))
-    function = program(args.case.split("-")[0])
-    probe, _, _ = compile_mode(jax, function, inputs, "native")
+    is_model = args.case in MODEL_CASES
+    if is_model:
+        provenance, inputs, function, reference = model_request(args.case, args.assets)
+    else:
+        seed, host_inputs, reference = test_inputs(args.case, args.process)
+        provenance = {"seed": seed}
+        inputs = jax.device_put(host_inputs)
+        function = program(args.case.split("-")[0])
+    inputs = jax.block_until_ready(inputs)
+    probe, probe_build_ns, _ = compile_mode(jax, function, inputs, "native")
     probe_hlo = probe.as_text()
     (args.out / "probe.hlo").write_text(probe_hlo)
-    target = select_target(probe_hlo)
+    start = perf_counter_ns()
+    candidates = reduction_candidates(probe_hlo)
+    selection_ns = perf_counter_ns() - start
+    if len(candidates) != 1:
+        if not is_model:
+            raise ValueError(f"Expected one auxiliary-only reduction fusion, found {candidates}")
+        record = {"case": args.case, "process": args.process, "candidates": candidates,
+                  "probe_build_ns": probe_build_ns, "selection_ns": selection_ns,
+                  **provenance, "affinity": sorted(os.sched_getaffinity(0))}
+        (args.out / "run.json").write_text(json.dumps(record, indent=2) + "\n")
+        return
+    target, = candidates
     order = list(MODES)
     rng = random.Random(91281 + args.process)
     rng.shuffle(order)
@@ -140,10 +180,15 @@ def run(args):
         (args.out / f"{mode}.hlo").write_text(hlo)
         actual = jax.device_get(executable(*inputs))
         error = []
-        for got, expected in zip(actual, reference, strict=True):
-            if got.dtype != np.float32 or got.shape != expected.shape:
+        for index, (got, expected) in enumerate(zip(actual, reference, strict=True)):
+            dtype = np.int32 if is_model and index > 0 else np.float32
+            if got.dtype != dtype or got.shape != expected.shape:
                 raise ValueError(f"Bad output signature in {mode}")
-            np.testing.assert_allclose(got, expected, rtol=3e-5, atol=2e-4)
+            if dtype == np.int32:
+                np.testing.assert_array_equal(got, expected)
+            else:
+                rtol, atol = (3e-4, 3e-4) if is_model else (3e-5, 2e-4)
+                np.testing.assert_allclose(got, expected, rtol=rtol, atol=atol)
             error.append(float(np.max(np.abs(got - expected))))
         checks[mode] = error
     for mode in MODES:
@@ -158,7 +203,8 @@ def run(args):
         raise ValueError("Expected one target task and no partitions after disabling the pass")
     (args.out / "input.mlir").write_text(stable["native"])
     stable_hash = hashlib.sha256(stable["native"].encode()).hexdigest()
-    record = {"case": args.case, "process": args.process, "seed": seed, "target": target,
+    record = {"case": args.case, "process": args.process, **provenance, "target": target,
+              "probe_build_ns": probe_build_ns, "selection_ns": selection_ns,
               "jax": jax.__version__, "jaxlib": jaxlib.__version__, "numpy": np.__version__,
               "affinity": sorted(os.sched_getaffinity(0)), "stablehlo_sha256": stable_hash,
               "kernels": kernels, "build_ns": build, "planned_temp_bytes": temp,
@@ -220,7 +266,8 @@ def summarize(root, processes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--case", choices=CASES)
+    parser.add_argument("--case", choices=(*CASES, *MODEL_CASES))
+    parser.add_argument("--assets", type=Path)
     parser.add_argument("--process", type=int, default=0)
     parser.add_argument("--rounds", type=int, default=32)
     parser.add_argument("--warmup", type=int, default=8)
@@ -232,6 +279,8 @@ def main():
     if args.summarize:
         (args.out / "summary.json").write_text(json.dumps(summarize(args.out, args.summarize), indent=2) + "\n")
     elif args.case and args.process >= 0 and args.rounds >= 1 and args.warmup >= 0:
+        if args.case in MODEL_CASES and args.assets is None:
+            parser.error("Model cases require --assets")
         run(args)
     else:
         parser.error("Provide a workload and a valid timing configuration")

@@ -20,6 +20,10 @@
 
 下面保留早期实验的完整复现命令。当前论文的独立复算与重新计时命令见[本轮实验报告](results/partition_boundary/README.md#复现)。
 
+## CC 2027 编译器调度归因
+
+[CC 匿名稿](output/pdf/FusionScope-CC2027.pdf) · [实验记录与复算](docs/experiments/cc2027-partition-probe.md)
+
 ## ISPASS 2027 扩展研究
 
 [投稿核查清单](docs/experiments/ispass2027-submission-checklist.md) · [完整模型监测结果](docs/experiments/ispass2027-telemetry-results.md) · [监测复现](docs/experiments/ispass2027-telemetry-replay.md)

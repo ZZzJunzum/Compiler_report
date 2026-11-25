@@ -35,3 +35,17 @@ python -m fusionscope.cc2027.partition_report \
 ```
 
 [School summary](../../results/cc2027/partition/school-audit.json) · [Company summary](../../results/cc2027/partition/company-audit.json)
+
+## Complete model replication
+
+CC-PART-03 tests automatic discovery and the same three interventions on complete requests. It covers BERT-Tiny with two FFN counts or eight attention counts at each of 16, 64, and 128 tokens, and ResNet-18 with two counts at batch one. Each BERT fixture contains four examples. Both sessions use company Intel, five fresh processes per configuration, 12 warm-up rounds, and 64 timed rounds per process. They use cores 24–27 and 28–31 respectively. The raw sessions are `/mnt/data2/fangerqi/compiler_report/reproduction/cc-20261125-company-model-v1` and `cc-20261125-company-model-repeat`. The archived environment records identify the binary and affinity. The replay keeps fixture SHA-256, StableHLO, optimized HLO and the compiler audit for each configuration. Predictions match the framework references within 3e-4 absolute and relative tolerance. Integer statistics match counts from exported diagnostic activations exactly.
+
+All 70 timing processes and 14 artifact audits completed. The selector found one eligible fusion in each configuration and both sessions. Five configurations had two tasks. Capping changed only the selected LLVM function and its object in each of these configurations. Both 16-token configurations had one task and byte-identical scoped code. Measured BERT FFN 16-token differences still exceeded the timing floor in both sessions with unchanged code. This control prevents interpretation of the alias floor alone as evidence of a compiler effect.
+
+The whole-pass minus scoped difference exceeded the timing floor in all 14 configuration/session pairs. The median paired difference ranged from 43.70 µs to 1,611.46 µs across them. It was 1,611.46 µs and 1,521.23 µs in the two ResNet sessions. Median native probe compilation spanned 156.51–248.65 ms, HLO selection 5.12–12.49 ms, and scoped compilation 163.28–245.39 ms. Selection is timed after extracting HLO text. The reported components exclude validation and artifact dumps. The two model sessions change physical cores, and the synthetic evaluation supplies the AMD versus Intel replication. School SSH required credentials for the new cohort. The older AMD full-model artifact checks were already archived independently.
+
+[First core set](../../results/cc2027/partition/company-model.json) · [Second core set](../../results/cc2027/partition/company-model-repeat.json)
+
+The anonymous ZIP reconstructs both model summaries and the earlier CPU panel and localization summaries. The full model timing replay requires the pinned input fixtures separately. The ZIP contains model code, fixture digests, recorded HLO and raw timings. Earlier frozen policy results remain in the [CPU holdout report](ispass2027-partition.md).
+
+A clean extraction on the company host also recompiled the medium Moments and 64-token BERT FFN smoke cases using the patched compiler and existing pinned fixtures. It reproduced the three selector refusals. This checks executable reproduction in addition to offline reconstruction.
