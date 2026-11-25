@@ -92,10 +92,12 @@ def run(args):
 
 def audit(folder, choices):
     files = {mode: artifact_sets(folder / "compiler" / mode) for mode in MODES}
+    compiled_functions = {lane: functions(paths) for lane, paths in files.items()}
+    artifact_hashes = {lane: signatures(paths) for lane, paths in files.items()}
     result = {}
     for mode in MODES[1:]:
-        delta = changes(functions(files["native"]), functions(files[mode]))
-        all_deltas = changes(signatures(files["native"]), signatures(files[mode]))
+        delta = changes(compiled_functions["native"], compiled_functions[mode])
+        all_deltas = changes(artifact_hashes["native"], artifact_hashes[mode])
         changed_objects = {key for key in all_deltas if key.endswith(".o")}
         changed_fusions = choices[mode][2]
         normalized = lambda names: {name.replace("-", "_") for name in names}
@@ -103,6 +105,28 @@ def audit(folder, choices):
             raise ValueError(f"Artifact scope differs for {mode}: {list(delta)}, {sorted(changed_objects)}")
         result[mode] = {"functions": sorted(delta), "objects": sorted(changed_objects)}
     return result
+
+
+def independent_codegen(folder):
+    files = {mode: artifact_sets(folder / "compiler" / mode) for mode in MODES}
+    function_hashes = {lane: functions(paths) for lane, paths in files.items()}
+    object_hashes = {
+        lane: {name: digest for name, digest in signatures(paths).items() if name.endswith(".o")}
+        for lane, paths in files.items()
+    }
+
+    def check(hashes):
+        native, a, b, both = (hashes[lane] for lane in MODES)
+        if not (native.keys() == a.keys() == b.keys() == both.keys()):
+            return False
+        for name, baseline in native.items():
+            if a[name] != baseline and b[name] != baseline:
+                return False
+            if both[name] != (a[name] if a[name] != baseline else b[name]):
+                return False
+        return True
+
+    return {"llvm": check(function_hashes), "objects": check(object_hashes)}
 
 
 def summarize(root):
@@ -141,6 +165,7 @@ def summarize(root):
         agreement = sum(v * effect > 0 for v in effects["interaction"])
         summary[case] = {"affinity": code["affinity"], "targets": code["targets"], "shams_ns": sham,
                          "floor_ns": floor, "audit": code["audit"], "effects_ns": effects,
+                         "independent_codegen": independent_codegen(audit_dir),
                          "medians_ns": {key: median(values) for key, values in effects.items()},
                          "sign_agreement": agreement, "resolved": abs(effect) > floor and agreement >= 7}
     return summary

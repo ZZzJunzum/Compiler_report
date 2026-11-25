@@ -78,6 +78,28 @@ Full-row MaxAbs illustrates a different path. In the large case, optimized XLA f
 \subsection{Localizing the Difference}
 We select three cases after reviewing the first AMD panel and repeat them in five fresh processes per case on a different four-core allocation on each host. This time we separately cap every natively partitioned entry fusion. For large MaxAbs with a heavy readout, capping the window reduction alone adds 2.86 ms on AMD and 3.74 ms on Intel. Whole-pass disabling adds 2.98 and 4.34 ms in the same cohort. The comparison with the light readout also attributes most of the delay to this window, with effects of 2.75 and 3.62 ms against whole-pass changes of 2.72 and 3.89 ms. For medium Moments with a heavy readout, capping the primary adds 57.23 and 206.21\us{}. Capping the auxiliary reduction adds 12.92 and 3.98\us{}, and the latter lies within the 28.67\us{} floor. The program can therefore contain important parallel work outside the targeted reduction, on either the primary or auxiliary dependency slice.
 
+\subsection{Do Individual Effects Add?}
+We use a four-cell design to test whether the time cost of serializing fusion \(A\) changes when fusion \(B\) is already serial. Three cases have exactly two natively partitioned entry fusions. For medium and large Moments with a heavy readout, one fusion computes the auxiliary reduction and the other computes the independent main output. Large MaxAbs with a light readout has two partitioned fusions on the same dependency chain, the auxiliary producer and the window reduction. We compare native, each fusion capped separately, and both serial. In these three cases whole-pass disabling produces exactly the intended two-serial task annotations.
+
+We measure 48 shuffled rounds in each of nine fresh processes per case on each of two four-core allocations of the Intel host. For each process, we use the median of each lane to calculate \(T_{AB}-T_A-T_B+T_{\mathrm{native}}\). The floor is the maximum absolute median of the three ways to form the same contrast from four native lanes. We require the effect to exceed its floor in both cohorts, with at least seven of nine process differences in the same direction per cohort.
+
+\begin{table}[t]
+\caption{Timing interactions and their empirical floors in microseconds, with same-sign processes out of nine.}
+\label{tab:interaction}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Case & Core set A & Core set B\\
+\midrule
+Medium Moments & $-18.6/3.3$ (7) & $-9.0/6.0$ (6)\\
+Large Moments & $-10.1/6.7$ (6) & $-15.5/10.5$ (6)\\
+Large MaxAbs & $69.1/69.7$ (7) & $50.8/24.7$ (7)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All six code audits passed. The optimized function and object bytes for both-serial compilation match the per-kernel composition of the two individually capped executables. Medium Moments meets the timing criterion on the first core set and MaxAbs meets it on the second. None meets it in both sets (Table~\ref{tab:interaction}). We therefore use the individual measurements to locate work and the jointly changed executable to measure the combined cost. The timing experiment leaves additivity unresolved, while the matching bytes establish the scope of the code changes.
+
 \section{Model Requests and the Opportunity for a Policy}
 We test automatic target selection on BERT-Tiny with feed-forward or attention statistics at sequence lengths 16, 64, and 128, and on ResNet-18 at batch one. The BERT requests take token IDs and return the last hidden state with two feed-forward or eight attention counts. The image request starts with a preprocessed image and returns logits with two counts. All three variants match the reference predictions within tolerance and match the backend diagnostic counts exactly. On the Intel host we use two sets of four physical cores. Each set has five fresh processes per configuration, with 12 warm-up and 64 measured rounds.
 
@@ -112,7 +134,7 @@ We tested a frozen cap rule that uses output rows, operand elements and allowed 
 The rule misses that gate on both CPUs. In three AMD sessions its cost exceeds the strongest simple comparator by 0.90\%, 0.27\%, and 0.33\%. On Intel it exceeds native joint by 0.32\%. A retrospective choice among the native and measured caps that actually change assignment saves about 0.9\% on the original AMD four-core holdout. This calculation has access to all measured outcomes and charges no selection. The result bounds the observed opportunity in this menu, on these models and at this invocation budget.
 
 \section{Related Work}
-AutoNumerics-Zero reported that an XLA fusion triggered the CPU parallel dispatcher and that two shorter fusions in a discovered implementation avoided that overhead~\cite{autonumericszero}. TapirXLA instead integrates parallelism into the lower-level representation~\cite{tapirxla}. Our experiment keeps the XLA task assigner and varies its decision for one fusion to distinguish local timing from the effect of disabling the whole pass. Halide separates scheduling from the algorithm and exposes recomputation and locality decisions~\cite{halide}. XTAT explores compiler configurations across passes to improve performance~\cite{xtat}. We use a fixed local intervention and an artifact check to answer a narrower attribution question. Compiler-aware profilers connect generated operations to sources and examine effects of instrumentation~\cite{deepcontext,kperfir}. The scoped compilation provides a controlled alternative generated under the same input program. Prior work already shows how operators and reductions share work or materialize intermediate values~\cite{systemml,weld}. We use reductions as a probe of assignment rather than as a new fusion algorithm.
+AutoNumerics-Zero reported that an XLA fusion triggered the CPU parallel dispatcher and that two shorter fusions in a discovered implementation avoided that overhead~\cite{autonumericszero}. TapirXLA instead integrates parallelism into the lower-level representation~\cite{tapirxla}. Our experiment keeps the XLA task assigner and varies its decision for one fusion to distinguish local timing from the effect of disabling the whole pass. Halide separates scheduling from the algorithm and exposes recomputation and locality decisions~\cite{halide}. XTAT explores compiler configurations across passes to improve performance~\cite{xtat}. LLVM OptBisect disables optional transformations after a chosen point in a compilation~\cite{llvmoptbisect}. We use a fixed local intervention and an artifact check to answer a narrower attribution question. Compiler-aware profilers connect generated operations to sources and examine effects of instrumentation~\cite{deepcontext,kperfir}. The scoped compilation provides a controlled alternative generated under the same input program. Prior work already shows how operators and reductions share work or materialize intermediate values~\cite{systemml,weld}. We use reductions as a probe of assignment rather than as a new fusion algorithm.
 
 \section{Scope and Conclusion}
 The diagnostic handles optimized XLA CPU modules with a unique entry reduction fusion on the auxiliary output slice. Options such as nested control flow, several eligible reductions, and shared outputs need broader selection interfaces. The controlled workloads use independent primary inputs and static shapes. They quantify specific collateral changes at the same executable boundary. The complete-model timing replication varies the physical cores on a single Intel host. The synthetic panel covers both AMD and Intel. Both use the same version of XLA. Variation on shared hosts can exceed the empirical alias floor, so code checks and the independent per-fusion interventions are essential to the interpretation.
@@ -120,7 +142,7 @@ The diagnostic handles optimized XLA CPU modules with a unique entry reduction f
 Disabling CPU task assignment across the module can alter the primary result path or an upstream stage even when the selected reduction already uses one task. XLA's staged MaxAbs lowering gives a concrete example on two CPUs. A compiler developer can compare the targeted cap, the module-wide toggle, and the generated functions to locate where parallel work matters before changing a scheduling heuristic.
 
 \section*{Artifact}
-The anonymous archive contains timings, optimized HLO, optimized LLVM and object files for the reduction and complete-request cohorts. Its scripts reconstruct the contrasts and verify the artifact differences directly from those files. Model input digests identify the fixed reference fixtures.
+The anonymous archive contains timings, optimized HLO, optimized LLVM and object files for the reduction, four-cell, and complete-request cohorts. Its scripts reconstruct the contrasts and verify the artifact differences directly from those files. Model input digests identify the fixed reference fixtures.
 
 \section*{AI Use}
 OpenAI Codex assisted with implementing the experiment and artifact verification scripts, executing experiments, and preparing the manuscript. The scripts and raw results support the reported measurements.

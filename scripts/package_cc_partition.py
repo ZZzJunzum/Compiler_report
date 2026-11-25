@@ -14,6 +14,7 @@ CODE = (
     "fusionscope/cc2027/partition_localize.py",
     "fusionscope/cc2027/partition_report.py",
     "fusionscope/cc2027/model_report.py",
+    "fusionscope/cc2027/fusion_interaction.py",
     "fusionscope/ispass2027/cross_backend.py",
     "fusionscope/ispass2027/request.py",
     "fusionscope/ispass2027/bert_block.py",
@@ -47,6 +48,8 @@ def package(raw, output):
     sessions.extend((
         ("intel/models", "cc-20261125-company-model-v1"),
         ("intel/models-repeat", "cc-20261125-company-model-repeat"),
+        ("intel/interaction-a", "cc-20261125-factorial-a"),
+        ("intel/interaction-b", "cc-20261125-factorial-b"),
     ))
     with ZipFile(output, "x", compression=ZIP_DEFLATED) as archive:
         for name in CODE:
@@ -77,6 +80,8 @@ Python 3.12 or newer can recompute the reports from the recorded timings and byt
     python -m fusionscope.cc2027.partition_report intel/panel intel/localization
     python -m fusionscope.cc2027.model_report intel/models
     python -m fusionscope.cc2027.model_report intel/models-repeat
+    python -m fusionscope.cc2027.fusion_interaction --out intel/interaction-a
+    python -m fusionscope.cc2027.fusion_interaction --out intel/interaction-b
 
 The drivers compile with JAX 0.9.0.1 and jaxlib built at XLA
 bb760b047bdbfeff962f0366ad5cc782c98657e0 with the bundled cap patch.
