@@ -1,0 +1,53 @@
+{
+  "maxabs-large-heavy": {
+    "native": {
+      "total_bytes": 25376812,
+      "temp_bytes": 6488064,
+      "entry_copies": []
+    },
+    "target-off": {
+      "total_bytes": 25376812,
+      "temp_bytes": 6488064,
+      "entry_copies": []
+    },
+    "pass-off": {
+      "total_bytes": 25376812,
+      "temp_bytes": 6488064,
+      "entry_copies": []
+    }
+  },
+  "bert-attention-s128": {
+    "native": {
+      "total_bytes": 21169280,
+      "temp_bytes": 3407936,
+      "entry_copies": []
+    },
+    "target-off": {
+      "total_bytes": 21169280,
+      "temp_bytes": 3407936,
+      "entry_copies": []
+    },
+    "pass-off": {
+      "total_bytes": 21169280,
+      "temp_bytes": 3407936,
+      "entry_copies": []
+    }
+  },
+  "resnet18-b1": {
+    "native": {
+      "total_bytes": 51403436,
+      "temp_bytes": 4014096,
+      "entry_copies": []
+    },
+    "target-off": {
+      "total_bytes": 51403436,
+      "temp_bytes": 4014096,
+      "entry_copies": []
+    },
+    "pass-off": {
+      "total_bytes": 51403436,
+      "temp_bytes": 4014096,
+      "entry_copies": []
+    }
+  }
+}

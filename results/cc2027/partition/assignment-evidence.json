@@ -1,0 +1,72 @@
+{
+  "amd_synthetic_pre_assignment_pairs": 24,
+  "intel_synthetic_pre_assignment_pairs": 24,
+  "intel_a_model_pre_assignment_pairs": 7,
+  "intel_a_model_candidates": {
+    "bert-ffn-s16": {
+      "bitcast_reduce_fusion": 1
+    },
+    "bert-ffn-s64": {
+      "bitcast_reduce_fusion": 2
+    },
+    "bert-ffn-s128": {
+      "bitcast_reduce_fusion": 2
+    },
+    "bert-attention-s16": {
+      "bitcast_reduce_fusion": 1
+    },
+    "bert-attention-s64": {
+      "bitcast_reduce_fusion": 2
+    },
+    "bert-attention-s128": {
+      "bitcast_reduce_fusion": 2
+    },
+    "resnet18-b1": {
+      "bitcast_reduce_fusion": 2
+    }
+  },
+  "intel_b_model_pre_assignment_pairs": 7,
+  "intel_b_model_candidates": {
+    "bert-ffn-s16": {
+      "bitcast_reduce_fusion": 1
+    },
+    "bert-ffn-s64": {
+      "bitcast_reduce_fusion": 2
+    },
+    "bert-ffn-s128": {
+      "bitcast_reduce_fusion": 2
+    },
+    "bert-attention-s16": {
+      "bitcast_reduce_fusion": 1
+    },
+    "bert-attention-s64": {
+      "bitcast_reduce_fusion": 2
+    },
+    "bert-attention-s128": {
+      "bitcast_reduce_fusion": 2
+    },
+    "resnet18-b1": {
+      "bitcast_reduce_fusion": 2
+    }
+  },
+  "amd_vision_candidates": {
+    "squeezenet11/p0": {
+      "bitcast_reduce_fusion.1": 4,
+      "bitcast_reduce_fusion": 4
+    },
+    "mobilenetv2/p0": {
+      "bitcast_reduce_fusion.1": 4,
+      "bitcast_reduce_fusion": 4
+    }
+  },
+  "intel_vision_candidates": {
+    "squeezenet11/p0": {
+      "bitcast_reduce_fusion.1": 4,
+      "bitcast_reduce_fusion": 4
+    },
+    "mobilenetv2/p0": {
+      "bitcast_reduce_fusion.1": 4,
+      "bitcast_reduce_fusion": 4
+    }
+  }
+}

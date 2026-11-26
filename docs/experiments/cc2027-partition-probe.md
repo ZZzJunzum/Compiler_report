@@ -49,3 +49,9 @@ The whole-pass minus scoped difference exceeded the timing floor in all 14 confi
 The anonymous ZIP reconstructs both model summaries and the earlier CPU panel and localization summaries. The full model timing replay requires the pinned input fixtures separately. The ZIP contains model code, fixture digests, recorded HLO and raw timings. Earlier frozen policy results remain in the [CPU holdout report](ispass2027-partition.md).
 
 A clean extraction on the company host also recompiled the medium Moments and 64-token BERT FFN smoke cases using the patched compiler and existing pinned fixtures. It reproduced the three selector refusals. This checks executable reproduction in addition to offline reconstruction.
+
+## Audit of the pre-assignment HLO and allocation footprint
+
+An offline follow-up checks the bytes of the native and scoped HLO dumps immediately before CPU task assignment. All 24 pairs per synthetic host and all seven pairs per Intel model cohort match. The anonymous archive also preserves the pairs with normalized source paths. The same replay recomputes selector coverage for SqueezeNet 1.1 and MobileNetV2 on both hosts from the archived native HLO.
+
+For three representative cases, the buffer-assignment reports record identical total and temporary allocation sizes across all variants. The temporary count also matches the executable's reported size. No explicit scheduled entry copy appears in the audited HLO. This does not measure runtime memory traffic. [Assignment and coverage replay](../../results/cc2027/partition/assignment-evidence.json) · [Allocation replay](../../results/cc2027/partition/allocation-audit.json)
