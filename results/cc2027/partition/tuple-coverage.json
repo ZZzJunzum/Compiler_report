@@ -1,0 +1,90 @@
+{
+  "exclusive-128": {
+    "candidates": [
+      "multiply_reduce_fusion"
+    ],
+    "tuple_fusions": {
+      "multiply_reduce_fusion": "observer"
+    },
+    "tuple_projections": {
+      "reduce.12": [
+        "multiply_reduce_fusion"
+      ],
+      "reduce.13": [
+        "multiply_reduce_fusion"
+      ]
+    }
+  },
+  "shared-128": {
+    "candidates": [],
+    "tuple_fusions": {
+      "multiply_reduce_fusion": "shared"
+    },
+    "tuple_projections": {
+      "reduce.12": [
+        "multiply_reduce_fusion"
+      ],
+      "reduce.13": [
+        "multiply_reduce_fusion"
+      ]
+    }
+  },
+  "nested-primary-128": {
+    "candidates": [],
+    "tuple_fusions": {
+      "multiply_reduce_fusion": "shared"
+    },
+    "tuple_projections": {
+      "reduce.12": [
+        "multiply_reduce_fusion"
+      ],
+      "reduce.13": [
+        "multiply_reduce_fusion"
+      ]
+    }
+  },
+  "exclusive-1536": {
+    "candidates": [
+      "multiply_reduce_fusion"
+    ],
+    "tuple_fusions": {
+      "multiply_reduce_fusion": "observer"
+    },
+    "tuple_projections": {
+      "reduce.12": [
+        "multiply_reduce_fusion"
+      ],
+      "reduce.13": [
+        "multiply_reduce_fusion"
+      ]
+    }
+  },
+  "shared-1536": {
+    "candidates": [],
+    "tuple_fusions": {
+      "multiply_reduce_fusion": "shared"
+    },
+    "tuple_projections": {
+      "reduce.12": [
+        "multiply_reduce_fusion"
+      ],
+      "reduce.13": [
+        "multiply_reduce_fusion"
+      ]
+    }
+  },
+  "nested-primary-1536": {
+    "candidates": [],
+    "tuple_fusions": {
+      "multiply_reduce_fusion": "shared"
+    },
+    "tuple_projections": {
+      "reduce.12": [
+        "multiply_reduce_fusion"
+      ],
+      "reduce.13": [
+        "multiply_reduce_fusion"
+      ]
+    }
+  }
+}
