@@ -54,9 +54,9 @@ def try_start(args):
                 os.set_inheritable(capacity.fileno(), True)
                 os.set_inheritable(card.fileno(), True)
                 env = dict(os.environ, CUDA_VISIBLE_DEVICES=uuid, FUSIONSCOPE_COMPANY_LOCKED=uuid)
-                command = project / "bench/scripts" / (
-                    "run_telemetry_benchmark.sh" if args.panel == "telemetry" else "run_cross_backend_gpu.sh"
-                )
+                script = {"telemetry": "run_telemetry_benchmark.sh", "matched": "run_cross_backend_gpu.sh",
+                          "service": "run_service_budget.sh"}[args.panel]
+                command = project / "bench/scripts" / script
                 arguments = ["bash", str(command), str(project), args.session]
                 if args.timed_session:
                     arguments.append(args.timed_session)
@@ -69,10 +69,10 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("session")
     parser.add_argument("timed_session", nargs="?")
-    parser.add_argument("--panel", choices=("matched", "telemetry"), default="matched")
+    parser.add_argument("--panel", choices=("matched", "telemetry", "service"), default="matched")
     parser.add_argument("--wait-seconds", type=int, default=0)
     args = parser.parse_args()
-    if args.panel == "telemetry" and args.timed_session:
+    if args.panel != "matched" and args.timed_session:
         parser.error("A source timing session is supported only for the matched panel")
     if args.wait_seconds < 0:
         parser.error("--wait-seconds must be nonnegative")

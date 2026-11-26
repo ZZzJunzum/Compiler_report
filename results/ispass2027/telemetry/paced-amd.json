@@ -1,0 +1,102 @@
+{
+  "squeezenet11": {
+    "budget_ms": 20,
+    "rate_rps": 50,
+    "lanes": {
+      "V0": {
+        "response_p95_ns": 4844211.75,
+        "per_process_response_p95_ns": [
+          4859562.1,
+          4720688.8,
+          4844211.75
+        ],
+        "mean_start_delay_ns": 62001.965,
+        "budget_met_runs": 3,
+        "completed_rps": 50.038656608579245
+      },
+      "J/1": {
+        "response_p95_ns": 4968653.2,
+        "per_process_response_p95_ns": [
+          4968653.2,
+          5083396.6,
+          4734853.1
+        ],
+        "mean_start_delay_ns": 63811.434,
+        "budget_met_runs": 3,
+        "completed_rps": 50.03896801897922
+      },
+      "J/10": {
+        "response_p95_ns": 4911046.5,
+        "per_process_response_p95_ns": [
+          4942568.45,
+          4911046.5,
+          4859195.25
+        ],
+        "mean_start_delay_ns": 62877.52,
+        "budget_met_runs": 3,
+        "completed_rps": 50.039211829754414
+      },
+      "J/100": {
+        "response_p95_ns": 5303029.05,
+        "per_process_response_p95_ns": [
+          5160607.85,
+          5303029.05,
+          5380055.75
+        ],
+        "mean_start_delay_ns": 60695.122,
+        "budget_met_runs": 3,
+        "completed_rps": 50.037618248875056
+      }
+    }
+  },
+  "bert-attention-s64": {
+    "budget_ms": 4,
+    "rate_rps": 250,
+    "lanes": {
+      "V0": {
+        "response_p95_ns": 1698097.25,
+        "per_process_response_p95_ns": [
+          1720726.1,
+          1698097.25,
+          1652466.9
+        ],
+        "mean_start_delay_ns": 55178.198,
+        "budget_met_runs": 3,
+        "completed_rps": 250.15323849560778
+      },
+      "J/1": {
+        "response_p95_ns": 1720153.3,
+        "per_process_response_p95_ns": [
+          1733543.75,
+          1720153.3,
+          1669433.6499999997
+        ],
+        "mean_start_delay_ns": 55337.084,
+        "budget_met_runs": 3,
+        "completed_rps": 250.15930964109685
+      },
+      "J/10": {
+        "response_p95_ns": 1728452.7,
+        "per_process_response_p95_ns": [
+          1759134.6,
+          1728452.7,
+          1638451.65
+        ],
+        "mean_start_delay_ns": 55319.655,
+        "budget_met_runs": 3,
+        "completed_rps": 250.16048495559258
+      },
+      "J/100": {
+        "response_p95_ns": 1772183.05,
+        "per_process_response_p95_ns": [
+          1800437.0,
+          1772183.05,
+          1695504.9
+        ],
+        "mean_start_delay_ns": 55460.965,
+        "budget_met_runs": 3,
+        "completed_rps": 250.14858951291362
+      }
+    }
+  }
+}

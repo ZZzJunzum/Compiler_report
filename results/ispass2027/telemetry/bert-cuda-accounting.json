@@ -1,0 +1,2066 @@
+{
+  "V0": {
+    "requests": 10,
+    "cuda_memcpy_table_present": false,
+    "raw": [
+      {
+        "request_ns": 677663,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_192": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_189": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1217,
+          "fusion_192": 1600,
+          "wrapped_concatenate": 1696,
+          "Kernel2": 64512,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23105,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1632,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_189": 5408,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 108322,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 3865,
+          "cuGraphLaunch": 207864,
+          "cuEventRecord": 7997,
+          "cuStreamWaitEvent": 3198,
+          "cuLaunchHostFunc": 15057
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 314276,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_192": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_189": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_192": 1376,
+          "wrapped_concatenate": 1568,
+          "Kernel2": 64672,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23136,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1632,
+          "loop_transpose_fusion_1": 1536,
+          "fusion_189": 5408,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 107968,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 1348,
+          "cuGraphLaunch": 146609,
+          "cuEventRecord": 3420,
+          "cuStreamWaitEvent": 1774,
+          "cuLaunchHostFunc": 9819
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 276085,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_192": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_189": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_192": 1408,
+          "wrapped_concatenate": 1568,
+          "Kernel2": 64928,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23168,
+          "triton_softmax_24": 1824,
+          "loop_transpose_fusion_5": 1664,
+          "loop_transpose_fusion_1": 1600,
+          "fusion_189": 5376,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 108384,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 907,
+          "cuGraphLaunch": 111026,
+          "cuEventRecord": 1570,
+          "cuStreamWaitEvent": 777,
+          "cuLaunchHostFunc": 7198
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 277137,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_192": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_189": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_192": 1376,
+          "wrapped_concatenate": 1536,
+          "Kernel2": 64704,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_6": 1664,
+          "magma_sgemmEx_kernel": 23136,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1633,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_189": 5408,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 107969,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 916,
+          "cuGraphLaunch": 123950,
+          "cuEventRecord": 1884,
+          "cuStreamWaitEvent": 858,
+          "cuLaunchHostFunc": 7217
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 291667,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_192": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_189": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_192": 1408,
+          "wrapped_concatenate": 1568,
+          "Kernel2": 64449,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_6": 1600,
+          "magma_sgemmEx_kernel": 23104,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1632,
+          "loop_transpose_fusion_1": 1536,
+          "fusion_189": 5312,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 107617,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 869,
+          "cuGraphLaunch": 130312,
+          "cuEventRecord": 1700,
+          "cuStreamWaitEvent": 849,
+          "cuLaunchHostFunc": 6914
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 270547,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_192": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_189": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_192": 1376,
+          "wrapped_concatenate": 1536,
+          "Kernel2": 64480,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_6": 1664,
+          "magma_sgemmEx_kernel": 23200,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1632,
+          "loop_transpose_fusion_1": 1536,
+          "fusion_189": 5408,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 107808,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 875,
+          "cuGraphLaunch": 112133,
+          "cuEventRecord": 1537,
+          "cuStreamWaitEvent": 904,
+          "cuLaunchHostFunc": 6486
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 273742,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_192": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_189": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_192": 1408,
+          "wrapped_concatenate": 1568,
+          "Kernel2": 64513,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_6": 1664,
+          "magma_sgemmEx_kernel": 23168,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1632,
+          "loop_transpose_fusion_1": 1536,
+          "fusion_189": 5408,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 107873,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 776,
+          "cuGraphLaunch": 107018,
+          "cuEventRecord": 1542,
+          "cuStreamWaitEvent": 727,
+          "cuLaunchHostFunc": 7390
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 255040,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_192": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_189": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_192": 1376,
+          "wrapped_concatenate": 1568,
+          "Kernel2": 64608,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23136,
+          "triton_softmax_24": 1824,
+          "loop_transpose_fusion_5": 1632,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_189": 5344,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 107872,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 876,
+          "cuGraphLaunch": 105836,
+          "cuEventRecord": 1558,
+          "cuStreamWaitEvent": 660,
+          "cuLaunchHostFunc": 6846
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 272267,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_192": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_189": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_192": 1408,
+          "wrapped_concatenate": 1568,
+          "Kernel2": 64576,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_6": 1664,
+          "magma_sgemmEx_kernel": 23137,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1664,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_189": 5344,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 107905,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 704,
+          "cuGraphLaunch": 106746,
+          "cuEventRecord": 1089,
+          "cuStreamWaitEvent": 459,
+          "cuLaunchHostFunc": 6447
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 258323,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_192": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_189": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_192": 1376,
+          "wrapped_concatenate": 1536,
+          "Kernel2": 64833,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_6": 1600,
+          "magma_sgemmEx_kernel": 23168,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1664,
+          "loop_transpose_fusion_1": 1536,
+          "fusion_189": 5344,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 108065,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 547,
+          "cuGraphLaunch": 95692,
+          "cuEventRecord": 1113,
+          "cuStreamWaitEvent": 466,
+          "cuLaunchHostFunc": 5961
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      }
+    ]
+  },
+  "S": {
+    "requests": 10,
+    "cuda_memcpy_table_present": false,
+    "raw": [
+      {
+        "request_ns": 736303,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_200": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "input_reduce_fusion_4": 2,
+          "input_reduce_fusion_5": 2,
+          "input_reduce_fusion_3": 2,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_197": 4,
+          "input_reduce_fusion_7": 2,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1248,
+          "fusion_200": 1600,
+          "wrapped_concatenate": 1664,
+          "Kernel2": 64481,
+          "input_reduce_fusion_4": 1664,
+          "input_reduce_fusion_5": 1600,
+          "input_reduce_fusion_3": 1664,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_5": 1600,
+          "loop_transpose_fusion_6": 1600,
+          "magma_sgemmEx_kernel": 23136,
+          "triton_softmax_24": 1824,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_197": 5344,
+          "input_reduce_fusion_7": 1856,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 114977,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 4491,
+          "cuGraphLaunch": 210925,
+          "cuEventRecord": 6920,
+          "cuStreamWaitEvent": 3408,
+          "cuLaunchHostFunc": 12958
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 381350,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_200": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "input_reduce_fusion_4": 2,
+          "input_reduce_fusion_5": 2,
+          "input_reduce_fusion_3": 2,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_197": 4,
+          "input_reduce_fusion_7": 2,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_200": 1408,
+          "wrapped_concatenate": 1472,
+          "Kernel2": 64576,
+          "input_reduce_fusion_4": 1632,
+          "input_reduce_fusion_5": 1632,
+          "input_reduce_fusion_3": 1632,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_5": 1600,
+          "loop_transpose_fusion_6": 1633,
+          "magma_sgemmEx_kernel": 23264,
+          "triton_softmax_24": 1824,
+          "loop_transpose_fusion_1": 1600,
+          "fusion_197": 5312,
+          "input_reduce_fusion_7": 1856,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 114625,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 1044,
+          "cuGraphLaunch": 113315,
+          "cuEventRecord": 2564,
+          "cuStreamWaitEvent": 1335,
+          "cuLaunchHostFunc": 11144
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 346020,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_200": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "input_reduce_fusion_4": 2,
+          "input_reduce_fusion_5": 2,
+          "input_reduce_fusion_3": 2,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_197": 4,
+          "input_reduce_fusion_7": 2,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_200": 1376,
+          "wrapped_concatenate": 1472,
+          "Kernel2": 64704,
+          "input_reduce_fusion_4": 1632,
+          "input_reduce_fusion_5": 1632,
+          "input_reduce_fusion_3": 1632,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_5": 1600,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23232,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_1": 1600,
+          "fusion_197": 5248,
+          "input_reduce_fusion_7": 1824,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 114592,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 917,
+          "cuGraphLaunch": 103277,
+          "cuEventRecord": 1816,
+          "cuStreamWaitEvent": 924,
+          "cuLaunchHostFunc": 7731
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 332121,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_200": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "input_reduce_fusion_4": 2,
+          "input_reduce_fusion_5": 2,
+          "input_reduce_fusion_3": 2,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_197": 4,
+          "input_reduce_fusion_7": 2,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_200": 1408,
+          "wrapped_concatenate": 1472,
+          "Kernel2": 64705,
+          "input_reduce_fusion_4": 1632,
+          "input_reduce_fusion_5": 1632,
+          "input_reduce_fusion_3": 1600,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_5": 1600,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23200,
+          "triton_softmax_24": 1824,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_197": 5280,
+          "input_reduce_fusion_7": 1824,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 114561,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 1178,
+          "cuGraphLaunch": 108117,
+          "cuEventRecord": 3027,
+          "cuStreamWaitEvent": 1272,
+          "cuLaunchHostFunc": 7750
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 332097,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_200": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "input_reduce_fusion_4": 2,
+          "input_reduce_fusion_5": 2,
+          "input_reduce_fusion_3": 2,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_197": 4,
+          "input_reduce_fusion_7": 2,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_200": 1376,
+          "wrapped_concatenate": 1472,
+          "Kernel2": 64801,
+          "input_reduce_fusion_4": 1632,
+          "input_reduce_fusion_5": 1632,
+          "input_reduce_fusion_3": 1600,
+          "loop_transpose_fusion_7": 1664,
+          "loop_transpose_fusion_5": 1600,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23200,
+          "triton_softmax_24": 1824,
+          "loop_transpose_fusion_1": 1536,
+          "fusion_197": 5280,
+          "input_reduce_fusion_7": 1824,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 114625,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 973,
+          "cuGraphLaunch": 98823,
+          "cuEventRecord": 1792,
+          "cuStreamWaitEvent": 866,
+          "cuLaunchHostFunc": 7652
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 384317,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_200": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "input_reduce_fusion_4": 2,
+          "input_reduce_fusion_5": 2,
+          "input_reduce_fusion_3": 2,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_197": 4,
+          "input_reduce_fusion_7": 2,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_200": 1376,
+          "wrapped_concatenate": 1440,
+          "Kernel2": 64800,
+          "input_reduce_fusion_4": 1664,
+          "input_reduce_fusion_5": 1632,
+          "input_reduce_fusion_3": 1600,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_5": 1632,
+          "loop_transpose_fusion_6": 1600,
+          "magma_sgemmEx_kernel": 23232,
+          "triton_softmax_24": 1824,
+          "loop_transpose_fusion_1": 1600,
+          "fusion_197": 5248,
+          "input_reduce_fusion_7": 1824,
+          "loop_multiply_fusion_1": 2496
+        },
+        "busy_ns": 114656,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 769,
+          "cuGraphLaunch": 98547,
+          "cuEventRecord": 1528,
+          "cuStreamWaitEvent": 662,
+          "cuLaunchHostFunc": 6585
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 459549,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_200": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "input_reduce_fusion_4": 2,
+          "input_reduce_fusion_5": 2,
+          "input_reduce_fusion_3": 2,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_197": 4,
+          "input_reduce_fusion_7": 2,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_200": 1376,
+          "wrapped_concatenate": 1472,
+          "Kernel2": 64545,
+          "input_reduce_fusion_4": 1632,
+          "input_reduce_fusion_5": 1632,
+          "input_reduce_fusion_3": 1632,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_5": 1632,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23168,
+          "triton_softmax_24": 1856,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_197": 5248,
+          "input_reduce_fusion_7": 1856,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 114401,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 1889,
+          "cuGraphLaunch": 125979,
+          "cuEventRecord": 5141,
+          "cuStreamWaitEvent": 2376,
+          "cuLaunchHostFunc": 12168
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 302396,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_200": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "input_reduce_fusion_4": 2,
+          "input_reduce_fusion_5": 2,
+          "input_reduce_fusion_3": 2,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_197": 4,
+          "input_reduce_fusion_7": 2,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_200": 1376,
+          "wrapped_concatenate": 1440,
+          "Kernel2": 64928,
+          "input_reduce_fusion_4": 1600,
+          "input_reduce_fusion_5": 1600,
+          "input_reduce_fusion_3": 1600,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_5": 1600,
+          "loop_transpose_fusion_6": 1600,
+          "magma_sgemmEx_kernel": 23232,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_1": 1600,
+          "fusion_197": 5216,
+          "input_reduce_fusion_7": 1824,
+          "loop_multiply_fusion_1": 2496
+        },
+        "busy_ns": 114528,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 568,
+          "cuGraphLaunch": 75965,
+          "cuEventRecord": 1541,
+          "cuStreamWaitEvent": 664,
+          "cuLaunchHostFunc": 6206
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 281013,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_200": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "input_reduce_fusion_4": 2,
+          "input_reduce_fusion_5": 2,
+          "input_reduce_fusion_3": 2,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_197": 4,
+          "input_reduce_fusion_7": 2,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_200": 1376,
+          "wrapped_concatenate": 1472,
+          "Kernel2": 64576,
+          "input_reduce_fusion_4": 1600,
+          "input_reduce_fusion_5": 1600,
+          "input_reduce_fusion_3": 1600,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_5": 1600,
+          "loop_transpose_fusion_6": 1600,
+          "magma_sgemmEx_kernel": 23201,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_197": 5248,
+          "input_reduce_fusion_7": 1856,
+          "loop_multiply_fusion_1": 2496
+        },
+        "busy_ns": 114209,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 546,
+          "cuGraphLaunch": 72544,
+          "cuEventRecord": 1005,
+          "cuStreamWaitEvent": 540,
+          "cuLaunchHostFunc": 6168
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 300823,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_200": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "input_reduce_fusion_4": 2,
+          "input_reduce_fusion_5": 2,
+          "input_reduce_fusion_3": 2,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_197": 4,
+          "input_reduce_fusion_7": 2,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_200": 1408,
+          "wrapped_concatenate": 1440,
+          "Kernel2": 64449,
+          "input_reduce_fusion_4": 1632,
+          "input_reduce_fusion_5": 1632,
+          "input_reduce_fusion_3": 1632,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_5": 1600,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23232,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_1": 1536,
+          "fusion_197": 5280,
+          "input_reduce_fusion_7": 1856,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 114273,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 497,
+          "cuGraphLaunch": 81033,
+          "cuEventRecord": 941,
+          "cuStreamWaitEvent": 483,
+          "cuLaunchHostFunc": 6284
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      }
+    ]
+  },
+  "J": {
+    "requests": 10,
+    "cuda_memcpy_table_present": false,
+    "raw": [
+      {
+        "request_ns": 720920,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2,
+          "input_reduce_fusion": 1
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1248,
+          "fusion_202": 1600,
+          "wrapped_concatenate": 1728,
+          "Kernel2": 64801,
+          "loop_transpose_fusion_7": 1664,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23136,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1472,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_199": 5344,
+          "loop_multiply_fusion_1": 2528,
+          "input_reduce_fusion": 1632
+        },
+        "busy_ns": 110145,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 4287,
+          "cuGraphLaunch": 195507,
+          "cuEventRecord": 7678,
+          "cuStreamWaitEvent": 3902,
+          "cuLaunchHostFunc": 12456
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 349306,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2,
+          "input_reduce_fusion": 1
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_202": 1408,
+          "wrapped_concatenate": 1600,
+          "Kernel2": 64481,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23104,
+          "triton_softmax_24": 1824,
+          "loop_transpose_fusion_5": 1440,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_199": 5344,
+          "loop_multiply_fusion_1": 2528,
+          "input_reduce_fusion": 1632
+        },
+        "busy_ns": 109249,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 976,
+          "cuGraphLaunch": 99553,
+          "cuEventRecord": 2334,
+          "cuStreamWaitEvent": 1139,
+          "cuLaunchHostFunc": 20297
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 325622,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2,
+          "input_reduce_fusion": 1
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_202": 1376,
+          "wrapped_concatenate": 1568,
+          "Kernel2": 64768,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23136,
+          "triton_softmax_24": 1856,
+          "loop_transpose_fusion_5": 1472,
+          "loop_transpose_fusion_1": 1536,
+          "fusion_199": 5312,
+          "loop_multiply_fusion_1": 2496,
+          "input_reduce_fusion": 1632
+        },
+        "busy_ns": 109440,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 914,
+          "cuGraphLaunch": 86485,
+          "cuEventRecord": 1455,
+          "cuStreamWaitEvent": 829,
+          "cuLaunchHostFunc": 7514
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 331514,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2,
+          "input_reduce_fusion": 1
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_202": 1408,
+          "wrapped_concatenate": 1536,
+          "Kernel2": 64320,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_6": 1664,
+          "magma_sgemmEx_kernel": 23072,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1472,
+          "loop_transpose_fusion_1": 1536,
+          "fusion_199": 5344,
+          "loop_multiply_fusion_1": 2528,
+          "input_reduce_fusion": 1600
+        },
+        "busy_ns": 108960,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 889,
+          "cuGraphLaunch": 83103,
+          "cuEventRecord": 1450,
+          "cuStreamWaitEvent": 727,
+          "cuLaunchHostFunc": 7323
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 350856,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2,
+          "input_reduce_fusion": 1
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_202": 1408,
+          "wrapped_concatenate": 1568,
+          "Kernel2": 64640,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_6": 1600,
+          "magma_sgemmEx_kernel": 23073,
+          "triton_softmax_24": 1760,
+          "loop_transpose_fusion_5": 1408,
+          "loop_transpose_fusion_1": 1600,
+          "fusion_199": 5408,
+          "loop_multiply_fusion_1": 2496,
+          "input_reduce_fusion": 1600
+        },
+        "busy_ns": 109217,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 1062,
+          "cuGraphLaunch": 94276,
+          "cuEventRecord": 1911,
+          "cuStreamWaitEvent": 882,
+          "cuLaunchHostFunc": 8000
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 327009,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2,
+          "input_reduce_fusion": 1
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_202": 1408,
+          "wrapped_concatenate": 1568,
+          "Kernel2": 64097,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23104,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1408,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_199": 5376,
+          "loop_multiply_fusion_1": 2528,
+          "input_reduce_fusion": 1600
+        },
+        "busy_ns": 108769,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 849,
+          "cuGraphLaunch": 87744,
+          "cuEventRecord": 1546,
+          "cuStreamWaitEvent": 650,
+          "cuLaunchHostFunc": 7365
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 317615,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2,
+          "input_reduce_fusion": 1
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_202": 1376,
+          "wrapped_concatenate": 1600,
+          "Kernel2": 64608,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23201,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1408,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_199": 5344,
+          "loop_multiply_fusion_1": 2528,
+          "input_reduce_fusion": 1632
+        },
+        "busy_ns": 109345,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 815,
+          "cuGraphLaunch": 79639,
+          "cuEventRecord": 1471,
+          "cuStreamWaitEvent": 693,
+          "cuLaunchHostFunc": 6929
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 324636,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2,
+          "input_reduce_fusion": 1
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_202": 1408,
+          "wrapped_concatenate": 1568,
+          "Kernel2": 64256,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23073,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1440,
+          "loop_transpose_fusion_1": 1536,
+          "fusion_199": 5344,
+          "loop_multiply_fusion_1": 2528,
+          "input_reduce_fusion": 1600
+        },
+        "busy_ns": 108865,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 728,
+          "cuGraphLaunch": 84824,
+          "cuEventRecord": 2022,
+          "cuStreamWaitEvent": 744,
+          "cuLaunchHostFunc": 6856
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 311501,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2,
+          "input_reduce_fusion": 1
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_202": 1408,
+          "wrapped_concatenate": 1600,
+          "Kernel2": 64416,
+          "loop_transpose_fusion_7": 1664,
+          "loop_transpose_fusion_6": 1600,
+          "magma_sgemmEx_kernel": 23169,
+          "triton_softmax_24": 1824,
+          "loop_transpose_fusion_5": 1472,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_199": 5408,
+          "loop_multiply_fusion_1": 2528,
+          "input_reduce_fusion": 1600
+        },
+        "busy_ns": 109281,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 708,
+          "cuGraphLaunch": 80510,
+          "cuEventRecord": 1430,
+          "cuStreamWaitEvent": 649,
+          "cuLaunchHostFunc": 6699
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 319829,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_1": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2,
+          "input_reduce_fusion": 1
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_202": 1376,
+          "wrapped_concatenate": 1536,
+          "Kernel2": 64704,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23200,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_5": 1441,
+          "loop_transpose_fusion_1": 1568,
+          "fusion_199": 5376,
+          "loop_multiply_fusion_1": 2528,
+          "input_reduce_fusion": 1600
+        },
+        "busy_ns": 109441,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 754,
+          "cuGraphLaunch": 100404,
+          "cuEventRecord": 1596,
+          "cuStreamWaitEvent": 775,
+          "cuLaunchHostFunc": 6853
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      }
+    ]
+  },
+  "G": {
+    "requests": 10,
+    "cuda_memcpy_table_present": false,
+    "raw": [
+      {
+        "request_ns": 812435,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "input_reduce_fusion": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1248,
+          "fusion_202": 1600,
+          "wrapped_concatenate": 1664,
+          "Kernel2": 64577,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_5": 1600,
+          "loop_transpose_fusion_6": 1600,
+          "magma_sgemmEx_kernel": 23168,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_1": 1600,
+          "input_reduce_fusion": 2272,
+          "fusion_199": 5440,
+          "loop_multiply_fusion_1": 2496
+        },
+        "busy_ns": 110657,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 5162,
+          "cuGraphLaunch": 227538,
+          "cuEventRecord": 8601,
+          "cuStreamWaitEvent": 4590,
+          "cuLaunchHostFunc": 15462
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 412119,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "input_reduce_fusion": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_202": 1376,
+          "wrapped_concatenate": 1440,
+          "Kernel2": 64640,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_5": 1632,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23201,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_1": 1600,
+          "input_reduce_fusion": 2240,
+          "fusion_199": 5408,
+          "loop_multiply_fusion_1": 2496
+        },
+        "busy_ns": 110081,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 1550,
+          "cuGraphLaunch": 136503,
+          "cuEventRecord": 2881,
+          "cuStreamWaitEvent": 1569,
+          "cuLaunchHostFunc": 11050
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 348077,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "input_reduce_fusion": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_202": 1408,
+          "wrapped_concatenate": 1440,
+          "Kernel2": 64832,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_5": 1600,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23137,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_1": 1568,
+          "input_reduce_fusion": 2240,
+          "fusion_199": 5408,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 110209,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 1334,
+          "cuGraphLaunch": 118605,
+          "cuEventRecord": 2338,
+          "cuStreamWaitEvent": 1290,
+          "cuLaunchHostFunc": 9470
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 389705,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "input_reduce_fusion": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_202": 1376,
+          "wrapped_concatenate": 1472,
+          "Kernel2": 64384,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_5": 1600,
+          "loop_transpose_fusion_6": 1600,
+          "magma_sgemmEx_kernel": 23072,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_1": 1600,
+          "input_reduce_fusion": 2272,
+          "fusion_199": 5440,
+          "loop_multiply_fusion_1": 2497
+        },
+        "busy_ns": 109761,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 1295,
+          "cuGraphLaunch": 132729,
+          "cuEventRecord": 2230,
+          "cuStreamWaitEvent": 1057,
+          "cuLaunchHostFunc": 7890
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 367213,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "input_reduce_fusion": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_202": 1408,
+          "wrapped_concatenate": 1408,
+          "Kernel2": 64865,
+          "loop_transpose_fusion_7": 1664,
+          "loop_transpose_fusion_5": 1632,
+          "loop_transpose_fusion_6": 1600,
+          "magma_sgemmEx_kernel": 23168,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_1": 1600,
+          "input_reduce_fusion": 2240,
+          "fusion_199": 5440,
+          "loop_multiply_fusion_1": 2496
+        },
+        "busy_ns": 110369,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 1429,
+          "cuGraphLaunch": 117005,
+          "cuEventRecord": 2503,
+          "cuStreamWaitEvent": 1057,
+          "cuLaunchHostFunc": 9978
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 331220,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "input_reduce_fusion": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_202": 1408,
+          "wrapped_concatenate": 1440,
+          "Kernel2": 64832,
+          "loop_transpose_fusion_7": 1632,
+          "loop_transpose_fusion_5": 1600,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23136,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_1": 1568,
+          "input_reduce_fusion": 2272,
+          "fusion_199": 5440,
+          "loop_multiply_fusion_1": 2496
+        },
+        "busy_ns": 110304,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 1378,
+          "cuGraphLaunch": 118129,
+          "cuEventRecord": 2437,
+          "cuStreamWaitEvent": 983,
+          "cuLaunchHostFunc": 7359
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 467626,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "input_reduce_fusion": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_202": 1376,
+          "wrapped_concatenate": 1472,
+          "Kernel2": 64768,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_5": 1664,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23104,
+          "triton_softmax_24": 1760,
+          "loop_transpose_fusion_1": 1600,
+          "input_reduce_fusion": 2272,
+          "fusion_199": 5409,
+          "loop_multiply_fusion_1": 2496
+        },
+        "busy_ns": 110209,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 865,
+          "cuGraphLaunch": 86165,
+          "cuEventRecord": 1500,
+          "cuStreamWaitEvent": 630,
+          "cuLaunchHostFunc": 5763
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 291081,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "input_reduce_fusion": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_202": 1408,
+          "wrapped_concatenate": 1472,
+          "Kernel2": 64768,
+          "loop_transpose_fusion_7": 1664,
+          "loop_transpose_fusion_5": 1632,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23200,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_1": 1536,
+          "input_reduce_fusion": 2240,
+          "fusion_199": 5440,
+          "loop_multiply_fusion_1": 2496
+        },
+        "busy_ns": 110304,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 636,
+          "cuGraphLaunch": 73316,
+          "cuEventRecord": 1240,
+          "cuStreamWaitEvent": 516,
+          "cuLaunchHostFunc": 6146
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 274226,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "input_reduce_fusion": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1024,
+          "fusion_202": 1408,
+          "wrapped_concatenate": 1408,
+          "Kernel2": 64769,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_5": 1632,
+          "loop_transpose_fusion_6": 1632,
+          "magma_sgemmEx_kernel": 23200,
+          "triton_softmax_24": 1824,
+          "loop_transpose_fusion_1": 1600,
+          "input_reduce_fusion": 2304,
+          "fusion_199": 5408,
+          "loop_multiply_fusion_1": 2496
+        },
+        "busy_ns": 110305,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 593,
+          "cuGraphLaunch": 69996,
+          "cuEventRecord": 1151,
+          "cuStreamWaitEvent": 482,
+          "cuLaunchHostFunc": 6338
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      },
+      {
+        "request_ns": 276340,
+        "kernel_counts": {
+          "loop_add_fusion": 1,
+          "fusion_202": 1,
+          "wrapped_concatenate": 2,
+          "Kernel2": 8,
+          "loop_transpose_fusion_7": 2,
+          "loop_transpose_fusion_5": 2,
+          "loop_transpose_fusion_6": 2,
+          "magma_sgemmEx_kernel": 4,
+          "triton_softmax_24": 2,
+          "loop_transpose_fusion_1": 2,
+          "input_reduce_fusion": 2,
+          "fusion_199": 4,
+          "loop_multiply_fusion_1": 2
+        },
+        "kernel_ns": {
+          "loop_add_fusion": 1056,
+          "fusion_202": 1376,
+          "wrapped_concatenate": 1440,
+          "Kernel2": 64449,
+          "loop_transpose_fusion_7": 1600,
+          "loop_transpose_fusion_5": 1664,
+          "loop_transpose_fusion_6": 1600,
+          "magma_sgemmEx_kernel": 23168,
+          "triton_softmax_24": 1792,
+          "loop_transpose_fusion_1": 1568,
+          "input_reduce_fusion": 2272,
+          "fusion_199": 5408,
+          "loop_multiply_fusion_1": 2528
+        },
+        "busy_ns": 109921,
+        "main_thread_cuda_api_counts": {
+          "cuCtxSetCurrent": 4,
+          "cuGraphLaunch": 1,
+          "cuEventRecord": 2,
+          "cuStreamWaitEvent": 1,
+          "cuLaunchHostFunc": 1
+        },
+        "main_thread_cuda_api_ns": {
+          "cuCtxSetCurrent": 603,
+          "cuGraphLaunch": 73885,
+          "cuEventRecord": 1156,
+          "cuStreamWaitEvent": 483,
+          "cuLaunchHostFunc": 5427
+        },
+        "host_phases_ns": {},
+        "cuda_copy_bytes": 0
+      }
+    ]
+  }
+}

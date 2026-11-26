@@ -44,6 +44,8 @@ def program(key, *, observe_attention=False):
         if key == "diagnostic":
             return result, sites
         rows = tuple(site.reshape((-1, site.shape[-1])) for site in sites)
+        if key == "C":
+            return result, *(jnp.sum(row > 0, dtype=jnp.int32) for row in rows)
         if observe_attention:
             return result, *counts(rows, key)
         if key == "P":

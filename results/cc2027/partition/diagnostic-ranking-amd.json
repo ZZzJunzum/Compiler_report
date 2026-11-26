@@ -1,0 +1,182 @@
+{
+  "bert-attention-s128": {
+    "candidates": 37,
+    "resolved": 18,
+    "best_fusion": "wrapped_reduce-window.2",
+    "best_effect_ns": 501409.5,
+    "floor_ns": 1315.5,
+    "whole_pass_ns": 884590.0,
+    "native_repeat_ns": 8870.0,
+    "annotation_only_caps": 19,
+    "fractions": {
+      "target": {
+        "1": 0.03889934275277991,
+        "3": 0.03889934275277991
+      },
+      "tasks": {
+        "1": 0.6127815687576721,
+        "3": 0.6127815687576721
+      },
+      "output-bytes": {
+        "1": 0.6127815687576721,
+        "3": 0.6127815687576721
+      },
+      "profile": {
+        "1": 0.0,
+        "3": 1.0
+      }
+    },
+    "prefix_build_ns": {
+      "target": {
+        "1": 141197781,
+        "3": 141197781
+      },
+      "tasks": {
+        "1": 135013592,
+        "3": 412226455
+      },
+      "output-bytes": {
+        "1": 135013592,
+        "3": 412608235
+      }
+    },
+    "sweep_build_ns": 5163512484,
+    "profiling_capture_ns": 105083634,
+    "profiled_candidates": 37
+  },
+  "resnet18-b1": {
+    "candidates": 13,
+    "resolved": 2,
+    "best_fusion": "wrapped_reduce-window",
+    "best_effect_ns": 1279264.5,
+    "floor_ns": 41785.0,
+    "whole_pass_ns": 1360330.0,
+    "native_repeat_ns": -8575.0,
+    "annotation_only_caps": 1,
+    "fractions": {
+      "target": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "tasks": {
+        "1": 0.0,
+        "3": 1.0
+      },
+      "output-bytes": {
+        "1": 0.0,
+        "3": 1.0
+      },
+      "profile": {
+        "1": 1.0,
+        "3": 1.0
+      }
+    },
+    "prefix_build_ns": {
+      "target": {
+        "1": 99266907,
+        "3": 99266907
+      },
+      "tasks": {
+        "1": 98764685,
+        "3": 302411700
+      },
+      "output-bytes": {
+        "1": 98764685,
+        "3": 302411700
+      }
+    },
+    "sweep_build_ns": 1335263361,
+    "profiling_capture_ns": 613982019,
+    "profiled_candidates": 13
+  },
+  "squeezenet11": {
+    "candidates": 20,
+    "resolved": 13,
+    "best_fusion": "wrapped_reduce-window",
+    "best_effect_ns": 1449620.0,
+    "floor_ns": 5414.5,
+    "whole_pass_ns": 3083090.0,
+    "native_repeat_ns": 17855.0,
+    "annotation_only_caps": 7,
+    "fractions": {
+      "target": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "tasks": {
+        "1": 0.02375829527738304,
+        "3": 0.3012924076654572
+      },
+      "output-bytes": {
+        "1": 0.018857355720809592,
+        "3": 1.0
+      },
+      "profile": {
+        "1": 1.0,
+        "3": 1.0
+      }
+    },
+    "prefix_build_ns": {
+      "target": {
+        "1": 0,
+        "3": 0
+      },
+      "tasks": {
+        "1": 170646018,
+        "3": 535353871
+      },
+      "output-bytes": {
+        "1": 175354551,
+        "3": 537652691
+      }
+    },
+    "sweep_build_ns": 3549601706,
+    "profiling_capture_ns": 206482089,
+    "profiled_candidates": 20
+  },
+  "mobilenetv2": {
+    "candidates": 41,
+    "resolved": 1,
+    "best_fusion": "transpose_copy_fusion",
+    "best_effect_ns": 683329.5,
+    "floor_ns": 291770.0,
+    "whole_pass_ns": 1025915.0,
+    "native_repeat_ns": -42070.5,
+    "annotation_only_caps": 18,
+    "fractions": {
+      "target": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "tasks": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "output-bytes": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "profile": {
+        "1": 1.0,
+        "3": 1.0
+      }
+    },
+    "prefix_build_ns": {
+      "target": {
+        "1": 0,
+        "3": 0
+      },
+      "tasks": {
+        "1": 391359579,
+        "3": 1115344999
+      },
+      "output-bytes": {
+        "1": 385174260,
+        "3": 1128039884
+      }
+    },
+    "sweep_build_ns": 15355249588,
+    "profiling_capture_ns": 645405332,
+    "profiled_candidates": 41
+  }
+}

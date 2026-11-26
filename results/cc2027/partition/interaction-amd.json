@@ -1,0 +1,386 @@
+{
+  "moments-medium-heavy": {
+    "affinity": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "targets": [
+      "multiply_reduce_fusion",
+      "multiply_add_fusion"
+    ],
+    "shams_ns": [
+      235.5,
+      525.0,
+      224.5
+    ],
+    "floor_ns": 525.0,
+    "audit": {
+      "a": {
+        "functions": [
+          "multiply_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "b": {
+        "functions": [
+          "multiply_add_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_add_fusion_kernel_module.o"
+        ]
+      },
+      "both": {
+        "functions": [
+          "multiply_add_fusion",
+          "multiply_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_add_fusion_kernel_module.o",
+          "obj-file.multiply_reduce_fusion_kernel_module.o"
+        ]
+      }
+    },
+    "effects_ns": {
+      "a_given_native_b": [
+        13070.0,
+        13500.0,
+        13929.0,
+        14310.5,
+        14450.0,
+        14065.5,
+        15524.5,
+        9165.5,
+        13805.0
+      ],
+      "a_given_serial_b": [
+        10835.0,
+        13004.0,
+        10981.0,
+        10670.0,
+        10814.5,
+        11855.0,
+        11859.5,
+        10635.0,
+        12625.0
+      ],
+      "b_given_native_a": [
+        52190.5,
+        53886.0,
+        56339.0,
+        57305.5,
+        55541.0,
+        54850.5,
+        53305.0,
+        49840.5,
+        53420.5
+      ],
+      "b_given_serial_a": [
+        49955.5,
+        53390.0,
+        53391.0,
+        53665.0,
+        51905.5,
+        52640.0,
+        49640.0,
+        51310.0,
+        52240.5
+      ],
+      "joint": [
+        63025.5,
+        66890.0,
+        67320.0,
+        67975.5,
+        66355.5,
+        66705.5,
+        65164.5,
+        60475.5,
+        66045.5
+      ],
+      "interaction": [
+        -2235.0,
+        -496.0,
+        -2948.0,
+        -3640.5,
+        -3635.5,
+        -2210.5,
+        -3665.0,
+        1469.5,
+        -1180.0
+      ]
+    },
+    "independent_codegen": {
+      "llvm": true,
+      "objects": true
+    },
+    "medians_ns": {
+      "a_given_native_b": 13929.0,
+      "a_given_serial_b": 10981.0,
+      "b_given_native_a": 53886.0,
+      "b_given_serial_a": 52240.5,
+      "joint": 66355.5,
+      "interaction": -2235.0
+    },
+    "sign_agreement": 8,
+    "resolved": true
+  },
+  "moments-large-heavy": {
+    "affinity": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "targets": [
+      "multiply_reduce_fusion",
+      "multiply_add_fusion"
+    ],
+    "shams_ns": [
+      -2251.0,
+      1139.5,
+      2239.5
+    ],
+    "floor_ns": 2251.0,
+    "audit": {
+      "a": {
+        "functions": [
+          "multiply_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "b": {
+        "functions": [
+          "multiply_add_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_add_fusion_kernel_module.o"
+        ]
+      },
+      "both": {
+        "functions": [
+          "multiply_add_fusion",
+          "multiply_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_add_fusion_kernel_module.o",
+          "obj-file.multiply_reduce_fusion_kernel_module.o"
+        ]
+      }
+    },
+    "effects_ns": {
+      "a_given_native_b": [
+        926518.0,
+        792708.0,
+        929049.0,
+        917223.0,
+        922553.0,
+        925023.5,
+        921647.5,
+        617617.0,
+        924234.0
+      ],
+      "a_given_serial_b": [
+        919438.0,
+        620397.0,
+        921374.0,
+        921939.0,
+        919673.0,
+        920258.0,
+        917358.5,
+        618576.0,
+        917628.5
+      ],
+      "b_given_native_a": [
+        59615.0,
+        223256.0,
+        59040.0,
+        48514.5,
+        53940.5,
+        57695.5,
+        58510.0,
+        51585.5,
+        60105.5
+      ],
+      "b_given_serial_a": [
+        52535.0,
+        50945.0,
+        51365.0,
+        53230.5,
+        51060.5,
+        52930.0,
+        54221.0,
+        52544.5,
+        53500.0
+      ],
+      "joint": [
+        979053.0,
+        843653.0,
+        980414.0,
+        970453.5,
+        973613.5,
+        977953.5,
+        975868.5,
+        670161.5,
+        977734.0
+      ],
+      "interaction": [
+        -7080.0,
+        -172311.0,
+        -7675.0,
+        4716.0,
+        -2880.0,
+        -4765.5,
+        -4289.0,
+        959.0,
+        -6605.5
+      ]
+    },
+    "independent_codegen": {
+      "llvm": true,
+      "objects": true
+    },
+    "medians_ns": {
+      "a_given_native_b": 922553.0,
+      "a_given_serial_b": 919438.0,
+      "b_given_native_a": 58510.0,
+      "b_given_serial_a": 52544.5,
+      "joint": 975868.5,
+      "interaction": -4765.5
+    },
+    "sign_agreement": 7,
+    "resolved": true
+  },
+  "maxabs-large-light": {
+    "affinity": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "targets": [
+      "add_abs_fusion",
+      "wrapped_reduce-window"
+    ],
+    "shams_ns": [
+      28450.5,
+      811.0,
+      -12000.5
+    ],
+    "floor_ns": 28450.5,
+    "audit": {
+      "a": {
+        "functions": [
+          "add_abs_fusion"
+        ],
+        "objects": [
+          "obj-file.add_abs_fusion_kernel_module.o"
+        ]
+      },
+      "b": {
+        "functions": [
+          "wrapped_reduce-window"
+        ],
+        "objects": [
+          "obj-file.wrapped_reduce-window_kernel_module.o"
+        ]
+      },
+      "both": {
+        "functions": [
+          "add_abs_fusion",
+          "wrapped_reduce-window"
+        ],
+        "objects": [
+          "obj-file.add_abs_fusion_kernel_module.o",
+          "obj-file.wrapped_reduce-window_kernel_module.o"
+        ]
+      }
+    },
+    "effects_ns": {
+      "a_given_native_b": [
+        -1924.5,
+        52955.0,
+        -7305.0,
+        -5190.5,
+        114765.5,
+        143880.5,
+        -99905.0,
+        27835.5,
+        100595.0
+      ],
+      "a_given_serial_b": [
+        39026.5,
+        50864.0,
+        -113290.0,
+        31040.5,
+        -20020.5,
+        18230.0,
+        21335.0,
+        33926.0,
+        -160705.5
+      ],
+      "b_given_native_a": [
+        2659974.5,
+        2859505.5,
+        2854545.0,
+        2811829.5,
+        2767070.5,
+        2827160.5,
+        2731760.0,
+        2711504.5,
+        2900570.0
+      ],
+      "b_given_serial_a": [
+        2700925.5,
+        2857414.5,
+        2748560.0,
+        2848060.5,
+        2632284.5,
+        2701510.0,
+        2853000.0,
+        2717595.0,
+        2639269.5
+      ],
+      "joint": [
+        2699001.0,
+        2910369.5,
+        2741255.0,
+        2842870.0,
+        2747050.0,
+        2845390.5,
+        2753095.0,
+        2745430.5,
+        2739864.5
+      ],
+      "interaction": [
+        40951.0,
+        -2091.0,
+        -105985.0,
+        36231.0,
+        -134786.0,
+        -125650.5,
+        121240.0,
+        6090.5,
+        -261300.5
+      ]
+    },
+    "independent_codegen": {
+      "llvm": true,
+      "objects": true
+    },
+    "medians_ns": {
+      "a_given_native_b": 27835.5,
+      "a_given_serial_b": 21335.0,
+      "b_given_native_a": 2811829.5,
+      "b_given_serial_a": 2717595.0,
+      "joint": 2747050.0,
+      "interaction": -2091.0
+    },
+    "sign_agreement": 5,
+    "resolved": false
+  }
+}

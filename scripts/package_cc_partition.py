@@ -1,5 +1,7 @@
 """Package the anonymous CC partition measurements and compiler evidence."""
 import argparse
+import gzip
+import json
 from pathlib import Path
 import re
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -18,6 +20,11 @@ CODE = (
     "fusionscope/cc2027/diagnostic_budget.py",
     "fusionscope/cc2027/allocation_report.py",
     "fusionscope/cc2027/assignment_evidence.py",
+    "fusionscope/cc2027/budget_comparison.py",
+    "fusionscope/cc2027/runtime_trace.py",
+    "fusionscope/cc2027/runtime_report.py",
+    "fusionscope/cc2027/version_probe.py",
+    "fusionscope/ispass2027/grouping_benchmark.py",
     "fusionscope/ispass2027/cross_backend.py",
     "fusionscope/ispass2027/request.py",
     "fusionscope/ispass2027/bert_block.py",
@@ -52,7 +59,36 @@ def write_evidence(archive, path, name):
     archive.writestr(name, data)
 
 
-def package(raw, output, vision=None, budgets=()):
+def write_traces(archive, folder, name):
+    summary = json.loads((folder / "summary.json").read_text())
+    for lane in summary["lanes"]:
+        source, = (folder / lane).rglob("perfetto_trace.json.gz")
+        with gzip.open(source, "rt") as stream:
+            original = json.load(stream)["traceEvents"]
+        # The CPU report uses complete events, their names and optional HLO labels.
+        events = []
+        for row in original:
+            if row.get("ph") != "X":
+                continue
+            label = row["name"]
+            if IDENTIFIERS.search(label.encode()):
+                label = HLO_PREFIX.sub(b'"fusionscope/', label.encode()).decode()
+                label = re.sub(r"^\$[^ ]+[/\\]([^/\\ ]+\.py:)", r"$\1", label)
+                if IDENTIFIERS.search(label.encode()):
+                    label = "<anonymous host event>"
+            entry = {"ph": "X", "name": label, "ts": row["ts"], "dur": row["dur"]}
+            op = row.get("args", {}).get("hlo_op")
+            if op is not None:
+                entry["args"] = {"hlo_op": op}
+            events.append(entry)
+        packed = json.dumps({"traceEvents": events}, separators=(",", ":")).encode()
+        if IDENTIFIERS.search(packed):
+            raise ValueError(f"Found a host identifier in {folder.name}/{lane}")
+        archive.writestr(f"{name}/{lane}/perfetto_trace.json.gz", gzip.compress(packed, mtime=0))
+    write_evidence(archive, folder / "summary.json", f"{name}/summary.json")
+
+
+def package(raw, output, vision=None, budgets=(), traces=None, amd_traces=None, amd_spotcheck=False):
     worktree = Path(__file__).resolve().parents[1]
     sessions = [
         (f"{label}/{phase}", f"cc-20261124-{host}-{suffix}")
@@ -65,6 +101,8 @@ def package(raw, output, vision=None, budgets=()):
         ("intel/interaction-a", "cc-20261125-factorial-a"),
         ("intel/interaction-b", "cc-20261125-factorial-b"),
     ))
+    if amd_spotcheck:
+        sessions.append(("amd/model-spotcheck", "cc-model-amd-a"))
     for label in budgets:
         session = "cc-20261126-budget-school" if label == "amd" else "cc-20261126-budget-v2"
         sessions.append((f"{label}/budget", session))
@@ -97,8 +135,33 @@ def package(raw, output, vision=None, budgets=()):
                     write_evidence(archive, cohort / case, f"{label}/vision/{case}")
             extra_replay += ("    python -m fusionscope.cc2027.assignment_evidence --panels amd/panel intel/panel"
                              " --models intel/models intel/models-repeat --vision amd/vision intel/vision\n")
+        if amd_spotcheck:
+            extra_replay += ("    python -m fusionscope.cc2027.model_report amd/model-spotcheck "
+                             "--case bert-attention-s16 --case bert-attention-s128 --case resnet18-b1\n")
         for label in budgets:
             extra_replay += f"    python -m fusionscope.cc2027.diagnostic_budget --out {label}/budget\n"
+        if traces is not None:
+            for folder in sorted(traces.iterdir()):
+                if (folder / "summary.json").is_file():
+                    write_traces(archive, folder, f"intel/runtime/{folder.name}")
+            extra_replay += "    python -m fusionscope.cc2027.runtime_report intel/runtime intel/panel intel/models\n"
+            if "intel" in budgets:
+                extra_replay += ("    python -m fusionscope.cc2027.budget_comparison intel/budget/summary.json "
+                                 "--traces intel/runtime\n")
+        if amd_traces is not None:
+            for case in ("bert-attention-s128", "resnet18-b1", "squeezenet11", "mobilenetv2"):
+                write_evidence(archive, amd_traces / case / "summary.json", f"amd/runtime/{case}/summary.json")
+            if "amd" not in budgets:
+                write_evidence(archive, worktree / "results/cc2027/partition/diagnostic-budget-amd.json",
+                               "amd/budget-summary.json")
+                extra_replay += ("    python -m fusionscope.cc2027.budget_comparison amd/budget-summary.json"
+                                 " --traces amd/runtime\n")
+                extra_replay += ("\nThe AMD budget summary was independently rebuilt from its raw remote "
+                                 "cohort. This archive contains the full Intel cap sweep and the "
+                                 "AMD profiling summaries.\n")
+            else:
+                extra_replay += ("    python -m fusionscope.cc2027.budget_comparison amd/budget/summary.json"
+                                 " --traces amd/runtime\n")
         archive.writestr("README.md", """# Scoped XLA CPU task assignment
 Python 3.12 or newer can recompute the reports from the recorded timings and byte-exact LLVM and object files.
 
@@ -131,8 +194,12 @@ def main():
     parser.add_argument("--vision", nargs=2, type=Path, metavar=("AMD", "INTEL"),
                         help="Archive the native vision HLO used for the selector coverage check")
     parser.add_argument("--budget", choices=("amd", "intel"), action="append", default=[])
+    parser.add_argument("--traces", type=Path)
+    parser.add_argument("--amd-traces", type=Path)
+    parser.add_argument("--amd-spotcheck", action="store_true")
     args = parser.parse_args()
-    package(args.raw, args.output, args.vision, args.budget)
+    package(args.raw, args.output, args.vision, args.budget, args.traces, args.amd_traces,
+            args.amd_spotcheck)
 
 
 if __name__ == "__main__":

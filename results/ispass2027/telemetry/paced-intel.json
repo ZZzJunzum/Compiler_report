@@ -1,0 +1,102 @@
+{
+  "squeezenet11": {
+    "budget_ms": 20,
+    "rate_rps": 50,
+    "lanes": {
+      "V0": {
+        "response_p95_ns": 23806307.69999999,
+        "per_process_response_p95_ns": [
+          41573377.749999985,
+          20386638.95,
+          23806307.69999999
+        ],
+        "mean_start_delay_ns": 734780.922,
+        "budget_met_runs": 0,
+        "completed_rps": 49.96825291285784
+      },
+      "J/1": {
+        "response_p95_ns": 43476840.6,
+        "per_process_response_p95_ns": [
+          54130218.14999997,
+          28798656.14999995,
+          43476840.6
+        ],
+        "mean_start_delay_ns": 3462713.077,
+        "budget_met_runs": 0,
+        "completed_rps": 50.026772049681526
+      },
+      "J/10": {
+        "response_p95_ns": 25478263.499999978,
+        "per_process_response_p95_ns": [
+          30401956.349999987,
+          14087184.599999985,
+          25478263.499999978
+        ],
+        "mean_start_delay_ns": 1599905.03,
+        "budget_met_runs": 1,
+        "completed_rps": 50.02700452701668
+      },
+      "J/100": {
+        "response_p95_ns": 39193026.649999976,
+        "per_process_response_p95_ns": [
+          39193026.649999976,
+          14931452.999999998,
+          47752112.04999997
+        ],
+        "mean_start_delay_ns": 3213949.644,
+        "budget_met_runs": 1,
+        "completed_rps": 50.02716628712792
+      }
+    }
+  },
+  "bert-attention-s64": {
+    "budget_ms": 4,
+    "rate_rps": 250,
+    "lanes": {
+      "V0": {
+        "response_p95_ns": 11077427.849999996,
+        "per_process_response_p95_ns": [
+          2752776.0999999987,
+          11077427.849999996,
+          24023340.649999972
+        ],
+        "mean_start_delay_ns": 920746.382,
+        "budget_met_runs": 1,
+        "completed_rps": 250.12789182932772
+      },
+      "J/1": {
+        "response_p95_ns": 9321625.249999985,
+        "per_process_response_p95_ns": [
+          38929634.149999954,
+          9321625.249999985,
+          3269321.349999999
+        ],
+        "mean_start_delay_ns": 824252.54,
+        "budget_met_runs": 1,
+        "completed_rps": 249.63189661214216
+      },
+      "J/10": {
+        "response_p95_ns": 11049917.099999981,
+        "per_process_response_p95_ns": [
+          11049917.099999981,
+          2994289.05,
+          106079166.6
+        ],
+        "mean_start_delay_ns": 883750.354,
+        "budget_met_runs": 1,
+        "completed_rps": 250.12964569717988
+      },
+      "J/100": {
+        "response_p95_ns": 17945692.399999972,
+        "per_process_response_p95_ns": [
+          196412298.14999998,
+          17945692.399999972,
+          3088255.8999999985
+        ],
+        "mean_start_delay_ns": 1380589.492,
+        "budget_met_runs": 1,
+        "completed_rps": 250.10377211923856
+      }
+    }
+  }
+}

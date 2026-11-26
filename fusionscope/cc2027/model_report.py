@@ -11,9 +11,9 @@ from fusionscope.cc2027.partition_probe import (
 from fusionscope.ispass2027.compiler_audit import artifact_sets, changes, functions, signatures
 
 
-def report(root):
+def report(root, cases=MODEL_CASES):
     result = {}
-    for case in MODEL_CASES:
+    for case in cases:
         folders = [root / "timing" / case / f"p{i}" for i in range(5)]
         audit_dir = root / "audit" / case
         runs = [json.loads((p / "run.json").read_text()) for p in folders]
@@ -81,4 +81,6 @@ def report(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("session", type=Path)
-    print(json.dumps(report(parser.parse_args().session), indent=2, allow_nan=False))
+    parser.add_argument("--case", choices=MODEL_CASES, action="append")
+    args = parser.parse_args()
+    print(json.dumps(report(args.session, args.case or MODEL_CASES), indent=2, allow_nan=False))

@@ -30,3 +30,5 @@ python -m fusionscope.cc2027.fusion_interaction --out reproduction/cc2027/cc-202
 ~~~
 
 [Core set A summary](../../results/cc2027/partition/interaction-a.json) · [Core set B summary](../../results/cc2027/partition/interaction-b.json)
+
+A third cohort on the school AMD host repeats the protocol on four physical cores. All 27 timing processes and three artifact audits passed. The compound compiler output still matches the composition of the two single-cap versions for all three cases. The median interactions, repeatability floors, and same-sign counts are −2.24/0.53 µs (8/9) for medium Moments, −4.77/2.25 µs (7/9) for large Moments, and −2.09/28.45 µs (5/9) for large MaxAbs. The first two exceed their AMD floors. The tests establish a setting in which neither single-fusion effect transfers exactly to the other assignment background. They leave the size and reproducibility of the interaction across CPUs unresolved. [AMD follow-up](../../results/cc2027/partition/interaction-amd.json)

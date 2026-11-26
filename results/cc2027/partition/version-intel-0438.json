@@ -1,0 +1,40 @@
+{
+  "jax": "0.4.38",
+  "jaxlib": "0.4.38",
+  "cases": {
+    "moments-medium-heavy": {
+      "candidates": {
+        "multiply_reduce_fusion": 1
+      },
+      "partitioned_entry_kernels": 0
+    },
+    "maxabs-large-heavy": {
+      "candidates": {},
+      "partitioned_entry_kernels": 0
+    },
+    "bert-attention-s128": {
+      "candidates": {
+        "bitcast_reduce_fusion": 1
+      },
+      "partitioned_entry_kernels": 0
+    },
+    "resnet18-b1": {
+      "candidates": {
+        "bitcast_reduce_fusion": 1
+      },
+      "partitioned_entry_kernels": 0
+    },
+    "shared": {
+      "candidates": {},
+      "partitioned_entry_kernels": 0
+    },
+    "two": {
+      "candidates": {},
+      "partitioned_entry_kernels": 0
+    },
+    "squares": {
+      "candidates": {},
+      "partitioned_entry_kernels": 0
+    }
+  }
+}

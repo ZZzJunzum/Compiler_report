@@ -12,3 +12,62 @@ When the host only consumes active fractions, a second interface computes one in
 \input{paper/ispass_telemetry_table.tex}
 The compact follow-up preserves the output checks for the logits and all monitored sites. Table~\ref{tab:monitoring} gives absolute request tails. In the AMD runs, switching SqueezeNet to compact output leaves the always-sampled request near the joint-map p95. For that model, it cuts planned temporary space from 9.55 to 8.85 million bytes. The optimized compact program still performs eight reductions and the joint-map program uses two variadic reductions. A smaller output payload therefore describes communication volume and leaves execution time to be measured separately.
 The Intel replay uses the same input and parameter arrays. In that replay, SqueezeNet's median paired p95 overhead is 9.8\% for always delivering joint maps. At one-in-ten sampling its p95 difference varies in sign across processes. The Intel MobileNetV2 device-ready alias floor is 5.48 ms at p95. Its request tails should be interpreted in light of shared-host variability. Across the two CPU follow-ups, the lowest measured build-plus-1,000-request cost among alternatives for the always-observed SqueezeNet monitor is 0.973 times that of joint maps. For the same MobileNetV2 monitor it is 0.989 times joint maps. These are retrospective comparisons among measured alternatives.
+
+
+\subsection{Where CUDA time changes}
+We reanalyze the synchronized RTX 5090 traces for the complete BERT attention request at 64 tokens. In ten profiled calls per variant, the separate-count program launches eight \texttt{input\_reduce} kernels per request and the joint program launches one. The device's median busy interval, measured as the union of kernel intervals, falls from 114.58 to 109.27\us{}. The reductions themselves account for 6.72 and 1.60\us{} of median summed kernel time. The prediction-only trace has no such reduction and a median device busy time of 107.94\us{}. The host thread issues one CUDA graph launch in each schedule. These measures put the change inside the graph and identify the kernels responsible for most of the measured reduction in device busy time. They use a separate trace from the uninstrumented 7.60\us{} request contrast. The observed kernel intervals do not measure memory bandwidth. The benchmark user could not access the GPU's DRAM counters.
+
+\subsection{How much exposure shift the summaries detect}
+We hold the calibration images and threshold rule fixed and apply three brightness factors to the final RGB crop of each of the 60 held-out images. We also use 15 real low- and normal-exposure pairs from the LOL benchmark~\cite{lolpaired}, selected by filename before evaluation. We apply the Imagenette threshold without recalibrating on LOL. Table~\ref{tab:exposure} reports detected images and false alarms on their corresponding controls. SqueezeNet flags most of the strongest synthetic shifts and all 15 low-exposure LOL samples. MobileNetV2's scores rise in all 15 real pairs but the threshold flags four. The two monitors therefore differ in how often a change in score translates to an alert. The LOL check uses a small sample of scenes from a different dataset.
+
+\begin{table}[t]
+\caption{Exposure detections at the fixed clean calibration threshold. Cells show altered samples flagged, then controls flagged.}
+\label{tab:exposure}
+\centering
+\small
+\begin{tabular}{lrr}
+\hline
+Input change & SqueezeNet 1.1 & MobileNetV2\\
+\hline
+0.80 brightness & 2/60, 1/60 & 3/60, 2/60\\
+0.55 brightness & 6/60, 1/60 & 3/60, 2/60\\
+0.30 brightness & 36/60, 1/60 & 4/60, 2/60\\
+Real low exposure & 15/15, 1/15 & 4/15, 0/15\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Sampling under a request budget}
+The initial replay yields only sixteen sampled requests per process at a ten-percent rate. We run a longer experiment for SqueezeNet and 64-token BERT attention. In each of three fresh processes, we measure 30,000 prediction calls and 3,000 calls per monitoring variant, interleaved with a prediction alias on the same inputs. Vision uses a fixed pool of 120 held-out image variations. BERT uses the same batch of four as the matched panel. On observed requests the host receives the eight arrays and computes normalized totals. The compact program returns eight scalars with the same totals and drops the spatial or token map. The one-percent and ten-percent policies have 300 and 3,000 observed samples per process.
+
+We replay the measured service times through one FIFO worker with periodic arrivals. SqueezeNet receives 50 arrivals/s at a 20 ms p95 budget and BERT receives 250 arrivals/s at 4 ms. We set these illustrative budgets before the measurements. The all-observed policy replays its 3,000 measured service times, with prediction calls on the same input subsequence as its matched control. A partial policy runs the corresponding cached executable at each position in the same 30,000-request sequence. Response time in the replay includes any waiting induced by a preceding request. The measured service includes synchronization and the host monitor. We report service capacity as the reciprocal of mean service time. This setup leaves out networking and dynamic batching.
+
+\begin{table*}[t]
+\caption{Fixed-budget replay for the joint map schedule. Tails are medians of per-process p95 values in milliseconds. Capacity is estimated requests/s. Pass counts processes whose overall p95 meets the specified budget.}
+\label{tab:service}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\hline
+CPU / Request & Sample & Overall & Sampled & Capacity & Pass\\
+\hline
+\input{paper/ispass_service_table.tex}
+\end{tabular}
+\end{table*}
+
+Both CPUs meet the SqueezeNet budget in every process and with all three monitoring variants. On AMD, all BERT variants also meet the 4 ms budget across sampling rates. The AMD median p95 for BERT joint maps is 1.95 ms when every request is observed and 1.79 ms with ten-percent sampling. On Intel, BERT's joint-map schedule meets the 4 ms budget in one of three all-observed processes and in all three ten-percent and one-percent processes. The overall median p95 at ten-percent sampling is 3.02 ms, and the sampled-request p95 is 3.42 ms. The two identical prediction-only lanes give overall medians of 2.93 and 2.98 ms. For BERT with one-percent compact sampling, the overall p95 is 2.94 ms but the sampled p95 reaches 4.27 ms. The sampling rate can preserve the overall tail while leaving a longer tail for calls that deliver observations.
+
+At 100\% sampling, Intel BERT's separate-count policy has 1.039 times the joint-map cost at 100,000 calls, including one compilation and the measured mean service time. For partial sampling the separate and joint costs converge. The one-percent policies differ by less than one percent at 100,000 calls for both Intel requests when we charge both cached builds. At 1,000 BERT requests, separate counting at one percent costs 0.977 times the joint schedule, with the reversal driven by build cost. Application payload, budget misses and compilation amortization therefore constrain which scheduling difference matters.
+
+\subsection{Checking the budget with paced requests}
+To test the periodic replay on the same hosts, we execute the prediction and joint-map policies at the stated rates. Each of three fresh processes runs 1,000 requests per policy in randomized policy order. A worker waits until the next scheduled arrival when idle and processes overdue requests in order. We record both the delay past each scheduled arrival and the service time, including delivery to the host. This shorter run tests the overall p95 and budget pass counts.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{paper/ispass-paced-budget.pdf}
+\caption{Response p95 divided by the declared budget for three processes per policy. Points above the dashed line exceed the budget. A circle shows a trace-based FIFO replay. A square shows an independently paced run at the same arrival rate.}
+\label{fig:paced}
+\end{figure*}
+
+On AMD, every tested policy still meets both budgets (Figure~\ref{fig:paced}). On Intel, even prediction alone exceeds the budget in all SqueezeNet runs and two BERT runs. Intel BERT's per-process p95 ranges from 2.75 to 24.02 ms for prediction alone and from 2.99 to 106.08 ms at ten-percent sampling. The paced result includes the observed start and service variation on a shared host. The replay describes the budgets under the service conditions of its timing cohort. A deployment decision needs the corresponding arrival and contention conditions.

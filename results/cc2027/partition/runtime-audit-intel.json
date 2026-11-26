@@ -1,0 +1,194 @@
+{
+  "maxabs-large-heavy": {
+    "scheduled_entry_sequence_matches": {
+      "native": true,
+      "target-off": true,
+      "pass-off": true
+    },
+    "modes": {
+      "native": {
+        "requests": 20,
+        "observed_hlo_counts": [
+          4
+        ],
+        "distinct_observed_start_orders": 1,
+        "threadpool_start_median": 4.0,
+        "target_assignment": {
+          "wrapped_reduce": [
+            1
+          ]
+        }
+      },
+      "target-off": {
+        "requests": 20,
+        "observed_hlo_counts": [
+          4
+        ],
+        "distinct_observed_start_orders": 1,
+        "threadpool_start_median": 4.0,
+        "target_assignment": {
+          "wrapped_reduce": [
+            1
+          ]
+        }
+      },
+      "pass-off": {
+        "requests": 20,
+        "observed_hlo_counts": [
+          4
+        ],
+        "distinct_observed_start_orders": 1,
+        "threadpool_start_median": 1.0,
+        "target_assignment": {
+          "wrapped_reduce": [
+            1
+          ]
+        }
+      }
+    }
+  },
+  "bert-attention-s16": {
+    "scheduled_entry_sequence_matches": {
+      "native": true,
+      "target-off": true,
+      "pass-off": true
+    },
+    "modes": {
+      "native": {
+        "requests": 20,
+        "observed_hlo_counts": [
+          72
+        ],
+        "distinct_observed_start_orders": 9,
+        "threadpool_start_median": 14.0,
+        "target_assignment": {
+          "bitcast_reduce_fusion": [
+            1
+          ]
+        }
+      },
+      "target-off": {
+        "requests": 20,
+        "observed_hlo_counts": [
+          72
+        ],
+        "distinct_observed_start_orders": 11,
+        "threadpool_start_median": 14.0,
+        "target_assignment": {
+          "bitcast_reduce_fusion": [
+            1
+          ]
+        }
+      },
+      "pass-off": {
+        "requests": 20,
+        "observed_hlo_counts": [
+          72
+        ],
+        "distinct_observed_start_orders": 9,
+        "threadpool_start_median": 7.0,
+        "target_assignment": {
+          "bitcast_reduce_fusion": [
+            1
+          ]
+        }
+      }
+    }
+  },
+  "bert-attention-s128": {
+    "scheduled_entry_sequence_matches": {
+      "native": true,
+      "target-off": true,
+      "pass-off": true
+    },
+    "modes": {
+      "native": {
+        "requests": 20,
+        "observed_hlo_counts": [
+          78
+        ],
+        "distinct_observed_start_orders": 8,
+        "threadpool_start_median": 68.0,
+        "target_assignment": {
+          "bitcast_reduce_fusion": [
+            2
+          ]
+        }
+      },
+      "target-off": {
+        "requests": 20,
+        "observed_hlo_counts": [
+          78
+        ],
+        "distinct_observed_start_orders": 10,
+        "threadpool_start_median": 67.0,
+        "target_assignment": {
+          "bitcast_reduce_fusion": [
+            1
+          ]
+        }
+      },
+      "pass-off": {
+        "requests": 20,
+        "observed_hlo_counts": [
+          78
+        ],
+        "distinct_observed_start_orders": 7,
+        "threadpool_start_median": 27.0,
+        "target_assignment": {
+          "bitcast_reduce_fusion": [
+            1
+          ]
+        }
+      }
+    }
+  },
+  "resnet18-b1": {
+    "scheduled_entry_sequence_matches": {
+      "native": true,
+      "target-off": true,
+      "pass-off": true
+    },
+    "modes": {
+      "native": {
+        "requests": 20,
+        "observed_hlo_counts": [
+          40
+        ],
+        "distinct_observed_start_orders": 1,
+        "threadpool_start_median": 1199.5,
+        "target_assignment": {
+          "bitcast_reduce_fusion": [
+            2
+          ]
+        }
+      },
+      "target-off": {
+        "requests": 20,
+        "observed_hlo_counts": [
+          40
+        ],
+        "distinct_observed_start_orders": 1,
+        "threadpool_start_median": 1200.0,
+        "target_assignment": {
+          "bitcast_reduce_fusion": [
+            1
+          ]
+        }
+      },
+      "pass-off": {
+        "requests": 20,
+        "observed_hlo_counts": [
+          40
+        ],
+        "distinct_observed_start_orders": 1,
+        "threadpool_start_median": 1188.5,
+        "target_assignment": {
+          "bitcast_reduce_fusion": [
+            1
+          ]
+        }
+      }
+    }
+  }
+}

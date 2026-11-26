@@ -15,3 +15,28 @@ The first pre-timing audit found that some changes to partition annotations emit
 The offline paper analysis reapplies the selector to the two complete-request cohorts in CC-PART-03 and to the previously archived native SqueezeNet 1.1 and MobileNetV2 HLO on each CPU. It finds one candidate for every BERT-Tiny and ResNet-18 configuration and two for both additional vision models. Each vision candidate has four native tasks. This is a coverage and abstention check from the compiled graph. It does not establish the timing effect of either candidate.
 
 The follow-up budget session on the school server had written 23 of the 24 expected audit and timing records at the last successful inspection. The company session had written four audit and three timing records. Both later SSH attempts failed authentication, so completion and the timing summaries remain unverified. The paper uses the archival coverage evidence and leaves the new timing comparison open. Once raw results are available, reconstruct the summary with the budget driver before interpreting the one- and three-build results.
+
+## Completed dual-host sweep
+
+Both sessions completed. The archived Intel summary also matches an independent rerun of the verifier against the raw compiler evidence on the company lab. A separate Intel trace session captures 20 synchronized calls per lane of each model and joins native profiler span durations to exactly the candidate set used by the sweep. This profiler comparison was added after the original timing protocol. It uses fixed native duration ranking and no cap-effect information to form prefixes.
+
+The two hosts each give six unique graphs, four ambiguous graphs and six empty graphs across the 12 controls and four models. The model sweep considers 111 natively partitioned fusions per host. On Intel, the profiling baseline places the strongest resolved fusion first in all three requests with a resolved reference. Both hosts resolve a window reduction as the most sensitive fusion for BERT attention, ResNet-18 and SqueezeNet. The fourth request, MobileNetV2, has a resolved candidate only on AMD. Its Intel repeat shifts despite matching code. Target selection helps answer a question about a specific auxiliary fusion, while profiler ranking is a strong baseline for whole-graph search.
+
+- [Dual-host AMD ranking](../../results/cc2027/partition/diagnostic-ranking-amd.json)
+- [Intel ranking with profiler baseline](../../results/cc2027/partition/diagnostic-ranking-intel.json)
+
+The runtime follow-up audits Intel's saved static schedule and a separate 20-call profile for large MaxAbs, BERT attention at 16 and 128 tokens, and ResNet-18. Native, scoped and whole-pass-off preserve the scheduled entry instruction list. The profiler sees variable operation start sequences across calls. Worker-region starts include scheduler and library activity. They are reported as a runtime check, without identifying them as counts of the cap's individual tasks.
+
+The school AMD spot check repeats complete-request timing for those same three models, with five processes of 64 rounds each and one compilation audit per case. The 16-token target remains serial and code-identical. Residual whole-pass costs are 31.61, 855.25, and 1,291.01 microseconds for 16-token BERT, 128-token BERT, and ResNet, respectively. All three beat their own same-executable floors. The ResNet scoped contrast falls inside its floor even though the single scoped LLVM function changes.
+
+The stock JAX 0.4.38 structural panel on an Intel Mac finds the Moments candidate. Large MaxAbs, the shared, the two-auxiliary, and the sum-of-squares controls have no candidate on that compiler and platform. This structural replay changes both the compiler and platform and does not isolate either factor.
+
+- [Runtime evidence](../../results/cc2027/partition/runtime-audit-intel.json)
+- [AMD complete-request spot check](../../results/cc2027/partition/amd-model-spotcheck.json)
+- [Stock macOS compiler panel](../../results/cc2027/partition/version-macos-0438.json)
+
+A clean anonymous source extraction was installed into a new company lab virtual environment. Stock JAX and its dependencies were installed first and the pinned patched wheel was installed explicitly afterward. From the extracted sources it recompiled all three variants of medium Moments and 128-token BERT attention, verified their outputs, and audited the generated code. The offline anonymous replay also reconstructs Intel's full candidate sweep, profiling ranks, and runtime report. AMD's complete sweep was independently reconstructed against the original remote archives. Its complete raw archive remains on the school server.
+
+A second profiler cohort on the school AMD host matches all 111 candidates to native duration spans. The first profile candidate yields the largest resolved cap slowdown for three of four requests. AMD BERT requires a prefix of three. Together, profile ordering achieves six of seven at one build and seven of seven at three builds among resolved host/request pairs.
+
+The same-host portability run compiles seven graphs on company Intel cores 28–31, using stock 0.4.38 and 0.9.0.1 in separate environments. The older compiler exposes three unique serial candidates and leaves four graphs with no candidate. The newer compiler emits one candidate for five graphs, two for the two-reduction graph, and zero for the shared reduction. This measures compiler release differences in selection and native annotations. [Old release](../../results/cc2027/partition/version-intel-0438.json) · [New release](../../results/cc2027/partition/version-intel-0901.json)
