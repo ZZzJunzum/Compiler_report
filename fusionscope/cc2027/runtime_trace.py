@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import median
 from time import perf_counter_ns
 
-from fusionscope.cc2027.diagnostic_budget import REQUESTS, TRANSFER_REQUESTS, VISION_REQUESTS, rankings, request
+from fusionscope.cc2027.diagnostic_budget import REQUESTS, SCREEN_REQUESTS, TRANSFER_REQUESTS, VISION_REQUESTS, rankings, request
 from fusionscope.cc2027.partition_probe import compile_mode, reduction_candidates, test_inputs, program
 
 
@@ -82,7 +82,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assets", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, "maxabs-large-heavy", "bert-attention-s16"), required=True)
+    parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS, "maxabs-large-heavy", "bert-attention-s16"), required=True)
     parser.add_argument("--calls", type=int, default=20)
     args = parser.parse_args()
     run(args.case, args.assets, args.out, args.calls)

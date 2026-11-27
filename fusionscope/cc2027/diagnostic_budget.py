@@ -21,6 +21,7 @@ from fusionscope.ispass2027.compiler_audit import artifact_sets, changes, functi
 
 REQUESTS = ("bert-attention-s128", "resnet18-b1", "squeezenet11", "mobilenetv2")
 TRANSFER_REQUESTS = ("bert-ffn-s64", "bert-attention-s64", "squeezenet11-b4", "mobilenetv2-b4")
+SCREEN_REQUESTS = ("bert-ffn-s128", "squeezenet11-b2", "mobilenetv2-logits", "regnetx-400mf-logits")
 CONTROLS = ("one", "squares", "shared", "two", "pointwise", "main-only")
 PROCESSES, WARMUP, ROUNDS = 5, 10, 36
 
@@ -30,21 +31,32 @@ def save(path, record):
 
 
 def request(case, assets):
-    if case in VISION_REQUESTS:
+    if case.removesuffix("-logits") in VISION_REQUESTS:
         from fusionscope.cc2027.vision_requests import request as vision_request
 
-        return vision_request(case, assets)
+        provenance, inputs, function, reference = vision_request(case.removesuffix("-logits"), assets)
+        if case.endswith("-logits"):
+            def logits_only(*args):
+                return function(*args)[:1]
+
+            return provenance, inputs, logits_only, reference[:1]
+        return provenance, inputs, function, reference
     if case.startswith(("bert-", "resnet")):
         return model_request(case, assets)
     import jax
     import numpy as np
     from fusionscope.ispass2027.telemetry import fixture, program
 
-    model = case.removesuffix("-b4")
-    indices = slice(1, 5) if case.endswith("-b4") else slice(0, 1)
+    model = case.removesuffix("-b4").removesuffix("-b2").removesuffix("-logits")
+    indices = {"squeezenet11-b2": slice(5, 7), "mobilenetv2-logits": slice(5, 6)}.get(
+        case, slice(1, 5) if case.endswith("-b4") else slice(0, 1),
+    )
     path = assets / "telemetry" / f"{model}.npz"
     images, reference, params, metadata = fixture(path)
     inputs = (jax.device_put(images[indices]), params)
+    if case.endswith("-logits"):
+        provenance = {"file": path.name, "sha256": metadata["fixture_sha256"]}
+        return provenance, inputs, program(model, "V0"), (reference[indices],)
     main, sites = jax.device_get(jax.jit(program(model, "diagnostic"))(*inputs))
     np.testing.assert_allclose(main, reference[indices], atol=3e-4, rtol=3e-4)
     counts = [np.count_nonzero(site > 0, axis=-1).reshape(-1) for site in sites]
@@ -299,12 +311,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--assets", type=Path)
-    parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS))
+    parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS))
     parser.add_argument("--process", type=int, choices=range(PROCESSES), default=0)
     parser.add_argument("--audit", action="store_true")
     parser.add_argument("--coverage", action="store_true")
     parser.add_argument("--transfer", action="store_true")
-    parser.add_argument("--only", action="append", choices=(*TRANSFER_REQUESTS, *VISION_REQUESTS))
+    parser.add_argument("--only", action="append", choices=(*TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS))
     parser.add_argument("--candidate", action="append", help="Measure only these fusions in a follow-up")
     args = parser.parse_args()
     if args.candidate and not args.case:

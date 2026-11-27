@@ -6,20 +6,26 @@ from pathlib import Path
 from fusionscope.cc2027.runtime_trace import analyze
 
 
-def native_profile(folder, candidates):
+def verified_profile(folder, candidates, lanes=("native",)):
     summary = json.loads((folder / "summary.json").read_text())
-    native = summary["lanes"]["native"]
     if summary["candidates"] != candidates:
         raise ValueError(f"Profile candidate order changed for {folder.name}")
-    traces = list((folder / "native").rglob("perfetto_trace.json.gz"))
-    if traces:
+    for lane in lanes:
+        profile = summary["lanes"][lane]
+        traces = list((folder / lane).rglob("perfetto_trace.json.gz"))
+        if not traces:
+            continue
         trace, = traces
-        rebuilt = analyze(trace, candidates, len(native["requests"]))
-        if (rebuilt["ranked_fusions"] != native["ranked_fusions"]
+        rebuilt = analyze(trace, candidates, len(profile["requests"]))
+        if (rebuilt["ranked_fusions"] != profile["ranked_fusions"]
                 or [r["fusion_span_us"] for r in rebuilt["requests"]]
-                != [r["fusion_span_us"] for r in native["requests"]]):
-            raise ValueError(f"Trace does not reproduce the profile ranking for {folder.name}")
-    return native
+                != [r["fusion_span_us"] for r in profile["requests"]]):
+            raise ValueError(f"Trace does not reproduce the {lane} ranking for {folder.name}")
+    return summary
+
+
+def native_profile(folder, candidates):
+    return verified_profile(folder, candidates)["lanes"]["native"]
 
 
 def compare(budget, traces=None):
