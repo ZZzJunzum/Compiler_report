@@ -15,6 +15,9 @@ candidates=(
     broadcast_clamp_fusion.9 broadcast_clamp_fusion.7 add_clamp_fusion.21
     transpose_copy_fusion transpose_copy_fusion.1
 )
+if (( $# > 2 )); then
+    candidates=("${@:3}")
+fi
 args=(--assets "$root/assets/cc-budget" --case "$case")
 for candidate in "${candidates[@]}"; do
     args+=(--candidate "$candidate")

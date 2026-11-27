@@ -1,0 +1,77 @@
+[
+  {
+    "omitted_process": 0,
+    "floor_ns": 25128.25,
+    "top": "transpose_copy_fusion",
+    "resolved": {
+      "bitcast_reduce_fusion.1": 104310.25,
+      "bitcast_reduce_fusion": 42776.5,
+      "multiply_bitcast_fusion": 102815.25,
+      "transpose_copy_fusion.1": 43753.75,
+      "transpose_copy_fusion": 1811615.0,
+      "broadcast_maximum_fusion.4": 54649.75,
+      "wrapped_reduce-window": 109200.75,
+      "broadcast_maximum_fusion.3": 39433.75
+    }
+  },
+  {
+    "omitted_process": 1,
+    "floor_ns": 13423.0,
+    "top": "transpose_copy_fusion",
+    "resolved": {
+      "bitcast_reduce_fusion.1": 96900.25,
+      "bitcast_reduce_fusion": 64462.25,
+      "multiply_bitcast_fusion": 104780.5,
+      "transpose_copy_fusion.1": 59714.25,
+      "transpose_copy_fusion": 1811615.0,
+      "broadcast_maximum_fusion.4": 54649.75,
+      "wrapped_reduce-window": 109200.75,
+      "broadcast_maximum_fusion.3": 35883.75
+    }
+  },
+  {
+    "omitted_process": 2,
+    "floor_ns": 25128.25,
+    "top": "transpose_copy_fusion",
+    "resolved": {
+      "bitcast_reduce_fusion.1": 92377.5,
+      "bitcast_reduce_fusion": 42776.5,
+      "multiply_bitcast_fusion": 117023.25,
+      "transpose_copy_fusion.1": 52051.5,
+      "transpose_copy_fusion": 1865349.75,
+      "broadcast_maximum_fusion.4": 39618.75,
+      "wrapped_reduce-window": 51604.25,
+      "broadcast_maximum_fusion.3": 44711.5
+    }
+  },
+  {
+    "omitted_process": 3,
+    "floor_ns": 18538.0,
+    "top": "transpose_copy_fusion",
+    "resolved": {
+      "bitcast_reduce_fusion.1": 104310.25,
+      "bitcast_reduce_fusion": 64462.25,
+      "multiply_bitcast_fusion": 117023.25,
+      "transpose_copy_fusion.1": 59714.25,
+      "transpose_copy_fusion": 1814863.75,
+      "broadcast_maximum_fusion.4": 51141.5,
+      "wrapped_reduce-window": 51604.25,
+      "broadcast_maximum_fusion.3": 44711.5
+    }
+  },
+  {
+    "omitted_process": 4,
+    "floor_ns": 19003.25,
+    "top": "transpose_copy_fusion",
+    "resolved": {
+      "bitcast_reduce_fusion.1": 92377.5,
+      "bitcast_reduce_fusion": 62386.75,
+      "multiply_bitcast_fusion": 102815.25,
+      "transpose_copy_fusion.1": 43753.75,
+      "transpose_copy_fusion": 1865349.75,
+      "broadcast_maximum_fusion.4": 39618.75,
+      "wrapped_reduce-window": 100628.0,
+      "broadcast_maximum_fusion.3": 35883.75
+    }
+  }
+]

@@ -3,12 +3,30 @@ import argparse
 import json
 from pathlib import Path
 
+from fusionscope.cc2027.runtime_trace import analyze
+
+
+def native_profile(folder, candidates):
+    summary = json.loads((folder / "summary.json").read_text())
+    native = summary["lanes"]["native"]
+    if summary["candidates"] != candidates:
+        raise ValueError(f"Profile candidate order changed for {folder.name}")
+    traces = list((folder / "native").rglob("perfetto_trace.json.gz"))
+    if traces:
+        trace, = traces
+        rebuilt = analyze(trace, candidates, len(native["requests"]))
+        if (rebuilt["ranked_fusions"] != native["ranked_fusions"]
+                or [r["fusion_span_us"] for r in rebuilt["requests"]]
+                != [r["fusion_span_us"] for r in native["requests"]]):
+            raise ValueError(f"Trace does not reproduce the profile ranking for {folder.name}")
+    return native
+
 
 def compare(budget, traces=None):
     report = {}
     for case, entry in budget["requests"].items():
-        profile = None if traces is None else json.loads((traces / case / "summary.json").read_text())["lanes"]["native"]
         inspect = list(entry["rankings"]["tasks"])
+        profile = None if traces is None else native_profile(traces / case, inspect)
         if profile is not None and profile["candidate_count"] != len(inspect):
             raise ValueError(f"Profile candidate count changed for {case}")
         resolved = entry["resolved"]

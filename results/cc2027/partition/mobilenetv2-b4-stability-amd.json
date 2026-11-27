@@ -1,0 +1,47 @@
+[
+  {
+    "omitted_process": 0,
+    "floor_ns": 10205453.75,
+    "top": null,
+    "resolved": {}
+  },
+  {
+    "omitted_process": 1,
+    "floor_ns": 8893439.0,
+    "top": "transpose_copy_fusion.7",
+    "resolved": {
+      "transpose_copy_fusion.7": 10248623.75,
+      "add_add_fusion.6": 9539794.5,
+      "add_add_fusion.3": 9031377.0,
+      "add_clamp_fusion": 9482435.75
+    }
+  },
+  {
+    "omitted_process": 2,
+    "floor_ns": 9989303.75,
+    "top": "broadcast_add_fusion.7",
+    "resolved": {
+      "broadcast_add_fusion.7": 12361431.25,
+      "add_add_fusion.6": 10008608.0
+    }
+  },
+  {
+    "omitted_process": 3,
+    "floor_ns": 10205453.75,
+    "top": "broadcast_add_fusion.7",
+    "resolved": {
+      "bitcast_reduce_fusion": 10304197.75,
+      "broadcast_add_fusion.7": 10359658.5
+    }
+  },
+  {
+    "omitted_process": 4,
+    "floor_ns": 8893439.0,
+    "top": "broadcast_add_fusion.7",
+    "resolved": {
+      "bitcast_reduce_fusion": 10304197.75,
+      "transpose_copy_fusion.7": 10248623.75,
+      "broadcast_add_fusion.7": 12361431.25
+    }
+  }
+]

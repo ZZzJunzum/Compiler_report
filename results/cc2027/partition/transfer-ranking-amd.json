@@ -133,5 +133,50 @@
     "sweep_build_ns": 7910976945,
     "profiling_capture_ns": 504778946,
     "profiled_candidates": 32
+  },
+  "mobilenetv2-b4": {
+    "candidates": 57,
+    "resolved": 3,
+    "best_fusion": "broadcast_add_fusion.7",
+    "best_effect_ns": 10174753.5,
+    "floor_ns": 9109589.0,
+    "whole_pass_ns": 3310117.0,
+    "native_repeat_ns": 3275982.5,
+    "annotation_only_caps": 23,
+    "fractions": {
+      "target": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "tasks": {
+        "1": 0.0,
+        "3": 0.9523402213134696
+      },
+      "output-bytes": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "profile": {
+        "1": 0.0,
+        "3": 0.0
+      }
+    },
+    "prefix_build_ns": {
+      "target": {
+        "1": 0,
+        "3": 0
+      },
+      "tasks": {
+        "1": 577954842,
+        "3": 1708706277
+      },
+      "output-bytes": {
+        "1": 490589479,
+        "3": 1588892854
+      }
+    },
+    "sweep_build_ns": 30329298952,
+    "profiling_capture_ns": 4204440030,
+    "profiled_candidates": 57
   }
 }

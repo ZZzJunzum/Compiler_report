@@ -1,0 +1,456 @@
+{
+  "coverage": {},
+  "requests": {
+    "mobilenetv2-b4": {
+      "rankings": {
+        "target": [],
+        "tasks": [
+          "bitcast_reduce_fusion.1",
+          "bitcast_reduce_fusion",
+          "broadcast_multiply_fusion",
+          "transpose_copy_fusion.10",
+          "transpose_copy_fusion.9",
+          "transpose_copy_fusion.7",
+          "transpose_copy_fusion.6",
+          "transpose_copy_fusion.4",
+          "transpose_copy_fusion.3",
+          "transpose_copy_fusion.1",
+          "transpose_copy_fusion",
+          "broadcast_clamp_fusion.10",
+          "add_clamp_fusion.22",
+          "broadcast_add_fusion.7",
+          "broadcast_clamp_fusion.9",
+          "broadcast_clamp_fusion.8",
+          "broadcast_add_fusion.6",
+          "broadcast_clamp_fusion.7",
+          "add_clamp_fusion.21",
+          "add_add_fusion.9",
+          "add_clamp_fusion.20",
+          "broadcast_clamp_fusion.6",
+          "broadcast_add_fusion.5",
+          "broadcast_clamp_fusion.5",
+          "add_clamp_fusion.19",
+          "add_add_fusion.8",
+          "add_clamp_fusion.18",
+          "add_clamp_fusion.17",
+          "add_add_fusion.7",
+          "add_clamp_fusion.16",
+          "broadcast_clamp_fusion.4",
+          "broadcast_clamp_fusion.3",
+          "add_clamp_fusion.15",
+          "add_add_fusion.6",
+          "add_clamp_fusion.14",
+          "add_clamp_fusion.13",
+          "add_add_fusion.5",
+          "add_clamp_fusion.12",
+          "add_clamp_fusion.11",
+          "add_add_fusion.4",
+          "add_clamp_fusion.10",
+          "add_clamp_fusion.9",
+          "broadcast_add_fusion.3",
+          "broadcast_clamp_fusion.2",
+          "add_clamp_fusion.8",
+          "add_add_fusion.3",
+          "add_clamp_fusion.7",
+          "add_clamp_fusion.6",
+          "add_add_fusion.2",
+          "add_clamp_fusion.5",
+          "broadcast_clamp_fusion.1",
+          "broadcast_clamp_fusion",
+          "add_clamp_fusion.4",
+          "add_clamp_fusion.3",
+          "add_clamp_fusion.2",
+          "add_clamp_fusion.1",
+          "add_clamp_fusion"
+        ],
+        "output-bytes": [
+          "broadcast_clamp_fusion.9",
+          "broadcast_clamp_fusion.7",
+          "add_clamp_fusion.21",
+          "add_clamp_fusion.20",
+          "broadcast_clamp_fusion.10",
+          "add_clamp_fusion.22",
+          "broadcast_clamp_fusion.8",
+          "broadcast_add_fusion.7",
+          "broadcast_clamp_fusion.5",
+          "add_clamp_fusion.19",
+          "add_clamp_fusion.18",
+          "add_clamp_fusion.17",
+          "add_clamp_fusion.16",
+          "broadcast_clamp_fusion.6",
+          "broadcast_clamp_fusion.2",
+          "add_clamp_fusion.8",
+          "add_clamp_fusion.7",
+          "add_clamp_fusion.6",
+          "add_clamp_fusion.5",
+          "transpose_copy_fusion",
+          "transpose_copy_fusion.1",
+          "broadcast_add_fusion.6",
+          "add_add_fusion.9",
+          "broadcast_clamp_fusion.3",
+          "add_clamp_fusion.15",
+          "add_clamp_fusion.14",
+          "add_clamp_fusion.13",
+          "add_clamp_fusion.12",
+          "add_clamp_fusion.11",
+          "add_clamp_fusion.10",
+          "add_clamp_fusion.9",
+          "broadcast_clamp_fusion",
+          "add_clamp_fusion.4",
+          "add_clamp_fusion.3",
+          "add_clamp_fusion.2",
+          "add_clamp_fusion.1",
+          "add_clamp_fusion",
+          "transpose_copy_fusion.9",
+          "transpose_copy_fusion.7",
+          "transpose_copy_fusion.6",
+          "transpose_copy_fusion.4",
+          "transpose_copy_fusion.3",
+          "broadcast_clamp_fusion.4",
+          "broadcast_clamp_fusion.1",
+          "broadcast_add_fusion.5",
+          "add_add_fusion.8",
+          "add_add_fusion.7",
+          "transpose_copy_fusion.10",
+          "broadcast_add_fusion.3",
+          "add_add_fusion.3",
+          "add_add_fusion.2",
+          "add_add_fusion.6",
+          "add_add_fusion.5",
+          "add_add_fusion.4",
+          "broadcast_multiply_fusion",
+          "bitcast_reduce_fusion.1",
+          "bitcast_reduce_fusion"
+        ]
+      },
+      "effects_ns": {
+        "native-repeat": [
+          1501676.5,
+          -708945.0,
+          -186028.5,
+          -777347.0,
+          -861257.0
+        ],
+        "pass-off": [
+          2178075.0,
+          58487.5,
+          746353.0,
+          -263935.5,
+          1050696.5
+        ],
+        "add_clamp_fusion.8": [
+          -49950.5,
+          48854.5,
+          415805.5,
+          -1188061.5,
+          136378.5
+        ],
+        "broadcast_add_fusion.7": [
+          1221449.0,
+          -728285.0,
+          1038001.5,
+          -369567.0,
+          408157.5
+        ],
+        "bitcast_reduce_fusion.1": [
+          610522.5,
+          746504.0,
+          448066.5,
+          -1433913.5,
+          2299977.0
+        ],
+        "bitcast_reduce_fusion": [
+          387973.5,
+          320241.5,
+          -490233.5,
+          -1492299.5,
+          39860.5
+        ],
+        "broadcast_multiply_fusion": [
+          2102304.5,
+          294899.0,
+          1903538.5,
+          -1029446.0,
+          -363066.5
+        ],
+        "broadcast_clamp_fusion.9": [
+          692222.5,
+          -322981.5,
+          254779.0,
+          -511859.5,
+          1953068.5
+        ],
+        "broadcast_clamp_fusion.7": [
+          43135.0,
+          -601501.0,
+          -354513.5,
+          -1560558.5,
+          -630984.5
+        ],
+        "add_clamp_fusion.21": [
+          1391004.0,
+          -782706.5,
+          2575425.5,
+          -994420.5,
+          1854024.5
+        ],
+        "transpose_copy_fusion": [
+          838442.5,
+          639742.0,
+          949050.0,
+          -621121.0,
+          -501611.0
+        ],
+        "transpose_copy_fusion.1": [
+          -161884.0,
+          1909.0,
+          431667.5,
+          -1520320.0,
+          120360.0
+        ],
+        "transpose_copy_fusion.7": [
+          71788.0,
+          296996.5,
+          108167.5,
+          -982182.5,
+          424673.0
+        ]
+      },
+      "median_effect_ns": {
+        "native-repeat": -708945.0,
+        "pass-off": 746353.0,
+        "add_clamp_fusion.8": 48854.5,
+        "broadcast_add_fusion.7": 408157.5,
+        "bitcast_reduce_fusion.1": 610522.5,
+        "bitcast_reduce_fusion": 39860.5,
+        "broadcast_multiply_fusion": 294899.0,
+        "broadcast_clamp_fusion.9": 254779.0,
+        "broadcast_clamp_fusion.7": -601501.0,
+        "add_clamp_fusion.21": 1391004.0,
+        "transpose_copy_fusion": 639742.0,
+        "transpose_copy_fusion.1": 1909.0,
+        "transpose_copy_fusion.7": 108167.5
+      },
+      "floor_ns": 993467.5,
+      "audit": {
+        "native-repeat": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": []
+        },
+        "pass-off": {
+          "functions": [
+            "add_add_fusion.2",
+            "add_add_fusion.3",
+            "add_add_fusion.5",
+            "add_add_fusion.6",
+            "add_add_fusion.7",
+            "add_add_fusion.8",
+            "add_add_fusion.9",
+            "add_clamp_fusion",
+            "add_clamp_fusion.15",
+            "add_clamp_fusion.21",
+            "add_clamp_fusion.8",
+            "bitcast_reduce_fusion",
+            "bitcast_reduce_fusion.1",
+            "broadcast_add_fusion.3",
+            "broadcast_add_fusion.5",
+            "broadcast_add_fusion.6",
+            "broadcast_add_fusion.7",
+            "broadcast_clamp_fusion",
+            "broadcast_clamp_fusion.1",
+            "broadcast_clamp_fusion.10",
+            "broadcast_clamp_fusion.2",
+            "broadcast_clamp_fusion.3",
+            "broadcast_clamp_fusion.4",
+            "broadcast_clamp_fusion.5",
+            "broadcast_clamp_fusion.6",
+            "broadcast_clamp_fusion.7",
+            "broadcast_clamp_fusion.8",
+            "broadcast_clamp_fusion.9",
+            "broadcast_multiply_fusion",
+            "transpose_copy_fusion",
+            "transpose_copy_fusion.1",
+            "transpose_copy_fusion.10",
+            "transpose_copy_fusion.7",
+            "transpose_copy_fusion.9"
+          ],
+          "objects": [
+            "obj-file.add_add_fusion.2_kernel_module.o",
+            "obj-file.add_add_fusion.3_kernel_module.o",
+            "obj-file.add_add_fusion.5_kernel_module.o",
+            "obj-file.add_add_fusion.6_kernel_module.o",
+            "obj-file.add_add_fusion.7_kernel_module.o",
+            "obj-file.add_add_fusion.8_kernel_module.o",
+            "obj-file.add_add_fusion.9_kernel_module.o",
+            "obj-file.add_clamp_fusion.15_kernel_module.o",
+            "obj-file.add_clamp_fusion.21_kernel_module.o",
+            "obj-file.add_clamp_fusion.8_kernel_module.o",
+            "obj-file.add_clamp_fusion_kernel_module.o",
+            "obj-file.bitcast_reduce_fusion.1_kernel_module.o",
+            "obj-file.bitcast_reduce_fusion_kernel_module.o",
+            "obj-file.broadcast_add_fusion.3_kernel_module.o",
+            "obj-file.broadcast_add_fusion.5_kernel_module.o",
+            "obj-file.broadcast_add_fusion.6_kernel_module.o",
+            "obj-file.broadcast_add_fusion.7_kernel_module.o",
+            "obj-file.broadcast_clamp_fusion.10_kernel_module.o",
+            "obj-file.broadcast_clamp_fusion.1_kernel_module.o",
+            "obj-file.broadcast_clamp_fusion.2_kernel_module.o",
+            "obj-file.broadcast_clamp_fusion.3_kernel_module.o",
+            "obj-file.broadcast_clamp_fusion.4_kernel_module.o",
+            "obj-file.broadcast_clamp_fusion.5_kernel_module.o",
+            "obj-file.broadcast_clamp_fusion.6_kernel_module.o",
+            "obj-file.broadcast_clamp_fusion.7_kernel_module.o",
+            "obj-file.broadcast_clamp_fusion.8_kernel_module.o",
+            "obj-file.broadcast_clamp_fusion.9_kernel_module.o",
+            "obj-file.broadcast_clamp_fusion_kernel_module.o",
+            "obj-file.broadcast_multiply_fusion_kernel_module.o",
+            "obj-file.transpose_copy_fusion.10_kernel_module.o",
+            "obj-file.transpose_copy_fusion.1_kernel_module.o",
+            "obj-file.transpose_copy_fusion.7_kernel_module.o",
+            "obj-file.transpose_copy_fusion.9_kernel_module.o",
+            "obj-file.transpose_copy_fusion_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_clamp_fusion.8": {
+          "functions": [
+            "add_clamp_fusion.8"
+          ],
+          "objects": [
+            "obj-file.add_clamp_fusion.8_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "broadcast_add_fusion.7": {
+          "functions": [
+            "broadcast_add_fusion.7"
+          ],
+          "objects": [
+            "obj-file.broadcast_add_fusion.7_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "bitcast_reduce_fusion.1": {
+          "functions": [
+            "bitcast_reduce_fusion.1"
+          ],
+          "objects": [
+            "obj-file.bitcast_reduce_fusion.1_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "bitcast_reduce_fusion": {
+          "functions": [
+            "bitcast_reduce_fusion"
+          ],
+          "objects": [
+            "obj-file.bitcast_reduce_fusion_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "broadcast_multiply_fusion": {
+          "functions": [
+            "broadcast_multiply_fusion"
+          ],
+          "objects": [
+            "obj-file.broadcast_multiply_fusion_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "broadcast_clamp_fusion.9": {
+          "functions": [
+            "broadcast_clamp_fusion.9"
+          ],
+          "objects": [
+            "obj-file.broadcast_clamp_fusion.9_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "broadcast_clamp_fusion.7": {
+          "functions": [
+            "broadcast_clamp_fusion.7"
+          ],
+          "objects": [
+            "obj-file.broadcast_clamp_fusion.7_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_clamp_fusion.21": {
+          "functions": [
+            "add_clamp_fusion.21"
+          ],
+          "objects": [
+            "obj-file.add_clamp_fusion.21_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "transpose_copy_fusion": {
+          "functions": [
+            "transpose_copy_fusion"
+          ],
+          "objects": [
+            "obj-file.transpose_copy_fusion_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "transpose_copy_fusion.1": {
+          "functions": [
+            "transpose_copy_fusion.1"
+          ],
+          "objects": [
+            "obj-file.transpose_copy_fusion.1_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "transpose_copy_fusion.7": {
+          "functions": [
+            "transpose_copy_fusion.7"
+          ],
+          "objects": [
+            "obj-file.transpose_copy_fusion.7_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        }
+      },
+      "resolved": {},
+      "measured_candidates": [
+        "add_clamp_fusion.8",
+        "broadcast_add_fusion.7",
+        "bitcast_reduce_fusion.1",
+        "bitcast_reduce_fusion",
+        "broadcast_multiply_fusion",
+        "broadcast_clamp_fusion.9",
+        "broadcast_clamp_fusion.7",
+        "add_clamp_fusion.21",
+        "transpose_copy_fusion",
+        "transpose_copy_fusion.1",
+        "transpose_copy_fusion.7"
+      ]
+    }
+  }
+}

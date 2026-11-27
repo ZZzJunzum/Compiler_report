@@ -1,0 +1,47 @@
+{
+  "shufflenetv2-x05": {
+    "candidates": 8,
+    "resolved": 8,
+    "best_fusion": "transpose_copy_fusion",
+    "best_effect_ns": 1862101.0,
+    "floor_ns": 13470.0,
+    "whole_pass_ns": 1916542.0,
+    "native_repeat_ns": 34266.5,
+    "annotation_only_caps": 0,
+    "fractions": {
+      "target": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "tasks": {
+        "1": 0.05358866140988056,
+        "3": 0.06178934440183427
+      },
+      "output-bytes": {
+        "1": 1.0,
+        "3": 1.0
+      },
+      "profile": {
+        "1": 1.0,
+        "3": 1.0
+      }
+    },
+    "prefix_build_ns": {
+      "target": {
+        "1": 0,
+        "3": 0
+      },
+      "tasks": {
+        "1": 260378432,
+        "3": 787592391
+      },
+      "output-bytes": {
+        "1": 255736029,
+        "3": 788821757
+      }
+    },
+    "sweep_build_ns": 2096415805,
+    "profiling_capture_ns": 232621210,
+    "profiled_candidates": 8
+  }
+}
