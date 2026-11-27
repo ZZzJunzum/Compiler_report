@@ -1,0 +1,76 @@
+{
+  "amd": {
+    "bert-ffn-s128": {
+      "proposed": {
+        "native-profile": [
+          "wrapped_reduce-window.8",
+          "wrapped_reduce-window.2",
+          "multiply_bitcast_fusion"
+        ],
+        "differential": [
+          "wrapped_reduce-window.2",
+          "wrapped_reduce-window.8"
+        ]
+      },
+      "floor_ns": 1314.5,
+      "effects_ns": {
+        "wrapped_reduce-window.8": 2060.0,
+        "wrapped_reduce-window.2": 494283.0,
+        "multiply_bitcast_fusion": 80.0
+      },
+      "best_resolved_ns": {
+        "native-profile": 494283.0,
+        "differential": 494283.0
+      }
+    }
+  },
+  "intel": {
+    "bert-ffn-s128": {
+      "proposed": {
+        "native-profile": [
+          "wrapped_reduce-window.2",
+          "wrapped_reduce-window.8",
+          "multiply_bitcast_fusion.1"
+        ],
+        "differential": [
+          "wrapped_reduce-window.8",
+          "wrapped_reduce-window.2"
+        ]
+      },
+      "floor_ns": 26903.0,
+      "effects_ns": {
+        "wrapped_reduce-window.2": 628753.0,
+        "wrapped_reduce-window.8": -3139.5,
+        "multiply_bitcast_fusion.1": 584043.5
+      },
+      "best_resolved_ns": {
+        "native-profile": 628753.0,
+        "differential": 628753.0
+      }
+    },
+    "mobilenetv2-logits": {
+      "proposed": {
+        "native-profile": [
+          "transpose_copy_fusion",
+          "transpose_copy_fusion.1",
+          "transpose_copy_fusion.2"
+        ],
+        "differential": [
+          "transpose_copy_fusion",
+          "broadcast_clamp_fusion.9"
+        ]
+      },
+      "floor_ns": 1498628.5,
+      "effects_ns": {
+        "transpose_copy_fusion": 1042735.0,
+        "transpose_copy_fusion.1": 1201293.0,
+        "transpose_copy_fusion.2": 745536.0,
+        "broadcast_clamp_fusion.9": 2446607.5
+      },
+      "best_resolved_ns": {
+        "native-profile": null,
+        "differential": 2446607.5
+      }
+    }
+  }
+}

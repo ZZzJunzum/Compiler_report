@@ -6,10 +6,17 @@ from pathlib import Path
 from statistics import mean, median
 
 from fusionscope.cc2027.budget_comparison import verified_profile
-from fusionscope.cc2027.diagnostic_budget import SCREEN_REQUESTS, summarize
+from fusionscope.cc2027.diagnostic_budget import SCREEN_REQUESTS, TRANSFER_REQUESTS, summarize
 
 
 BUDGETS = (2, 3, 5)
+HOSTS = ("amd", "intel")
+CONFIRM_CASES = ("bert-ffn-s128", "mobilenetv2-logits")
+RETROSPECTIVE = {
+    "transfer": TRANSFER_REQUESTS,
+    "shufflenet": ("shufflenetv2-x05",),
+    "regnet": ("regnetx-400mf",),
+}
 
 
 def spans(lane, candidates):
@@ -19,19 +26,34 @@ def spans(lane, candidates):
     }
 
 
+def differential_order(summary):
+    candidates = summary["candidates"]
+    native, serial = (summary["lanes"][name] for name in ("native", "pass-off"))
+    native_span, serial_span = (spans(lane, candidates) for lane in (native, serial))
+    paired = set(native["ranked_fusions"]) & set(serial["ranked_fusions"])
+    priorities = sorted(candidates, key=lambda name: (
+        name not in paired,
+        -(serial_span[name] - native_span[name]) if name in paired else 0,
+        -native_span[name],
+    ))
+    return priorities, paired
+
+
+def recommend(folder, budget):
+    recorded = json.loads((folder / "summary.json").read_text())
+    summary = verified_profile(folder, recorded["candidates"], ("native", "pass-off"))
+    priorities, _ = differential_order(summary)
+    return {
+        "native-profile": summary["lanes"]["native"]["ranked_fusions"][:budget],
+        "differential": priorities[:budget - 1],
+    }
+
+
 def evaluate_case(root, case, reference):
     candidates = reference["rankings"]["tasks"]
     summary = verified_profile(root / "profile" / case, candidates, ("native", "pass-off"))
     native, serial = (summary["lanes"][name] for name in ("native", "pass-off"))
-    native_span, serial_span = (spans(lane, candidates) for lane in (native, serial))
-    native_seen, serial_seen = (set(lane["ranked_fusions"]) for lane in (native, serial))
-    paired = native_seen & serial_seen
-    different = {
-        name: serial_span[name] - native_span[name] for name in paired
-    }
-    priorities = sorted(candidates, key=lambda name: (
-        name not in paired, -different.get(name, 0), -native_span[name],
-    ))
+    priorities, paired = differential_order(summary)
     changed = {name.replace("-", "_") for name in reference["audit"]["pass-off"]["functions"]}
     screened = [name for name in priorities if name.replace("-", "_") in changed]
     methods = {
@@ -112,9 +134,78 @@ def evaluate(root, cases):
     return {"requests": entries, "aggregate": aggregate(entries.values())}
 
 
-if __name__ == "__main__":
+def panel(root, retrospective=False, available=None):
+    groups = RETROSPECTIVE if retrospective else {"": SCREEN_REQUESTS}
+    requests = {}
+    for host in HOSTS:
+        requests[host] = {}
+        for folder, cases in groups.items():
+            selected = cases if available is None else [case for case in cases if case in available[host]]
+            if not selected:
+                continue
+            rows = evaluate(root / host / folder, selected)["requests"]
+            requests[host].update(rows)
+    return {"requests": requests,
+            "aggregate": aggregate(row for host in requests.values() for row in host.values())}
+
+
+def confirm(root, available=None):
+    result = {}
+    for host in HOSTS:
+        folder = root / f"{host}-confirmation"
+        cases = CONFIRM_CASES if available is None else available[host]
+        result[host] = {}
+        if not cases:
+            continue
+        rows = summarize(folder, transfer=True, cases=cases)["requests"]
+        for case in cases:
+            profile = folder / "profile" / case
+            proposed = recommend(profile, 3)
+            if proposed != json.loads((profile / "proposed.json").read_text()):
+                raise ValueError(f"Saved recommendations differ for {host}/{case}")
+            row = rows[case]
+            tested = list(dict.fromkeys(name for prefix in proposed.values() for name in prefix))
+            if tested != row["measured_candidates"]:
+                raise ValueError(f"Timing run does not cover the recommendations for {host}/{case}")
+            result[host][case] = {
+                "proposed": proposed,
+                "floor_ns": row["floor_ns"],
+                "effects_ns": {name: row["median_effect_ns"][name] for name in tested},
+                "best_resolved_ns": {
+                    method: max((row["resolved"][name] for name in names if name in row["resolved"]), default=None)
+                    for method, names in proposed.items()
+                },
+            }
+    return result
+
+
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--case", action="append")
+    parser.add_argument("--panel", choices=("fresh", "retrospective", "confirmation"))
+    parser.add_argument("--recommend", type=int, choices=BUDGETS, metavar="BUILDS",
+                        help="Recommend caps from a profile folder without a reference sweep")
+    parser.add_argument("--availability", type=Path, help="Replay only the cohorts listed in this manifest")
     args = parser.parse_args()
-    print(json.dumps(evaluate(args.root, args.case or SCREEN_REQUESTS), indent=2, allow_nan=False))
+    if args.availability and args.panel not in ("fresh", "confirmation"):
+        parser.error("--availability applies to the fresh and confirmation panels")
+    available = json.loads(args.availability.read_text())[args.panel] if args.availability else None
+    if args.recommend:
+        if args.panel or args.case:
+            parser.error("--recommend applies to a single profile folder")
+        print(json.dumps(recommend(args.root, args.recommend), indent=2))
+        return
+    if args.panel and args.case:
+        parser.error("--case applies to a single session")
+    if args.panel == "confirmation":
+        report = confirm(args.root, available)
+    elif args.panel:
+        report = panel(args.root, args.panel == "retrospective", available)
+    else:
+        report = evaluate(args.root, args.case or SCREEN_REQUESTS)
+    print(json.dumps(report, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()

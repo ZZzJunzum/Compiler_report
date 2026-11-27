@@ -13,7 +13,7 @@
 
 \begin{document}
 \begin{abstract}
-Disabling an XLA CPU pass changes task assignment across the module. Its timing effect can be difficult to attribute to a particular fusion. We present a diagnostic that selects an auxiliary reduction from optimized HLO, caps one fusion within the original module, and verifies the generated code before timing. Across 120 workload, host, and affinity conditions on AMD and Intel, the whole-pass contrast often includes changes to other functions. In a large MaxAbs workload, the terminal reduction already uses one task. The diagnostic locates most of the whole-pass slowdown in a preceding window reduction. At a fixed eight-core allowance, reducing that fusion's assignment from three tasks to two costs 0.96--1.27 ms, while serializing it costs 3.81--5.81 ms. Complete pretrained requests show when a profile can guide a cap. On both hosts, the ShuffleNetV2 profile ranks the classifier weight transpose first. Capping it adds 1.86--2.06 ms. The tool measures the consequence of changing a fusion's assignment within the original request.
+Disabling an XLA CPU pass changes task assignment across the module. Its timing effect can be difficult to attribute to a particular fusion. We present a diagnostic that selects an auxiliary reduction from optimized HLO, caps one fusion within the original module, and verifies the generated code before timing. Across 120 workload, host, and affinity conditions on AMD and Intel, the whole-pass contrast often includes changes to other functions. In a large MaxAbs workload, the terminal reduction already uses one task. The diagnostic locates most of the whole-pass slowdown in a preceding window reduction. At a fixed eight-core allowance, reducing that fusion's assignment from three tasks to two costs 0.96--1.27 ms, while serializing it costs 3.81--5.81 ms. Complete pretrained requests show when a profile can guide a cap. On both hosts, the ShuffleNetV2 profile ranks the classifier weight transpose first. Capping it adds 1.86--2.06 ms. A differential profile prioritizes scoped caps under a fixed build budget; on six fresh host/request cohorts it recovers a mean 81.3\% of the strongest measured effect versus 66.7\% for a native profile.
 \end{abstract}
 \maketitle
 
@@ -22,7 +22,7 @@ Tensor compilers fuse operators and assign partitions to the generated work. A d
 
 Consider a compiled image or sequence model that returns its prediction and a statistic of an intermediate tensor. Computing the statistic requires a reduction. Even when it returns a few integers, the additional consumers can change intermediate allocations and generate a parallel loop. XLA CPU uses an estimated workload and the shape of the generated output to assign tasks~\cite{xlataskassign}. Prior work already documents assignment overhead for particular small programs~\cite{autonumericszero}. We focus on attributing timing changes to an individual assigned fusion after it has been combined with other work in the same module.
 
-We contribute a diagnostic that selects a reduction on the auxiliary output slice, caps only that fusion, and checks compiler artifacts. We compare native assignment, a cap on one target, and disabling the pass across the module. A benchmark of controlled reductions, selector controls, and complete requests measures when the global intervention overstates the target effect. We also test where automatic selection fails on complete model requests and measure the opportunity available to a task-cap rule on held-out blocks.
+We contribute a diagnostic that selects a reduction on the auxiliary output slice, caps only that fusion, and checks compiler artifacts. We compare native assignment, a cap on one target, and disabling the pass across the module. A benchmark of controlled reductions, selector controls, and complete requests measures when the global intervention overstates the target effect. A differential-profile ranking uses the global toggle to propose scoped caps within a fixed compilation budget. We test its recovery and cost against native profiling, task counts and output bytes, then confirm new recommendations without consulting a full scoped sweep.
 
 \section{A Scoped Assignment Diagnostic}
 \subsection{The Attribution Problem}
@@ -334,29 +334,31 @@ For the BERT requests in Table~\ref{tab:transfer}, task count and output size fi
 
 Batch-four MobileNetV2 shows why the full sweep also needs a repeat. Its largest first-sweep contrast is 10.17 ms on AMD and 3.20 ms on Intel, against alias floors of 9.11 and 2.15 ms. The Intel profiler ranks its first-sweep winner 23rd. Fresh five-process runs retest the leading fusions and the ranked prefixes. We use a different four-core mask on AMD and the same mask on Intel. Neither cohort resolves any retested cap. Each host's previous winner now adds 0.41 and 2.67 ms, respectively, below the corresponding 0.99 and 3.54 ms floors. We retain the first-sweep rankings as cohort observations.
 
-\subsection{Cost of following the first suspect}
+\subsection{Differential Profiling within a Build Budget}
+We rank candidates by the increase in median HLO span after disabling assignment, with native span and task order breaking ties. Missing spans fall back to native order. An ablation filters out candidates whose optimized function stays unchanged under the global toggle. The span change can include interactions; each proposed cap still needs a local compilation and audit.
 
-Table~\ref{tab:diagnosis-cost} gives the measured components of the diagnostic for the first-ranked profile candidate. Profile setup and export are included in capture. Build time is the median observed build time of that cap. Paired execution is the median sum of 36 recorded calls each for the native and capped versions, taken from the interleaved sweep. The measurements come from separate runs. They identify the major costs of a one-candidate investigation and exclude the shared native build, warm-up, HLO parsing, and code dump and audit time.
+We freeze the ranking and a new four-request panel before reading its timings: BERT FFN at 128 tokens, SqueezeNet at batch two, and ordinary logits-only MobileNetV2 and RegNetX. Six fully retrieved host/request cohorts contain 213 candidates. Two AMD logits cohorts await evidence retrieval and are outside this denominator. Three comparison builds permit three native-profile caps, or one whole-pass build and two differential-profile caps.
 
 \begin{table}[t]
-\caption{Intel diagnostic costs in seconds. One cap build and its paired recorded calls follow profiling. The final column gives cumulative build time for all candidates.}
-\label{tab:diagnosis-cost}
+\caption{Three-build diagnosis. Recovery is the mean fraction of the largest resolved single-cap effect. Hits counts exact winners. Cost includes measured builds and profile capture/export.}
+\label{tab:screen}
 \centering
 \small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}llrrr@{}}
 \toprule
-Request & Profile & Cap & Paired calls & Sweep builds\\
+Panel & Ordering & Recovery & Hits & Cost (s)\\
 \midrule
-BERT attention 128 & 0.19 & 0.28 & 0.29 & 8.84\\
-ResNet-18 & 0.94 & 0.16 & 1.10 & 2.22\\
-SqueezeNet 1.1 & 0.36 & 0.28 & 0.62 & 5.85\\
-MobileNetV2 & 2.41 & 0.64 & 3.94 & 25.27\\
+Earlier 12 & Native profile & 68.7\% & 8 & 1.44\\
+ & Differential & 90.6\% & 10 & 1.95\\
+Fresh 6 & Native profile & 66.7\% & 4 & 1.03\\
+ & Differential & 81.3\% & 4 & 1.46\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A developer looking at Intel ResNet-18 can begin with the global toggle, which requires one comparison build and shows a 1.81 ms regression. The profiler puts the largest window reduction first. After one scoped build, the developer can see that only the window-reduction code changes and that removing its assignment costs 1.46 ms in the request. By contrast, the cap on the two activation counts costs about 0.19 ms. A change meant to optimize the activation counts should therefore preserve the window reduction's assignment. When investigating MobileNetV2 on Intel, the native repeat indicates that another timing cohort would be needed before using the measured differences to guide an optimization.
+The fresh RegNetX logits cohort recovers 88\% with differential profiling versus no resolved effect in the native prefix. Both miss the full-sweep MobileNetV2 logits winner. Filtering unchanged functions leaves recovery unchanged while avoiding two code-identical caps in the fresh panel and five in the earlier panel. The earlier results are retrospective and include the noisy MobileNetV2 sweeps. Costs exclude repeated execution, audit dumps and analysis.
+
+We also run the diagnostic without access to scoped timings: obtain two new profiles, save the proposed prefixes, and measure their union in five fresh processes. Both methods find the BERT window reduction on both hosts, at 0.49--0.63 ms. On Intel MobileNetV2 logits, differential profiling proposes a fusion whose cap adds 2.45 ms against a 1.50 ms floor. No native-prefix cap resolves in that cohort. This checks a usable recommendation, not the strongest among all unmeasured fusions.
 
 \subsection{Coverage across XLA releases}
 We compile seven fixed graphs on the same four Intel cores with unmodified JAX and jaxlib releases 0.4.38 and 0.9.0.1. We compare selection and native task annotations. The earlier release preserves the unique candidates in medium Moments, BERT attention at 128 tokens, and ResNet-18. It emits no parallel entry annotation for any graph in this panel. Large MaxAbs, an auxiliary sum of squares, and two independent auxiliary reductions have no eligible fusion in the earlier release. In 0.9.0.1 they have one, one, and two, respectively. The shared-reduction control remains outside the selection rule on both versions. The case where the old release exposes a unique but already serial candidate illustrates why the diagnostic checks task counts before measuring a cap. This comparison holds hardware fixed and measures native graph structure. The intervention timings use the patched 0.9.0.1 build.
@@ -374,7 +376,7 @@ AutoNumerics-Zero reported that an XLA fusion triggered the CPU parallel dispatc
 \section{Scope and Conclusion}
 The default selector covers static XLA CPU modules with separate output slices and one eligible entry reduction. It abstains on shared or ambiguous reductions, and the explicit override accepts other entry fusions. We evaluate timing on one patched XLA release and use an earlier release to check how eligibility and task counts change. The cap supports only counts at or below the native assignment. Shared-host variation can exceed the timing floor, which motivates the code audit and fresh-process repeats.
 
-A developer can use the pass toggle to screen a request, then check the task annotations and cap the likely fusions separately. This procedure traces most of the whole-pass slowdown in MaxAbs to an upstream window reduction even though the final reduction is already serial. Profiling orders candidates, and the scoped experiments measure the consequences of changing their assignment.
+A developer can use a differential profile to screen a request, then check the task annotations and cap the likely fusions separately. This procedure traces most of the whole-pass slowdown in MaxAbs to an upstream window reduction even though the final reduction is already serial. Profiling orders candidates, and the scoped experiments measure the consequences of changing their assignment.
 
 \section*{Artifact}
 The anonymous archive contains timings, HLO snapshots, optimized LLVM and object files for the reduction, four-cell, and complete-request cohorts. Its scripts reconstruct the contrasts, verify code scope and report the additional vision selector results. Model input digests identify the fixed reference fixtures.
