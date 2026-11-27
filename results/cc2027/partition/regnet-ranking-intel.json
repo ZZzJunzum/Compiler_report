@@ -1,0 +1,47 @@
+{
+  "regnetx-400mf": {
+    "candidates": 50,
+    "resolved": 3,
+    "best_fusion": "add_maximum_fusion.14",
+    "best_effect_ns": 223129.0,
+    "floor_ns": 147242.5,
+    "whole_pass_ns": 893066.0,
+    "native_repeat_ns": -36007.5,
+    "annotation_only_caps": 22,
+    "fractions": {
+      "target": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "tasks": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "output-bytes": {
+        "1": 0.0,
+        "3": 0.0
+      },
+      "profile": {
+        "1": 0.0,
+        "3": 0.0
+      }
+    },
+    "prefix_build_ns": {
+      "target": {
+        "1": 0,
+        "3": 0
+      },
+      "tasks": {
+        "1": 747862911,
+        "3": 2301894603
+      },
+      "output-bytes": {
+        "1": 736721075,
+        "3": 2253519820
+      }
+    },
+    "sweep_build_ns": 37296862605,
+    "profiling_capture_ns": 743085069,
+    "profiled_candidates": 50
+  }
+}

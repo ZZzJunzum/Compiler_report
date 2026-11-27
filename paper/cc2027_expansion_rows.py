@@ -11,6 +11,8 @@ REQUESTS = {
     "bert-attention-s64": "BERT attention 64",
     "squeezenet11-b4": "SqueezeNet b4",
     "mobilenetv2-b4": "MobileNetV2 b4",
+    "shufflenetv2-x05": "ShuffleNetV2",
+    "regnetx-400mf": "RegNetX-400MF",
 }
 
 
@@ -38,6 +40,10 @@ def scaling():
 def transfer():
     for host in HOSTS:
         summary = read(host, "transfer-ranking")
+        for experiment in ("shufflenet", "regnet"):
+            path = ROOT / f"{experiment}-ranking-{host}.json"
+            if path.is_file():
+                summary.update(read(host, f"{experiment}-ranking"))
         for case, row in summary.items():
             label = REQUESTS[case]
             best = row["best_effect_ns"]
@@ -53,8 +59,35 @@ def transfer():
             yield " & ".join(fields) + r" \\"
 
 
+def task_curve():
+    cases = {
+        "moments-medium-light": "Moments med., light",
+        "moments-medium-heavy": "Moments med., heavy",
+        "moments-large-heavy": "Moments large, heavy",
+        "maxabs-large-heavy": "MaxAbs window",
+        "bert-attention-s128": "BERT attn. 128",
+        "resnet18-b1": "ResNet-18",
+    }
+    cohorts = [read(host, "task-curve") for host in HOSTS]
+    for case, label in cases.items():
+        native = [r[case]["modes"]["native"]["tasks"] for r in cohorts]
+        if len(set(native)) != 1:
+            raise ValueError(f"Host-specific native count for {case}")
+        values = [label, str(native[0])]
+        for mode in ("cap1", "cap2", "cap4"):
+            cells = []
+            for host, cohort in enumerate(cohorts):
+                row = cohort[case]["modes"][mode]
+                delta = row["delta_ns"] / 1000
+                value = "--" if row["tasks"] == native[host] else f"{delta:.1f}"
+                cells.append(value + (r"\textsuperscript{*}" if row["resolved"] else ""))
+            values.append(" / ".join(cells))
+        yield " & ".join(values) + r" \\"
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("table", choices=("scaling", "transfer"))
+    parser.add_argument("table", choices=("scaling", "transfer", "task-curve"))
     args = parser.parse_args()
-    print("\n".join(scaling() if args.table == "scaling" else transfer()))
+    tables = {"scaling": scaling, "transfer": transfer, "task-curve": task_curve}
+    print("\n".join(tables[args.table]()))

@@ -1,0 +1,46 @@
+[
+  {
+    "omitted_process": 0,
+    "floor_ns": 2992452.25,
+    "top": "broadcast_clamp_fusion.7",
+    "resolved": {
+      "broadcast_clamp_fusion.7": 3792937.0,
+      "add_clamp_fusion.8": 3631826.75
+    }
+  },
+  {
+    "omitted_process": 1,
+    "floor_ns": 3022382.5,
+    "top": null,
+    "resolved": {}
+  },
+  {
+    "omitted_process": 2,
+    "floor_ns": 1433880.5,
+    "top": "add_clamp_fusion.8",
+    "resolved": {
+      "transpose_copy_fusion": 2060383.75,
+      "broadcast_add_fusion.7": 1784756.75,
+      "add_clamp_fusion.8": 2748925.5
+    }
+  },
+  {
+    "omitted_process": 3,
+    "floor_ns": 3288459.0,
+    "top": "broadcast_clamp_fusion.9",
+    "resolved": {
+      "broadcast_clamp_fusion.9": 4620412.5,
+      "broadcast_clamp_fusion.7": 3792937.0,
+      "add_clamp_fusion.8": 4079937.75
+    }
+  },
+  {
+    "omitted_process": 4,
+    "floor_ns": 3288459.0,
+    "top": "broadcast_clamp_fusion.9",
+    "resolved": {
+      "broadcast_clamp_fusion.9": 4620412.5,
+      "add_clamp_fusion.8": 4079937.75
+    }
+  }
+]

@@ -18,6 +18,7 @@ CODE = (
     "fusionscope/cc2027/model_report.py",
     "fusionscope/cc2027/fusion_interaction.py",
     "fusionscope/cc2027/diagnostic_budget.py",
+    "fusionscope/cc2027/vision_requests.py",
     "fusionscope/cc2027/allocation_report.py",
     "fusionscope/cc2027/assignment_evidence.py",
     "fusionscope/cc2027/budget_comparison.py",

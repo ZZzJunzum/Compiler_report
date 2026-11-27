@@ -14,6 +14,7 @@ from time import perf_counter_ns
 from fusionscope.cc2027.partition_probe import (
     ALIASES, compile_mode, model_request, partition_count, reduction_candidates, structure,
 )
+from fusionscope.cc2027.vision_requests import MODELS as VISION_REQUESTS
 from fusionscope.hlo import Module
 from fusionscope.ispass2027.compiler_audit import artifact_sets, changes, functions, signatures
 
@@ -29,6 +30,10 @@ def save(path, record):
 
 
 def request(case, assets):
+    if case in VISION_REQUESTS:
+        from fusionscope.cc2027.vision_requests import request as vision_request
+
+        return vision_request(case, assets)
     if case.startswith(("bert-", "resnet")):
         return model_request(case, assets)
     import jax
@@ -139,7 +144,7 @@ def audit(out, lanes):
     return result
 
 
-def run(case, assets, out, process, capture):
+def run(case, assets, out, process, capture, candidates=None):
     import jax
     import numpy as np
 
@@ -151,7 +156,7 @@ def run(case, assets, out, process, capture):
     hlo = native.as_text()
     ranked = rankings(hlo)
     native_kernels = structure(hlo)
-    targets = ranked["tasks"]
+    targets = measured_candidates(ranked, candidates)
     if not targets:
         raise ValueError(f"No partitioned fusions in {case}")
     out.mkdir(parents=True)
@@ -194,6 +199,8 @@ def run(case, assets, out, process, capture):
     record = {**provenance, "process": process, "case": case, "build_ns": build,
               "validation_max_abs_error": checks, "stablehlo_sha256": hashlib.sha256(stable.encode()).hexdigest(),
               "affinity": sorted(os.sched_getaffinity(0)), "ranking": ranked}
+    if candidates is not None:
+        record["measured_candidates"] = targets
     if capture:
         record["audit"] = audit(out, configs)
     else:
@@ -212,6 +219,14 @@ def run(case, assets, out, process, capture):
     save(out / "run.json", record)
 
 
+def measured_candidates(rankings, candidates):
+    if candidates is None:
+        return rankings["tasks"]
+    if len(set(candidates)) != len(candidates) or not set(candidates) <= set(rankings["tasks"]):
+        raise ValueError("The follow-up must specify distinct natively partitioned fusions")
+    return list(candidates)
+
+
 def summarize(root, transfer=False, cases=None):
     coverage = {}
     if not transfer:
@@ -225,7 +240,7 @@ def summarize(root, transfer=False, cases=None):
         capture = root / "audit" / case
         recorded = json.loads((capture / "run.json").read_text())
         ranked = rankings((capture / "native.hlo").read_text())
-        targets = ranked["tasks"]
+        targets = measured_candidates(ranked, recorded.get("measured_candidates"))
         labels = ["native", "native-repeat", "pass-off", *targets]
         code = audit(capture, labels)
         if recorded["audit"] != code or recorded["ranking"] != ranked:
@@ -237,7 +252,10 @@ def summarize(root, transfer=False, cases=None):
             samples = record["timings_ns"]
             digest = hashlib.sha256((folder / "input.mlir").read_bytes()).hexdigest()
             if (record["case"] != case or record["process"] != i or record["ranking"] != ranked
+                    or record.get("measured_candidates") != recorded.get("measured_candidates")
                     or record["sha256"] != recorded["sha256"] or record["affinity"] != recorded["affinity"]
+                    or record.get("source_count_mismatched_locations")
+                    != recorded.get("source_count_mismatched_locations")
                     or record["stablehlo_sha256"] != digest or set(record["validation_max_abs_error"]) != set(labels)
                     or rankings((folder / "native.hlo").read_text()) != ranked or set(samples) != set((*labels, *ALIASES))
                     or any(len(vals) != ROUNDS for vals in samples.values())):
@@ -250,6 +268,15 @@ def summarize(root, transfer=False, cases=None):
         resolved = {name: median(effects[name]) for name in targets
                     if code[name]["functions"] and median(effects[name]) > floor
                     and sum(t > 0 for t in effects[name]) >= 4}
+        output["requests"][case] = row = {
+            "rankings": ranked, "effects_ns": effects,
+            "median_effect_ns": {key: median(vals) for key, vals in effects.items()},
+            "floor_ns": floor, "audit": code,
+        }
+        if "measured_candidates" in recorded:
+            row["resolved"] = resolved
+            row["measured_candidates"] = targets
+            continue
         best = max(resolved.values(), default=0)
         budgets = {}
         for method, order in ranked.items():
@@ -257,14 +284,14 @@ def summarize(root, transfer=False, cases=None):
             for limit in (1, 3):
                 prefix = order[:limit]
                 found = max((resolved.get(n, 0) for n in prefix), default=0)
-                budgets[method][str(limit)] = {"tested": prefix,
-                    "build_ns": median(sum(row[n] for n in prefix) for row in builds),
-                    "fraction_of_best": found / best if best else None}
-        output["requests"][case] = {"rankings": ranked, "effects_ns": effects,
-                                   "median_effect_ns": {key: median(vals) for key, vals in effects.items()},
-                                   "floor_ns": floor, "audit": code, "budgets": budgets,
-                                   "resolved": resolved, "sweep_build_ns": median(sum(r[n] for n in targets)
-                                                                                  for r in builds)}
+                budgets[method][str(limit)] = {
+                    "tested": prefix,
+                    "build_ns": median(sum(build[n] for n in prefix) for build in builds),
+                    "fraction_of_best": found / best if best else None,
+                }
+        row["budgets"] = budgets
+        row["resolved"] = resolved
+        row["sweep_build_ns"] = median(sum(build[n] for n in targets) for build in builds)
     return output
 
 
@@ -272,18 +299,21 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--assets", type=Path)
-    parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS))
+    parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS))
     parser.add_argument("--process", type=int, choices=range(PROCESSES), default=0)
     parser.add_argument("--audit", action="store_true")
     parser.add_argument("--coverage", action="store_true")
     parser.add_argument("--transfer", action="store_true")
-    parser.add_argument("--only", action="append", choices=TRANSFER_REQUESTS)
+    parser.add_argument("--only", action="append", choices=(*TRANSFER_REQUESTS, *VISION_REQUESTS))
+    parser.add_argument("--candidate", action="append", help="Measure only these fusions in a follow-up")
     args = parser.parse_args()
+    if args.candidate and not args.case:
+        parser.error("--candidate requires --case")
     if args.only and (not args.transfer or args.case or args.coverage):
         parser.error("--only selects complete transfer cases for offline replay")
     if args.coverage:
         coverage(args.assets, args.out)
     elif args.case:
-        run(args.case, args.assets, args.out, args.process, args.audit)
+        run(args.case, args.assets, args.out, args.process, args.audit, args.candidate)
     else:
         print(json.dumps(summarize(args.out, transfer=args.transfer, cases=args.only), indent=2, allow_nan=False))

@@ -1,0 +1,596 @@
+{
+  "moments-medium-light": {
+    "target": "multiply_reduce_fusion",
+    "floor_ns": 363.0,
+    "modes": {
+      "native": {
+        "tasks": 8,
+        "delta_ns": 0.0,
+        "paired_ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "same_sign": 0,
+        "resolved": false
+      },
+      "cap1": {
+        "tasks": 1,
+        "delta_ns": 31514.5,
+        "paired_ns": [
+          31560.5,
+          31514.5,
+          33632.5,
+          15514.0,
+          17166.5
+        ],
+        "same_sign": 5,
+        "resolved": true
+      },
+      "cap2": {
+        "tasks": 2,
+        "delta_ns": 12410.5,
+        "paired_ns": [
+          12410.5,
+          8467.5,
+          8047.5,
+          12937.0,
+          14451.0
+        ],
+        "same_sign": 5,
+        "resolved": true
+      },
+      "cap4": {
+        "tasks": 4,
+        "delta_ns": 4822.5,
+        "paired_ns": [
+          4822.5,
+          3479.0,
+          5179.0,
+          4334.0,
+          5754.5
+        ],
+        "same_sign": 5,
+        "resolved": true
+      },
+      "cap8": {
+        "tasks": 8,
+        "delta_ns": 177.0,
+        "paired_ns": [
+          -311.5,
+          439.5,
+          -329.5,
+          177.0,
+          815.5
+        ],
+        "same_sign": 3,
+        "resolved": false
+      }
+    },
+    "code": {
+      "cap1": {
+        "functions": [
+          "multiply_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "cap2": {
+        "functions": [
+          "multiply_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "cap4": {
+        "functions": [
+          "multiply_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "cap8": {
+        "functions": [],
+        "objects": []
+      }
+    }
+  },
+  "moments-medium-heavy": {
+    "target": "multiply_reduce_fusion",
+    "floor_ns": 20434.0,
+    "modes": {
+      "native": {
+        "tasks": 8,
+        "delta_ns": 0.0,
+        "paired_ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "same_sign": 0,
+        "resolved": false
+      },
+      "cap1": {
+        "tasks": 1,
+        "delta_ns": 63166.0,
+        "paired_ns": [
+          43348.5,
+          63166.0,
+          50383.5,
+          67834.0,
+          68662.5
+        ],
+        "same_sign": 5,
+        "resolved": true
+      },
+      "cap2": {
+        "tasks": 2,
+        "delta_ns": 31524.5,
+        "paired_ns": [
+          31524.5,
+          22893.0,
+          30183.5,
+          46375.5,
+          54878.0
+        ],
+        "same_sign": 5,
+        "resolved": true
+      },
+      "cap4": {
+        "tasks": 4,
+        "delta_ns": -17821.0,
+        "paired_ns": [
+          -29783.5,
+          16159.0,
+          -31923.5,
+          -17821.0,
+          13564.5
+        ],
+        "same_sign": 3,
+        "resolved": false
+      },
+      "cap8": {
+        "tasks": 8,
+        "delta_ns": -151.0,
+        "paired_ns": [
+          -151.0,
+          5637.5,
+          -26849.0,
+          73530.0,
+          -20828.0
+        ],
+        "same_sign": 3,
+        "resolved": false
+      }
+    },
+    "code": {
+      "cap1": {
+        "functions": [
+          "multiply_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "cap2": {
+        "functions": [
+          "multiply_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "cap4": {
+        "functions": [
+          "multiply_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "cap8": {
+        "functions": [],
+        "objects": []
+      }
+    }
+  },
+  "moments-large-heavy": {
+    "target": "multiply_reduce_fusion",
+    "floor_ns": 8477.5,
+    "modes": {
+      "native": {
+        "tasks": 8,
+        "delta_ns": 0.0,
+        "paired_ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "same_sign": 0,
+        "resolved": false
+      },
+      "cap1": {
+        "tasks": 1,
+        "delta_ns": 1995304.0,
+        "paired_ns": [
+          1976670.0,
+          1979908.5,
+          2155174.5,
+          2111614.0,
+          1995304.0
+        ],
+        "same_sign": 5,
+        "resolved": true
+      },
+      "cap2": {
+        "tasks": 2,
+        "delta_ns": 766301.5,
+        "paired_ns": [
+          759939.5,
+          758160.0,
+          921498.0,
+          894654.0,
+          766301.5
+        ],
+        "same_sign": 5,
+        "resolved": true
+      },
+      "cap4": {
+        "tasks": 4,
+        "delta_ns": 208849.0,
+        "paired_ns": [
+          167452.5,
+          208849.0,
+          329771.5,
+          298009.0,
+          168876.0
+        ],
+        "same_sign": 5,
+        "resolved": true
+      },
+      "cap8": {
+        "tasks": 8,
+        "delta_ns": 3236.0,
+        "paired_ns": [
+          13694.0,
+          7.5,
+          -2775.5,
+          9093.5,
+          3236.0
+        ],
+        "same_sign": 4,
+        "resolved": false
+      }
+    },
+    "code": {
+      "cap1": {
+        "functions": [
+          "multiply_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "cap2": {
+        "functions": [
+          "multiply_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "cap4": {
+        "functions": [
+          "multiply_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.multiply_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "cap8": {
+        "functions": [],
+        "objects": []
+      }
+    }
+  },
+  "maxabs-large-heavy": {
+    "target": "wrapped_reduce-window",
+    "floor_ns": 134842.0,
+    "modes": {
+      "native": {
+        "tasks": 3,
+        "delta_ns": 0.0,
+        "paired_ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "same_sign": 0,
+        "resolved": false
+      },
+      "cap1": {
+        "tasks": 1,
+        "delta_ns": 5813420.5,
+        "paired_ns": [
+          5884025.0,
+          6167600.0,
+          5722884.0,
+          5813420.5,
+          5711791.0
+        ],
+        "same_sign": 5,
+        "resolved": true
+      },
+      "cap2": {
+        "tasks": 2,
+        "delta_ns": 1270307.0,
+        "paired_ns": [
+          1302913.5,
+          1600829.5,
+          1236447.5,
+          1270307.0,
+          1157148.0
+        ],
+        "same_sign": 5,
+        "resolved": true
+      },
+      "cap4": {
+        "tasks": 3,
+        "delta_ns": -164479.0,
+        "paired_ns": [
+          259783.0,
+          257083.0,
+          -164479.0,
+          -251443.5,
+          -184582.5
+        ],
+        "same_sign": 3,
+        "resolved": false
+      },
+      "cap8": {
+        "tasks": 3,
+        "delta_ns": -45830.5,
+        "paired_ns": [
+          -68807.5,
+          113331.0,
+          120883.0,
+          -204371.0,
+          -45830.5
+        ],
+        "same_sign": 3,
+        "resolved": false
+      }
+    },
+    "code": {
+      "cap1": {
+        "functions": [
+          "wrapped_reduce-window"
+        ],
+        "objects": [
+          "obj-file.wrapped_reduce-window_kernel_module.o"
+        ]
+      },
+      "cap2": {
+        "functions": [
+          "wrapped_reduce-window"
+        ],
+        "objects": [
+          "obj-file.wrapped_reduce-window_kernel_module.o"
+        ]
+      },
+      "cap4": {
+        "functions": [],
+        "objects": []
+      },
+      "cap8": {
+        "functions": [],
+        "objects": []
+      }
+    }
+  },
+  "bert-attention-s128": {
+    "target": "bitcast_reduce_fusion",
+    "floor_ns": 25309.5,
+    "modes": {
+      "native": {
+        "tasks": 3,
+        "delta_ns": 0.0,
+        "paired_ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "same_sign": 0,
+        "resolved": false
+      },
+      "cap1": {
+        "tasks": 1,
+        "delta_ns": 75650.5,
+        "paired_ns": [
+          -7479.5,
+          18350.0,
+          86637.0,
+          75650.5,
+          97286.0
+        ],
+        "same_sign": 4,
+        "resolved": true
+      },
+      "cap2": {
+        "tasks": 2,
+        "delta_ns": 14197.0,
+        "paired_ns": [
+          -8897.5,
+          -16486.0,
+          17793.5,
+          14197.0,
+          94443.5
+        ],
+        "same_sign": 3,
+        "resolved": false
+      },
+      "cap4": {
+        "tasks": 3,
+        "delta_ns": 24688.5,
+        "paired_ns": [
+          28665.5,
+          -28865.0,
+          558.0,
+          24688.5,
+          67097.5
+        ],
+        "same_sign": 4,
+        "resolved": false
+      },
+      "cap8": {
+        "tasks": 3,
+        "delta_ns": 25059.0,
+        "paired_ns": [
+          48978.0,
+          -67635.5,
+          25059.0,
+          51083.0,
+          -17704.0
+        ],
+        "same_sign": 3,
+        "resolved": false
+      }
+    },
+    "code": {
+      "cap1": {
+        "functions": [
+          "bitcast_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.bitcast_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "cap2": {
+        "functions": [
+          "bitcast_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.bitcast_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "cap4": {
+        "functions": [],
+        "objects": []
+      },
+      "cap8": {
+        "functions": [],
+        "objects": []
+      }
+    }
+  },
+  "resnet18-b1": {
+    "target": "bitcast_reduce_fusion",
+    "floor_ns": 39675.0,
+    "modes": {
+      "native": {
+        "tasks": 3,
+        "delta_ns": 0.0,
+        "paired_ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "same_sign": 0,
+        "resolved": false
+      },
+      "cap1": {
+        "tasks": 1,
+        "delta_ns": -20047.0,
+        "paired_ns": [
+          92876.0,
+          -58053.5,
+          80855.0,
+          -48908.0,
+          -20047.0
+        ],
+        "same_sign": 3,
+        "resolved": false
+      },
+      "cap2": {
+        "tasks": 2,
+        "delta_ns": -29664.0,
+        "paired_ns": [
+          118613.0,
+          -49534.0,
+          -110559.0,
+          -29664.0,
+          54586.0
+        ],
+        "same_sign": 3,
+        "resolved": false
+      },
+      "cap4": {
+        "tasks": 3,
+        "delta_ns": 19349.0,
+        "paired_ns": [
+          81741.5,
+          -127855.5,
+          19349.0,
+          16641.0,
+          106042.0
+        ],
+        "same_sign": 4,
+        "resolved": false
+      },
+      "cap8": {
+        "tasks": 3,
+        "delta_ns": -30738.5,
+        "paired_ns": [
+          114788.0,
+          -30738.5,
+          106194.0,
+          -136506.5,
+          -65358.0
+        ],
+        "same_sign": 3,
+        "resolved": false
+      }
+    },
+    "code": {
+      "cap1": {
+        "functions": [
+          "bitcast_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.bitcast_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "cap2": {
+        "functions": [
+          "bitcast_reduce_fusion"
+        ],
+        "objects": [
+          "obj-file.bitcast_reduce_fusion_kernel_module.o"
+        ]
+      },
+      "cap4": {
+        "functions": [],
+        "objects": []
+      },
+      "cap8": {
+        "functions": [],
+        "objects": []
+      }
+    }
+  }
+}

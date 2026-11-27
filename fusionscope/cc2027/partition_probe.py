@@ -92,7 +92,7 @@ def test_inputs(case, process):
     return seed, (primary, samples, gain, offset), (main, *auxiliary)
 
 
-def compile_mode(jax, function, inputs, mode, target=None, dump=None):
+def compile_mode(jax, function, inputs, mode, target=None, dump=None, *, cap=1):
     jax.clear_caches()
     options = {}
     if dump is not None:
@@ -103,7 +103,7 @@ def compile_mode(jax, function, inputs, mode, target=None, dump=None):
     start = perf_counter_ns()
     lowered = jax.jit(function).lower(*inputs)
     if mode == "target-off":
-        os.environ[OVERRIDE] = f"{target}:1"
+        os.environ[OVERRIDE] = f"{target}:{cap}"
     try:
         executable = lowered.compile(compiler_options=options)
     finally:
