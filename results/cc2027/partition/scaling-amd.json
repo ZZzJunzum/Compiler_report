@@ -1,0 +1,1469 @@
+{
+  "two": {
+    "moments-small-light": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 30.0,
+        "pass-off_minus_native": 5.0,
+        "pass-off_minus_target-off": -30.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          30.0,
+          35.0,
+          70.0,
+          0.0,
+          -5.0
+        ],
+        "pass-off_minus_native": [
+          35.0,
+          5.0,
+          5.0,
+          -35.0,
+          5.0
+        ],
+        "pass-off_minus_target-off": [
+          5.0,
+          -30.0,
+          -65.0,
+          -35.0,
+          10.0
+        ]
+      },
+      "floor_ns": 30.0,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": []
+      },
+      "collateral_resolved": false,
+      "direction_reversal": false
+    },
+    "moments-small-heavy": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 350.5,
+        "pass-off_minus_native": -8200.5,
+        "pass-off_minus_target-off": -11369.5
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          1830.0,
+          6430.5,
+          -25.0,
+          350.5,
+          25.5
+        ],
+        "pass-off_minus_native": [
+          -9539.5,
+          -8200.5,
+          3185.5,
+          34080.0,
+          -17355.0
+        ],
+        "pass-off_minus_target-off": [
+          -11369.5,
+          -14631.0,
+          3210.5,
+          33729.5,
+          -17380.5
+        ]
+      },
+      "floor_ns": 149.125,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "multiply_add_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": true
+    },
+    "moments-medium-light": {
+      "tasks": 2,
+      "deltas": {
+        "target-off_minus_native": -16515.0,
+        "pass-off_minus_native": -16569.5,
+        "pass-off_minus_target-off": -29.5
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          -16600.0,
+          -17600.0,
+          -16515.0,
+          -16365.0,
+          -1515.0
+        ],
+        "pass-off_minus_native": [
+          -16635.0,
+          -17590.0,
+          -16569.5,
+          -16360.0,
+          -1544.5
+        ],
+        "pass-off_minus_target-off": [
+          -35.0,
+          10.0,
+          -54.5,
+          5.0,
+          -29.5
+        ]
+      },
+      "floor_ns": 92.5,
+      "functions_changed": {
+        "target-off": [
+          "multiply_reduce_fusion"
+        ],
+        "pass-off": [
+          "multiply_reduce_fusion"
+        ]
+      },
+      "collateral_resolved": false,
+      "direction_reversal": false
+    },
+    "moments-medium-heavy": {
+      "tasks": 2,
+      "deltas": {
+        "target-off_minus_native": 13244.0,
+        "pass-off_minus_native": 44950.0,
+        "pass-off_minus_target-off": 31445.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          14365.5,
+          13244.0,
+          13505.0,
+          13110.0,
+          11234.5
+        ],
+        "pass-off_minus_native": [
+          27845.5,
+          43869.5,
+          44950.0,
+          47870.5,
+          46365.0
+        ],
+        "pass-off_minus_target-off": [
+          13480.0,
+          30625.5,
+          31445.0,
+          34760.5,
+          35130.5
+        ]
+      },
+      "floor_ns": 1053.0,
+      "functions_changed": {
+        "target-off": [
+          "multiply_reduce_fusion"
+        ],
+        "pass-off": [
+          "multiply_add_fusion",
+          "multiply_reduce_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "moments-large-light": {
+      "tasks": 2,
+      "deltas": {
+        "target-off_minus_native": 610006.5,
+        "pass-off_minus_native": 609571.5,
+        "pass-off_minus_target-off": 715.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          605646.0,
+          611302.0,
+          608422.5,
+          610006.5,
+          611231.5
+        ],
+        "pass-off_minus_native": [
+          609571.5,
+          610377.0,
+          609137.5,
+          608166.0,
+          612361.0
+        ],
+        "pass-off_minus_target-off": [
+          3925.5,
+          -925.0,
+          715.0,
+          -1840.5,
+          1129.5
+        ]
+      },
+      "floor_ns": 613.375,
+      "functions_changed": {
+        "target-off": [
+          "multiply_reduce_fusion"
+        ],
+        "pass-off": [
+          "multiply_reduce_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "moments-large-heavy": {
+      "tasks": 2,
+      "deltas": {
+        "target-off_minus_native": 623926.5,
+        "pass-off_minus_native": 665386.5,
+        "pass-off_minus_target-off": 40180.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          623766.5,
+          628497.5,
+          623926.5,
+          622587.0,
+          642046.5
+        ],
+        "pass-off_minus_native": [
+          663946.5,
+          664087.5,
+          665386.5,
+          668461.5,
+          666481.0
+        ],
+        "pass-off_minus_target-off": [
+          40180.0,
+          35590.0,
+          41460.0,
+          45874.5,
+          24434.5
+        ]
+      },
+      "floor_ns": 3067.625,
+      "functions_changed": {
+        "target-off": [
+          "multiply_reduce_fusion"
+        ],
+        "pass-off": [
+          "multiply_add_fusion",
+          "multiply_reduce_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "maxabs-small-light": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 75.0,
+        "pass-off_minus_native": 5.0,
+        "pass-off_minus_target-off": -40.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          -35.0,
+          10.0,
+          90.0,
+          75.0,
+          150.0
+        ],
+        "pass-off_minus_native": [
+          -95.0,
+          -10.0,
+          50.0,
+          5.0,
+          185.0
+        ],
+        "pass-off_minus_target-off": [
+          -60.0,
+          -20.0,
+          -40.0,
+          -70.0,
+          35.0
+        ]
+      },
+      "floor_ns": 58.75,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": []
+      },
+      "collateral_resolved": false,
+      "direction_reversal": false
+    },
+    "maxabs-small-heavy": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 3665.0,
+        "pass-off_minus_native": -2589.5,
+        "pass-off_minus_target-off": -4689.5
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          3665.0,
+          9010.5,
+          -16870.0,
+          5740.5,
+          2100.0
+        ],
+        "pass-off_minus_native": [
+          -9485.0,
+          -2460.0,
+          -13770.5,
+          1925.5,
+          -2589.5
+        ],
+        "pass-off_minus_target-off": [
+          -13150.0,
+          -11470.5,
+          3099.5,
+          -3815.0,
+          -4689.5
+        ]
+      },
+      "floor_ns": 7072.875,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "multiply_add_fusion"
+        ]
+      },
+      "collateral_resolved": false,
+      "direction_reversal": false
+    },
+    "maxabs-medium-light": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": -44.0,
+        "pass-off_minus_native": 119.5,
+        "pass-off_minus_target-off": 320.5
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          -164.5,
+          -690.0,
+          -20.5,
+          460.0,
+          -44.0
+        ],
+        "pass-off_minus_native": [
+          185.5,
+          -369.5,
+          479.5,
+          119.5,
+          -49.5
+        ],
+        "pass-off_minus_target-off": [
+          350.0,
+          320.5,
+          500.0,
+          -340.5,
+          -5.5
+        ]
+      },
+      "floor_ns": 205.5,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": []
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "maxabs-medium-heavy": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": -126.0,
+        "pass-off_minus_native": 29425.0,
+        "pass-off_minus_target-off": 29551.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          765.0,
+          -300.5,
+          -126.0,
+          1399.5,
+          -635.5
+        ],
+        "pass-off_minus_native": [
+          36870.0,
+          -16060.5,
+          29425.0,
+          -6040.0,
+          34204.5
+        ],
+        "pass-off_minus_target-off": [
+          36105.0,
+          -15760.0,
+          29551.0,
+          -7439.5,
+          34840.0
+        ]
+      },
+      "floor_ns": 610.0,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "multiply_add_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "maxabs-large-light": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 7015.0,
+        "pass-off_minus_native": 2929377.5,
+        "pass-off_minus_target-off": 2923013.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          7015.0,
+          8860.5,
+          -2530.5,
+          5994.0,
+          38360.5
+        ],
+        "pass-off_minus_native": [
+          2929377.5,
+          2934757.5,
+          2922272.0,
+          2929007.0,
+          2936942.5
+        ],
+        "pass-off_minus_target-off": [
+          2922362.5,
+          2925897.0,
+          2924802.5,
+          2923013.0,
+          2898582.0
+        ]
+      },
+      "floor_ns": 8561.25,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "add_abs_fusion",
+          "wrapped_reduce-window"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "maxabs-large-heavy": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 9059.5,
+        "pass-off_minus_native": 2992932.5,
+        "pass-off_minus_target-off": 2983468.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          9059.5,
+          17735.0,
+          -2099.5,
+          44.5,
+          47250.5
+        ],
+        "pass-off_minus_native": [
+          2992527.5,
+          3033612.5,
+          3003888.0,
+          2975847.0,
+          2992932.5
+        ],
+        "pass-off_minus_target-off": [
+          2983468.0,
+          3015877.5,
+          3005987.5,
+          2975802.5,
+          2945682.0
+        ]
+      },
+      "floor_ns": 3686.25,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "add_abs_fusion",
+          "multiply_add_fusion",
+          "wrapped_reduce-window"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    }
+  },
+  "four": {
+    "moments-small-light": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 5.0,
+        "pass-off_minus_native": 5.0,
+        "pass-off_minus_target-off": 10.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          5.0,
+          45.0,
+          15.0,
+          -15.0,
+          -25.0
+        ],
+        "pass-off_minus_native": [
+          -15.0,
+          55.0,
+          5.0,
+          25.0,
+          -5.0
+        ],
+        "pass-off_minus_target-off": [
+          -20.0,
+          10.0,
+          -10.0,
+          40.0,
+          20.0
+        ]
+      },
+      "floor_ns": 10.0,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": []
+      },
+      "collateral_resolved": false,
+      "direction_reversal": false
+    },
+    "moments-small-heavy": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 255.0,
+        "pass-off_minus_native": 51079.0,
+        "pass-off_minus_target-off": 50610.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          469.0,
+          575.0,
+          145.5,
+          255.0,
+          -30.0
+        ],
+        "pass-off_minus_native": [
+          51079.0,
+          53380.0,
+          49595.0,
+          52210.0,
+          50554.5
+        ],
+        "pass-off_minus_target-off": [
+          50610.0,
+          52805.0,
+          49449.5,
+          51955.0,
+          50584.5
+        ]
+      },
+      "floor_ns": 178.75,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "multiply_add_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "moments-medium-light": {
+      "tasks": 4,
+      "deltas": {
+        "target-off_minus_native": 11145.0,
+        "pass-off_minus_native": 11135.0,
+        "pass-off_minus_target-off": -9.5
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          11065.0,
+          11190.0,
+          11215.0,
+          11145.0,
+          10685.5
+        ],
+        "pass-off_minus_native": [
+          11055.5,
+          11135.0,
+          11140.5,
+          11140.5,
+          10680.0
+        ],
+        "pass-off_minus_target-off": [
+          -9.5,
+          -55.0,
+          -74.5,
+          -4.5,
+          -5.5
+        ]
+      },
+      "floor_ns": 47.5,
+      "functions_changed": {
+        "target-off": [
+          "multiply_reduce_fusion"
+        ],
+        "pass-off": [
+          "multiply_reduce_fusion"
+        ]
+      },
+      "collateral_resolved": false,
+      "direction_reversal": false
+    },
+    "moments-medium-heavy": {
+      "tasks": 4,
+      "deltas": {
+        "target-off_minus_native": 14595.5,
+        "pass-off_minus_native": 64225.0,
+        "pass-off_minus_target-off": 48360.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          14595.5,
+          16175.0,
+          13125.0,
+          14480.5,
+          14670.0
+        ],
+        "pass-off_minus_native": [
+          65251.0,
+          64225.0,
+          60590.5,
+          62840.5,
+          65435.0
+        ],
+        "pass-off_minus_target-off": [
+          50655.5,
+          48050.0,
+          47465.5,
+          48360.0,
+          50765.0
+        ]
+      },
+      "floor_ns": 302.5,
+      "functions_changed": {
+        "target-off": [
+          "multiply_reduce_fusion"
+        ],
+        "pass-off": [
+          "multiply_add_fusion",
+          "multiply_reduce_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "moments-large-light": {
+      "tasks": 4,
+      "deltas": {
+        "target-off_minus_native": 930137.5,
+        "pass-off_minus_native": 932097.0,
+        "pass-off_minus_target-off": 385.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          930137.5,
+          931547.0,
+          927352.5,
+          891597.0,
+          932147.0
+        ],
+        "pass-off_minus_native": [
+          932417.5,
+          932097.0,
+          927377.5,
+          891397.0,
+          932532.0
+        ],
+        "pass-off_minus_target-off": [
+          2280.0,
+          550.0,
+          25.0,
+          -200.0,
+          385.0
+        ]
+      },
+      "floor_ns": 2855.0,
+      "functions_changed": {
+        "target-off": [
+          "multiply_reduce_fusion"
+        ],
+        "pass-off": [
+          "multiply_reduce_fusion"
+        ]
+      },
+      "collateral_resolved": false,
+      "direction_reversal": false
+    },
+    "moments-large-heavy": {
+      "tasks": 4,
+      "deltas": {
+        "target-off_minus_native": 934108.0,
+        "pass-off_minus_native": 983152.0,
+        "pass-off_minus_target-off": 50029.5
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          934992.5,
+          939002.5,
+          934108.0,
+          926758.0,
+          932282.0
+        ],
+        "pass-off_minus_native": [
+          982187.5,
+          989032.0,
+          985813.0,
+          975572.5,
+          983152.0
+        ],
+        "pass-off_minus_target-off": [
+          47195.0,
+          50029.5,
+          51705.0,
+          48814.5,
+          50870.0
+        ]
+      },
+      "floor_ns": 2228.75,
+      "functions_changed": {
+        "target-off": [
+          "multiply_reduce_fusion"
+        ],
+        "pass-off": [
+          "multiply_add_fusion",
+          "multiply_reduce_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "maxabs-small-light": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 55.0,
+        "pass-off_minus_native": 35.0,
+        "pass-off_minus_target-off": -50.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          75.0,
+          95.0,
+          35.0,
+          5.0,
+          55.0
+        ],
+        "pass-off_minus_native": [
+          95.0,
+          45.0,
+          -20.0,
+          35.0,
+          -5.0
+        ],
+        "pass-off_minus_target-off": [
+          20.0,
+          -50.0,
+          -55.0,
+          30.0,
+          -60.0
+        ]
+      },
+      "floor_ns": 18.75,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": []
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "maxabs-small-heavy": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 30.5,
+        "pass-off_minus_native": 50985.0,
+        "pass-off_minus_target-off": 50965.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          290.0,
+          95.0,
+          30.5,
+          20.0,
+          -95.0
+        ],
+        "pass-off_minus_native": [
+          52720.0,
+          49480.0,
+          50540.0,
+          50985.0,
+          52631.0
+        ],
+        "pass-off_minus_target-off": [
+          52430.0,
+          49385.0,
+          50509.5,
+          50965.0,
+          52726.0
+        ]
+      },
+      "floor_ns": 164.5,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "multiply_add_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "maxabs-medium-light": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 234.5,
+        "pass-off_minus_native": -204.5,
+        "pass-off_minus_target-off": -170.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          234.5,
+          260.0,
+          1079.5,
+          -389.5,
+          -194.5
+        ],
+        "pass-off_minus_native": [
+          -204.5,
+          545.5,
+          110.5,
+          -384.5,
+          -364.5
+        ],
+        "pass-off_minus_target-off": [
+          -439.0,
+          285.5,
+          -969.0,
+          5.0,
+          -170.0
+        ]
+      },
+      "floor_ns": 224.875,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": []
+      },
+      "collateral_resolved": false,
+      "direction_reversal": false
+    },
+    "maxabs-medium-heavy": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": -445.5,
+        "pass-off_minus_native": 47821.0,
+        "pass-off_minus_target-off": 49051.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          314.0,
+          -684.5,
+          -1230.0,
+          665.0,
+          -445.5
+        ],
+        "pass-off_minus_native": [
+          37299.5,
+          49980.5,
+          47821.0,
+          45065.0,
+          49144.5
+        ],
+        "pass-off_minus_target-off": [
+          36985.5,
+          50665.0,
+          49051.0,
+          44400.0,
+          49590.0
+        ]
+      },
+      "floor_ns": 783.375,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "multiply_add_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "maxabs-large-light": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": -12120.5,
+        "pass-off_minus_native": 2677036.5,
+        "pass-off_minus_target-off": 2603936.5
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          -244440.5,
+          188836.0,
+          -23700.5,
+          -12120.5,
+          113740.0
+        ],
+        "pass-off_minus_native": [
+          2531261.5,
+          2677036.5,
+          2775791.0,
+          2418605.5,
+          2717676.5
+        ],
+        "pass-off_minus_target-off": [
+          2775702.0,
+          2488200.5,
+          2799491.5,
+          2430726.0,
+          2603936.5
+        ]
+      },
+      "floor_ns": 117474.125,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "add_abs_fusion",
+          "wrapped_reduce-window"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "maxabs-large-heavy": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 3284.5,
+        "pass-off_minus_native": 2975096.5,
+        "pass-off_minus_target-off": 2812636.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          -35110.0,
+          3284.5,
+          730.0,
+          4320.5,
+          162460.5
+        ],
+        "pass-off_minus_native": [
+          2728721.0,
+          2557660.0,
+          3008206.5,
+          3004907.5,
+          2975096.5
+        ],
+        "pass-off_minus_target-off": [
+          2763831.0,
+          2554375.5,
+          3007476.5,
+          3000587.0,
+          2812636.0
+        ]
+      },
+      "floor_ns": 2713.375,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "add_abs_fusion",
+          "multiply_add_fusion",
+          "wrapped_reduce-window"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    }
+  },
+  "eight": {
+    "moments-small-light": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 20.0,
+        "pass-off_minus_native": -25.0,
+        "pass-off_minus_target-off": -25.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          70.0,
+          10.0,
+          20.0,
+          -1175.0,
+          145.0
+        ],
+        "pass-off_minus_native": [
+          45.0,
+          -35.0,
+          -25.0,
+          -75.0,
+          275.0
+        ],
+        "pass-off_minus_target-off": [
+          -25.0,
+          -45.0,
+          -45.0,
+          1100.0,
+          130.0
+        ]
+      },
+      "floor_ns": 65.0,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": []
+      },
+      "collateral_resolved": false,
+      "direction_reversal": false
+    },
+    "moments-small-heavy": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": -95.5,
+        "pass-off_minus_native": 99915.0,
+        "pass-off_minus_target-off": 98405.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          -95.5,
+          1510.0,
+          -610.5,
+          -1475.0,
+          700.0
+        ],
+        "pass-off_minus_native": [
+          61640.0,
+          99915.0,
+          101030.0,
+          85900.0,
+          100580.0
+        ],
+        "pass-off_minus_target-off": [
+          61735.5,
+          98405.0,
+          101640.5,
+          87375.0,
+          99880.0
+        ]
+      },
+      "floor_ns": 580.125,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "multiply_add_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "moments-medium-light": {
+      "tasks": 8,
+      "deltas": {
+        "target-off_minus_native": 9940.0,
+        "pass-off_minus_native": 10165.5,
+        "pass-off_minus_target-off": 10.5
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          9715.0,
+          10820.0,
+          9250.5,
+          9940.0,
+          12964.5
+        ],
+        "pass-off_minus_native": [
+          9965.0,
+          10165.5,
+          8980.0,
+          10165.5,
+          12975.0
+        ],
+        "pass-off_minus_target-off": [
+          250.0,
+          -654.5,
+          -270.5,
+          225.5,
+          10.5
+        ]
+      },
+      "floor_ns": 337.5,
+      "functions_changed": {
+        "target-off": [
+          "multiply_reduce_fusion"
+        ],
+        "pass-off": [
+          "multiply_reduce_fusion"
+        ]
+      },
+      "collateral_resolved": false,
+      "direction_reversal": false
+    },
+    "moments-medium-heavy": {
+      "tasks": 8,
+      "deltas": {
+        "target-off_minus_native": 10664.5,
+        "pass-off_minus_native": 70440.0,
+        "pass-off_minus_target-off": 59415.5
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          16510.5,
+          7105.0,
+          10664.5,
+          21155.0,
+          10555.0
+        ],
+        "pass-off_minus_native": [
+          70440.0,
+          62860.5,
+          70339.5,
+          80570.5,
+          71270.0
+        ],
+        "pass-off_minus_target-off": [
+          53929.5,
+          55755.5,
+          59675.0,
+          59415.5,
+          60715.0
+        ]
+      },
+      "floor_ns": 3766.125,
+      "functions_changed": {
+        "target-off": [
+          "multiply_reduce_fusion"
+        ],
+        "pass-off": [
+          "multiply_add_fusion",
+          "multiply_reduce_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "moments-large-light": {
+      "tasks": 8,
+      "deltas": {
+        "target-off_minus_native": 924332.0,
+        "pass-off_minus_native": 923737.5,
+        "pass-off_minus_target-off": 410.5
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          836572.0,
+          924332.0,
+          938522.0,
+          923942.0,
+          947727.0
+        ],
+        "pass-off_minus_native": [
+          837781.5,
+          923506.5,
+          940317.5,
+          923737.5,
+          948137.5
+        ],
+        "pass-off_minus_target-off": [
+          1209.5,
+          -825.5,
+          1795.5,
+          -204.5,
+          410.5
+        ]
+      },
+      "floor_ns": 3161.25,
+      "functions_changed": {
+        "target-off": [
+          "multiply_reduce_fusion"
+        ],
+        "pass-off": [
+          "multiply_reduce_fusion"
+        ]
+      },
+      "collateral_resolved": false,
+      "direction_reversal": false
+    },
+    "moments-large-heavy": {
+      "tasks": 8,
+      "deltas": {
+        "target-off_minus_native": 946277.0,
+        "pass-off_minus_native": 1005117.0,
+        "pass-off_minus_target-off": 61980.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          938492.0,
+          946277.0,
+          941222.0,
+          956962.0,
+          949407.0
+        ],
+        "pass-off_minus_native": [
+          1005117.0,
+          1010702.0,
+          968507.0,
+          1018942.0,
+          996457.0
+        ],
+        "pass-off_minus_target-off": [
+          66625.0,
+          64425.0,
+          27285.0,
+          61980.0,
+          47050.0
+        ]
+      },
+      "floor_ns": 2548.75,
+      "functions_changed": {
+        "target-off": [
+          "multiply_reduce_fusion"
+        ],
+        "pass-off": [
+          "multiply_add_fusion",
+          "multiply_reduce_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "maxabs-small-light": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 80.0,
+        "pass-off_minus_native": 30.0,
+        "pass-off_minus_target-off": -45.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          80.0,
+          65.0,
+          95.0,
+          100.0,
+          -230.0
+        ],
+        "pass-off_minus_native": [
+          30.0,
+          20.0,
+          70.0,
+          0.0,
+          225.0
+        ],
+        "pass-off_minus_target-off": [
+          -50.0,
+          -45.0,
+          -25.0,
+          -100.0,
+          455.0
+        ]
+      },
+      "floor_ns": 103.0,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": []
+      },
+      "collateral_resolved": false,
+      "direction_reversal": false
+    },
+    "maxabs-small-heavy": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 295.0,
+        "pass-off_minus_native": 67645.5,
+        "pass-off_minus_target-off": 68495.5
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          -850.0,
+          295.0,
+          610.5,
+          169.5,
+          790.5
+        ],
+        "pass-off_minus_native": [
+          67645.5,
+          61840.0,
+          63940.5,
+          73904.0,
+          84895.0
+        ],
+        "pass-off_minus_target-off": [
+          68495.5,
+          61545.0,
+          63330.0,
+          73734.5,
+          84104.5
+        ]
+      },
+      "floor_ns": 745.0,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "multiply_add_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "maxabs-medium-light": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 125.5,
+        "pass-off_minus_native": 254.5,
+        "pass-off_minus_target-off": 129.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          340.0,
+          629.0,
+          125.5,
+          -154.5,
+          59.5
+        ],
+        "pass-off_minus_native": [
+          70.0,
+          404.0,
+          254.5,
+          30.5,
+          599.5
+        ],
+        "pass-off_minus_target-off": [
+          -270.0,
+          -225.0,
+          129.0,
+          185.0,
+          540.0
+        ]
+      },
+      "floor_ns": 141.25,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": []
+      },
+      "collateral_resolved": false,
+      "direction_reversal": false
+    },
+    "maxabs-medium-heavy": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 795.0,
+        "pass-off_minus_native": 51074.5,
+        "pass-off_minus_target-off": 48249.5
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          -210.0,
+          -634.5,
+          7615.0,
+          795.0,
+          2825.0
+        ],
+        "pass-off_minus_native": [
+          64860.0,
+          61945.0,
+          36715.5,
+          37355.0,
+          51074.5
+        ],
+        "pass-off_minus_target-off": [
+          65070.0,
+          62579.5,
+          29100.5,
+          36560.0,
+          48249.5
+        ]
+      },
+      "floor_ns": 935.0,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "multiply_add_fusion"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "maxabs-large-light": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 1790.5,
+        "pass-off_minus_native": 4035528.5,
+        "pass-off_minus_target-off": 3966774.0
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          1790.5,
+          179221.0,
+          47810.5,
+          -12590.0,
+          -12795.0
+        ],
+        "pass-off_minus_native": [
+          3756893.0,
+          4082724.0,
+          4035528.5,
+          3954184.0,
+          4040744.0
+        ],
+        "pass-off_minus_target-off": [
+          3755102.5,
+          3903503.0,
+          3987718.0,
+          3966774.0,
+          4053539.0
+        ]
+      },
+      "floor_ns": 83846.75,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "add_abs_fusion",
+          "wrapped_reduce-window"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    },
+    "maxabs-large-heavy": {
+      "tasks": 1,
+      "deltas": {
+        "target-off_minus_native": 4795.0,
+        "pass-off_minus_native": 4051788.5,
+        "pass-off_minus_target-off": 4055723.5
+      },
+      "paired_ns": {
+        "target-off_minus_native": [
+          -3935.0,
+          4795.0,
+          -70665.5,
+          10485.5,
+          23425.0
+        ],
+        "pass-off_minus_native": [
+          4051788.5,
+          4392629.5,
+          4143318.5,
+          3893168.0,
+          4050147.5
+        ],
+        "pass-off_minus_target-off": [
+          4055723.5,
+          4387834.5,
+          4213984.0,
+          3882682.5,
+          4026722.5
+        ]
+      },
+      "floor_ns": 25133.75,
+      "functions_changed": {
+        "target-off": [],
+        "pass-off": [
+          "add_abs_fusion",
+          "multiply_add_fusion",
+          "wrapped_reduce-window"
+        ]
+      },
+      "collateral_resolved": true,
+      "direction_reversal": false
+    }
+  }
+}

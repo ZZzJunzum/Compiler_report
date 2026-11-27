@@ -1,0 +1,1217 @@
+{
+  "coverage": {},
+  "requests": {
+    "bert-ffn-s64": {
+      "rankings": {
+        "target": [
+          "bitcast_reduce_fusion"
+        ],
+        "tasks": [
+          "multiply_bitcast_fusion.1",
+          "multiply_bitcast_fusion",
+          "copy_gather_fusion.1",
+          "add_add_fusion.3",
+          "bitcast_reduce_fusion"
+        ],
+        "output-bytes": [
+          "multiply_bitcast_fusion.1",
+          "multiply_bitcast_fusion",
+          "copy_gather_fusion.1",
+          "add_add_fusion.3",
+          "bitcast_reduce_fusion"
+        ]
+      },
+      "effects_ns": {
+        "native-repeat": [
+          -28160.0,
+          -21060.0,
+          -8149.0,
+          -8365.0,
+          19380.5
+        ],
+        "pass-off": [
+          188816.0,
+          49581.0,
+          22930.5,
+          6654.5,
+          124815.5
+        ],
+        "multiply_bitcast_fusion.1": [
+          121000.0,
+          52120.0,
+          17091.0,
+          19085.0,
+          119286.5
+        ],
+        "multiply_bitcast_fusion": [
+          21244.5,
+          -52365.0,
+          -11554.5,
+          -21225.0,
+          19025.5
+        ],
+        "copy_gather_fusion.1": [
+          61515.5,
+          17120.0,
+          22751.0,
+          6480.0,
+          8470.5
+        ],
+        "add_add_fusion.3": [
+          138015.0,
+          45140.5,
+          -10014.5,
+          8394.5,
+          32491.0
+        ],
+        "bitcast_reduce_fusion": [
+          31970.0,
+          -24884.5,
+          -8300.0,
+          -3875.5,
+          35640.5
+        ]
+      },
+      "median_effect_ns": {
+        "native-repeat": -8365.0,
+        "pass-off": 49581.0,
+        "multiply_bitcast_fusion.1": 52120.0,
+        "multiply_bitcast_fusion": -11554.5,
+        "copy_gather_fusion.1": 17120.0,
+        "add_add_fusion.3": 32491.0,
+        "bitcast_reduce_fusion": -3875.5
+      },
+      "floor_ns": 9359.0,
+      "audit": {
+        "native-repeat": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": []
+        },
+        "pass-off": {
+          "functions": [
+            "add_add_fusion.3",
+            "bitcast_reduce_fusion",
+            "copy_gather_fusion.1",
+            "multiply_bitcast_fusion.1"
+          ],
+          "objects": [
+            "obj-file.add_add_fusion.3_kernel_module.o",
+            "obj-file.bitcast_reduce_fusion_kernel_module.o",
+            "obj-file.copy_gather_fusion.1_kernel_module.o",
+            "obj-file.multiply_bitcast_fusion.1_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "multiply_bitcast_fusion.1": {
+          "functions": [
+            "multiply_bitcast_fusion.1"
+          ],
+          "objects": [
+            "obj-file.multiply_bitcast_fusion.1_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "multiply_bitcast_fusion": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "copy_gather_fusion.1": {
+          "functions": [
+            "copy_gather_fusion.1"
+          ],
+          "objects": [
+            "obj-file.copy_gather_fusion.1_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_add_fusion.3": {
+          "functions": [
+            "add_add_fusion.3"
+          ],
+          "objects": [
+            "obj-file.add_add_fusion.3_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "bitcast_reduce_fusion": {
+          "functions": [
+            "bitcast_reduce_fusion"
+          ],
+          "objects": [
+            "obj-file.bitcast_reduce_fusion_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        }
+      },
+      "budgets": {
+        "target": {
+          "1": {
+            "tested": [
+              "bitcast_reduce_fusion"
+            ],
+            "build_ns": 191432246,
+            "fraction_of_best": 0.0
+          },
+          "3": {
+            "tested": [
+              "bitcast_reduce_fusion"
+            ],
+            "build_ns": 191432246,
+            "fraction_of_best": 0.0
+          }
+        },
+        "tasks": {
+          "1": {
+            "tested": [
+              "multiply_bitcast_fusion.1"
+            ],
+            "build_ns": 174420016,
+            "fraction_of_best": 1.0
+          },
+          "3": {
+            "tested": [
+              "multiply_bitcast_fusion.1",
+              "multiply_bitcast_fusion",
+              "copy_gather_fusion.1"
+            ],
+            "build_ns": 529539027,
+            "fraction_of_best": 1.0
+          }
+        },
+        "output-bytes": {
+          "1": {
+            "tested": [
+              "multiply_bitcast_fusion.1"
+            ],
+            "build_ns": 174420016,
+            "fraction_of_best": 1.0
+          },
+          "3": {
+            "tested": [
+              "multiply_bitcast_fusion.1",
+              "multiply_bitcast_fusion",
+              "copy_gather_fusion.1"
+            ],
+            "build_ns": 529539027,
+            "fraction_of_best": 1.0
+          }
+        }
+      },
+      "resolved": {
+        "multiply_bitcast_fusion.1": 52120.0,
+        "copy_gather_fusion.1": 17120.0,
+        "add_add_fusion.3": 32491.0
+      },
+      "sweep_build_ns": 902168527
+    },
+    "bert-attention-s64": {
+      "rankings": {
+        "target": [
+          "bitcast_reduce_fusion"
+        ],
+        "tasks": [
+          "multiply_bitcast_fusion.1",
+          "multiply_bitcast_fusion",
+          "copy_gather_fusion.1",
+          "add_add_fusion.3",
+          "bitcast_reduce_fusion"
+        ],
+        "output-bytes": [
+          "multiply_bitcast_fusion.1",
+          "multiply_bitcast_fusion",
+          "copy_gather_fusion.1",
+          "add_add_fusion.3",
+          "bitcast_reduce_fusion"
+        ]
+      },
+      "effects_ns": {
+        "native-repeat": [
+          14160.0,
+          16314.5,
+          50185.0,
+          16490.0,
+          12850.0
+        ],
+        "pass-off": [
+          124405.0,
+          113950.0,
+          141200.0,
+          178765.5,
+          21450.0
+        ],
+        "multiply_bitcast_fusion.1": [
+          116330.0,
+          114595.0,
+          199565.0,
+          137950.5,
+          34355.5
+        ],
+        "multiply_bitcast_fusion": [
+          11445.0,
+          12590.0,
+          6380.0,
+          17260.0,
+          -70225.0
+        ],
+        "copy_gather_fusion.1": [
+          -1226.0,
+          4769.0,
+          38660.0,
+          2280.0,
+          38410.0
+        ],
+        "add_add_fusion.3": [
+          11919.0,
+          18890.0,
+          47165.0,
+          32230.0,
+          22935.0
+        ],
+        "bitcast_reduce_fusion": [
+          22739.0,
+          67854.5,
+          108050.5,
+          21989.5,
+          -153990.5
+        ]
+      },
+      "median_effect_ns": {
+        "native-repeat": 16314.5,
+        "pass-off": 124405.0,
+        "multiply_bitcast_fusion.1": 116330.0,
+        "multiply_bitcast_fusion": 11445.0,
+        "copy_gather_fusion.1": 4769.0,
+        "add_add_fusion.3": 22935.0,
+        "bitcast_reduce_fusion": 22739.0
+      },
+      "floor_ns": 8135.0,
+      "audit": {
+        "native-repeat": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": []
+        },
+        "pass-off": {
+          "functions": [
+            "add_add_fusion.3",
+            "bitcast_reduce_fusion",
+            "copy_gather_fusion.1",
+            "multiply_bitcast_fusion.1"
+          ],
+          "objects": [
+            "obj-file.add_add_fusion.3_kernel_module.o",
+            "obj-file.bitcast_reduce_fusion_kernel_module.o",
+            "obj-file.copy_gather_fusion.1_kernel_module.o",
+            "obj-file.multiply_bitcast_fusion.1_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "multiply_bitcast_fusion.1": {
+          "functions": [
+            "multiply_bitcast_fusion.1"
+          ],
+          "objects": [
+            "obj-file.multiply_bitcast_fusion.1_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "multiply_bitcast_fusion": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "copy_gather_fusion.1": {
+          "functions": [
+            "copy_gather_fusion.1"
+          ],
+          "objects": [
+            "obj-file.copy_gather_fusion.1_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_add_fusion.3": {
+          "functions": [
+            "add_add_fusion.3"
+          ],
+          "objects": [
+            "obj-file.add_add_fusion.3_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "bitcast_reduce_fusion": {
+          "functions": [
+            "bitcast_reduce_fusion"
+          ],
+          "objects": [
+            "obj-file.bitcast_reduce_fusion_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        }
+      },
+      "budgets": {
+        "target": {
+          "1": {
+            "tested": [
+              "bitcast_reduce_fusion"
+            ],
+            "build_ns": 174939753,
+            "fraction_of_best": 0.19546978423450528
+          },
+          "3": {
+            "tested": [
+              "bitcast_reduce_fusion"
+            ],
+            "build_ns": 174939753,
+            "fraction_of_best": 0.19546978423450528
+          }
+        },
+        "tasks": {
+          "1": {
+            "tested": [
+              "multiply_bitcast_fusion.1"
+            ],
+            "build_ns": 179008697,
+            "fraction_of_best": 1.0
+          },
+          "3": {
+            "tested": [
+              "multiply_bitcast_fusion.1",
+              "multiply_bitcast_fusion",
+              "copy_gather_fusion.1"
+            ],
+            "build_ns": 540989520,
+            "fraction_of_best": 1.0
+          }
+        },
+        "output-bytes": {
+          "1": {
+            "tested": [
+              "multiply_bitcast_fusion.1"
+            ],
+            "build_ns": 179008697,
+            "fraction_of_best": 1.0
+          },
+          "3": {
+            "tested": [
+              "multiply_bitcast_fusion.1",
+              "multiply_bitcast_fusion",
+              "copy_gather_fusion.1"
+            ],
+            "build_ns": 540989520,
+            "fraction_of_best": 1.0
+          }
+        }
+      },
+      "resolved": {
+        "multiply_bitcast_fusion.1": 116330.0,
+        "add_add_fusion.3": 22935.0,
+        "bitcast_reduce_fusion": 22739.0
+      },
+      "sweep_build_ns": 929223881
+    },
+    "squeezenet11-b4": {
+      "rankings": {
+        "target": [],
+        "tasks": [
+          "bitcast_reduce_fusion.1",
+          "bitcast_reduce_fusion",
+          "transpose_copy_fusion",
+          "transpose_copy_fusion.7",
+          "transpose_copy_fusion.4",
+          "transpose_copy_fusion.1",
+          "transpose_copy_fusion.10",
+          "broadcast_maximum_fusion.8",
+          "wrapped_reduce-window",
+          "broadcast_maximum_fusion.7",
+          "add_maximum_fusion.15",
+          "broadcast_maximum_fusion.6",
+          "add_maximum_fusion.14",
+          "add_maximum_fusion.12",
+          "add_maximum_fusion.13",
+          "wrapped_reduce-window.1",
+          "broadcast_maximum_fusion.5",
+          "add_maximum_fusion.11",
+          "broadcast_maximum_fusion.4",
+          "add_maximum_fusion.10",
+          "add_maximum_fusion.8",
+          "add_maximum_fusion.9",
+          "wrapped_reduce-window.2",
+          "add_maximum_fusion.7",
+          "broadcast_maximum_fusion.2",
+          "add_maximum_fusion.4",
+          "add_maximum_fusion.5",
+          "add_maximum_fusion.3",
+          "broadcast_maximum_fusion",
+          "add_maximum_fusion",
+          "add_maximum_fusion.1",
+          "broadcast_multiply_fusion"
+        ],
+        "output-bytes": [
+          "broadcast_maximum_fusion.8",
+          "wrapped_reduce-window",
+          "add_maximum_fusion.15",
+          "broadcast_maximum_fusion.6",
+          "add_maximum_fusion.12",
+          "add_maximum_fusion.13",
+          "transpose_copy_fusion",
+          "wrapped_reduce-window.1",
+          "add_maximum_fusion.11",
+          "broadcast_maximum_fusion.4",
+          "add_maximum_fusion.8",
+          "add_maximum_fusion.9",
+          "broadcast_maximum_fusion.7",
+          "add_maximum_fusion.14",
+          "wrapped_reduce-window.2",
+          "add_maximum_fusion.3",
+          "broadcast_maximum_fusion",
+          "add_maximum_fusion",
+          "add_maximum_fusion.1",
+          "transpose_copy_fusion.4",
+          "transpose_copy_fusion.1",
+          "add_maximum_fusion.7",
+          "broadcast_maximum_fusion.2",
+          "add_maximum_fusion.4",
+          "add_maximum_fusion.5",
+          "broadcast_maximum_fusion.5",
+          "add_maximum_fusion.10",
+          "transpose_copy_fusion.7",
+          "transpose_copy_fusion.10",
+          "broadcast_multiply_fusion",
+          "bitcast_reduce_fusion.1",
+          "bitcast_reduce_fusion"
+        ]
+      },
+      "effects_ns": {
+        "native-repeat": [
+          56795.0,
+          33794.0,
+          48575.0,
+          -11200.5,
+          91160.0
+        ],
+        "pass-off": [
+          8831136.0,
+          9032634.5,
+          8914968.5,
+          8892698.0,
+          10225049.5
+        ],
+        "bitcast_reduce_fusion.1": [
+          185266.0,
+          2018239.0,
+          107795.5,
+          77581.0,
+          262671.0
+        ],
+        "bitcast_reduce_fusion": [
+          188331.0,
+          40989.5,
+          34490.0,
+          4450.0,
+          900327.0
+        ],
+        "transpose_copy_fusion": [
+          183705.5,
+          140725.0,
+          276661.0,
+          159630.5,
+          623291.0
+        ],
+        "transpose_copy_fusion.7": [
+          -51205.5,
+          -59896.0,
+          -42130.0,
+          -217910.5,
+          505101.0
+        ],
+        "transpose_copy_fusion.4": [
+          -47259.5,
+          343620.5,
+          121985.5,
+          90649.5,
+          -128820.5
+        ],
+        "transpose_copy_fusion.1": [
+          70035.5,
+          26625.5,
+          3645.0,
+          -64095.0,
+          44335.0
+        ],
+        "transpose_copy_fusion.10": [
+          104170.5,
+          144759.0,
+          35815.0,
+          -12851.0,
+          215030.5
+        ],
+        "broadcast_maximum_fusion.8": [
+          47640.0,
+          223975.5,
+          223555.5,
+          165410.0,
+          -64880.0
+        ],
+        "wrapped_reduce-window": [
+          4677771.0,
+          5018976.0,
+          4773590.5,
+          4526518.0,
+          5340185.0
+        ],
+        "broadcast_maximum_fusion.7": [
+          117600.5,
+          152990.0,
+          -25585.0,
+          205725.0,
+          191920.5
+        ],
+        "add_maximum_fusion.15": [
+          227101.0,
+          385365.0,
+          120550.5,
+          17220.0,
+          1169217.0
+        ],
+        "broadcast_maximum_fusion.6": [
+          61325.5,
+          92629.5,
+          -49915.0,
+          -148845.0,
+          511426.5
+        ],
+        "add_maximum_fusion.14": [
+          180185.5,
+          112705.0,
+          94820.5,
+          -21915.5,
+          888132.0
+        ],
+        "add_maximum_fusion.12": [
+          139416.0,
+          -220691.0,
+          130241.0,
+          48595.0,
+          363161.5
+        ],
+        "add_maximum_fusion.13": [
+          -1409.5,
+          -73840.5,
+          88270.5,
+          87085.0,
+          943487.0
+        ],
+        "wrapped_reduce-window.1": [
+          2386006.5,
+          2311860.0,
+          2325675.5,
+          2269773.5,
+          2928710.5
+        ],
+        "broadcast_maximum_fusion.5": [
+          56760.0,
+          164965.0,
+          196786.0,
+          109944.5,
+          229815.5
+        ],
+        "add_maximum_fusion.11": [
+          46745.5,
+          -163515.5,
+          -11045.0,
+          77329.5,
+          467570.5
+        ],
+        "broadcast_maximum_fusion.4": [
+          33870.0,
+          4329.0,
+          42550.5,
+          -154715.5,
+          307660.5
+        ],
+        "add_maximum_fusion.10": [
+          45600.5,
+          -55110.0,
+          180935.5,
+          90915.0,
+          176710.0
+        ],
+        "add_maximum_fusion.8": [
+          74730.0,
+          579970.5,
+          71230.5,
+          -150450.5,
+          357861.0
+        ],
+        "add_maximum_fusion.9": [
+          131545.5,
+          55954.5,
+          32875.0,
+          -21460.0,
+          136480.0
+        ],
+        "wrapped_reduce-window.2": [
+          1108072.5,
+          1231392.0,
+          1141373.0,
+          1207437.5,
+          1597883.0
+        ],
+        "add_maximum_fusion.7": [
+          197425.5,
+          81569.0,
+          137761.0,
+          -32175.5,
+          136706.0
+        ],
+        "broadcast_maximum_fusion.2": [
+          -2829.5,
+          110189.5,
+          -103690.0,
+          -211411.0,
+          530666.5
+        ],
+        "add_maximum_fusion.4": [
+          12095.0,
+          108760.5,
+          217590.0,
+          -113505.0,
+          310556.0
+        ],
+        "add_maximum_fusion.5": [
+          -79725.0,
+          443256.0,
+          -22459.5,
+          -18740.5,
+          318335.0
+        ],
+        "add_maximum_fusion.3": [
+          2255.5,
+          -226596.0,
+          -10644.5,
+          58720.0,
+          967102.5
+        ],
+        "broadcast_maximum_fusion": [
+          117175.5,
+          170845.0,
+          168560.5,
+          -167925.0,
+          802592.0
+        ],
+        "add_maximum_fusion": [
+          118355.5,
+          30719.0,
+          155765.0,
+          -81921.0,
+          203525.0
+        ],
+        "add_maximum_fusion.1": [
+          -46885.0,
+          -50600.5,
+          -5415.0,
+          650.0,
+          1186262.5
+        ],
+        "broadcast_multiply_fusion": [
+          63855.0,
+          90260.0,
+          12255.5,
+          57630.0,
+          596787.0
+        ]
+      },
+      "median_effect_ns": {
+        "native-repeat": 48575.0,
+        "pass-off": 8914968.5,
+        "bitcast_reduce_fusion.1": 185266.0,
+        "bitcast_reduce_fusion": 40989.5,
+        "transpose_copy_fusion": 183705.5,
+        "transpose_copy_fusion.7": -51205.5,
+        "transpose_copy_fusion.4": 90649.5,
+        "transpose_copy_fusion.1": 26625.5,
+        "transpose_copy_fusion.10": 104170.5,
+        "broadcast_maximum_fusion.8": 165410.0,
+        "wrapped_reduce-window": 4773590.5,
+        "broadcast_maximum_fusion.7": 152990.0,
+        "add_maximum_fusion.15": 227101.0,
+        "broadcast_maximum_fusion.6": 61325.5,
+        "add_maximum_fusion.14": 112705.0,
+        "add_maximum_fusion.12": 130241.0,
+        "add_maximum_fusion.13": 87085.0,
+        "wrapped_reduce-window.1": 2325675.5,
+        "broadcast_maximum_fusion.5": 164965.0,
+        "add_maximum_fusion.11": 46745.5,
+        "broadcast_maximum_fusion.4": 33870.0,
+        "add_maximum_fusion.10": 90915.0,
+        "add_maximum_fusion.8": 74730.0,
+        "add_maximum_fusion.9": 55954.5,
+        "wrapped_reduce-window.2": 1207437.5,
+        "add_maximum_fusion.7": 136706.0,
+        "broadcast_maximum_fusion.2": -2829.5,
+        "add_maximum_fusion.4": 108760.5,
+        "add_maximum_fusion.5": -18740.5,
+        "add_maximum_fusion.3": 2255.5,
+        "broadcast_maximum_fusion": 168560.5,
+        "add_maximum_fusion": 118355.5,
+        "add_maximum_fusion.1": -5415.0,
+        "broadcast_multiply_fusion": 63855.0
+      },
+      "floor_ns": 108946.0,
+      "audit": {
+        "native-repeat": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": []
+        },
+        "pass-off": {
+          "functions": [
+            "add_maximum_fusion.11",
+            "add_maximum_fusion.15",
+            "add_maximum_fusion.3",
+            "add_maximum_fusion.7",
+            "bitcast_reduce_fusion",
+            "bitcast_reduce_fusion.1",
+            "broadcast_maximum_fusion",
+            "broadcast_maximum_fusion.4",
+            "broadcast_maximum_fusion.5",
+            "broadcast_maximum_fusion.7",
+            "broadcast_maximum_fusion.8",
+            "broadcast_multiply_fusion",
+            "concatenate.10_kernel",
+            "concatenate.11_kernel",
+            "concatenate.12_kernel",
+            "concatenate.13_kernel",
+            "concatenate.14_kernel",
+            "concatenate.15_kernel",
+            "concatenate.8_kernel",
+            "concatenate.9_kernel",
+            "transpose_copy_fusion",
+            "transpose_copy_fusion.4",
+            "transpose_copy_fusion.7",
+            "wrapped_reduce-window",
+            "wrapped_reduce-window.1",
+            "wrapped_reduce-window.2"
+          ],
+          "objects": [
+            "obj-file.add_maximum_fusion.11_kernel_module.o",
+            "obj-file.add_maximum_fusion.15_kernel_module.o",
+            "obj-file.add_maximum_fusion.3_kernel_module.o",
+            "obj-file.add_maximum_fusion.7_kernel_module.o",
+            "obj-file.bitcast_reduce_fusion.1_kernel_module.o",
+            "obj-file.bitcast_reduce_fusion_kernel_module.o",
+            "obj-file.broadcast_maximum_fusion.4_kernel_module.o",
+            "obj-file.broadcast_maximum_fusion.5_kernel_module.o",
+            "obj-file.broadcast_maximum_fusion.7_kernel_module.o",
+            "obj-file.broadcast_maximum_fusion.8_kernel_module.o",
+            "obj-file.broadcast_maximum_fusion_kernel_module.o",
+            "obj-file.broadcast_multiply_fusion_kernel_module.o",
+            "obj-file.concatenate.10_elemental_kernel_module.o",
+            "obj-file.concatenate.11_elemental_kernel_module.o",
+            "obj-file.concatenate.12_elemental_kernel_module.o",
+            "obj-file.concatenate.13_elemental_kernel_module.o",
+            "obj-file.concatenate.14_elemental_kernel_module.o",
+            "obj-file.concatenate.15_elemental_kernel_module.o",
+            "obj-file.concatenate.8_elemental_kernel_module.o",
+            "obj-file.concatenate.9_elemental_kernel_module.o",
+            "obj-file.transpose_copy_fusion.4_kernel_module.o",
+            "obj-file.transpose_copy_fusion.7_kernel_module.o",
+            "obj-file.transpose_copy_fusion_kernel_module.o",
+            "obj-file.wrapped_reduce-window.1_kernel_module.o",
+            "obj-file.wrapped_reduce-window.2_kernel_module.o",
+            "obj-file.wrapped_reduce-window_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "bitcast_reduce_fusion.1": {
+          "functions": [
+            "bitcast_reduce_fusion.1"
+          ],
+          "objects": [
+            "obj-file.bitcast_reduce_fusion.1_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "bitcast_reduce_fusion": {
+          "functions": [
+            "bitcast_reduce_fusion"
+          ],
+          "objects": [
+            "obj-file.bitcast_reduce_fusion_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "transpose_copy_fusion": {
+          "functions": [
+            "transpose_copy_fusion"
+          ],
+          "objects": [
+            "obj-file.transpose_copy_fusion_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "transpose_copy_fusion.7": {
+          "functions": [
+            "transpose_copy_fusion.7"
+          ],
+          "objects": [
+            "obj-file.transpose_copy_fusion.7_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "transpose_copy_fusion.4": {
+          "functions": [
+            "transpose_copy_fusion.4"
+          ],
+          "objects": [
+            "obj-file.transpose_copy_fusion.4_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "transpose_copy_fusion.1": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "transpose_copy_fusion.10": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "broadcast_maximum_fusion.8": {
+          "functions": [
+            "broadcast_maximum_fusion.8"
+          ],
+          "objects": [
+            "obj-file.broadcast_maximum_fusion.8_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "wrapped_reduce-window": {
+          "functions": [
+            "wrapped_reduce-window"
+          ],
+          "objects": [
+            "obj-file.wrapped_reduce-window_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "broadcast_maximum_fusion.7": {
+          "functions": [
+            "broadcast_maximum_fusion.7"
+          ],
+          "objects": [
+            "obj-file.broadcast_maximum_fusion.7_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion.15": {
+          "functions": [
+            "add_maximum_fusion.15"
+          ],
+          "objects": [
+            "obj-file.add_maximum_fusion.15_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "broadcast_maximum_fusion.6": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion.14": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion.12": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion.13": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "wrapped_reduce-window.1": {
+          "functions": [
+            "wrapped_reduce-window.1"
+          ],
+          "objects": [
+            "obj-file.wrapped_reduce-window.1_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "broadcast_maximum_fusion.5": {
+          "functions": [
+            "broadcast_maximum_fusion.5"
+          ],
+          "objects": [
+            "obj-file.broadcast_maximum_fusion.5_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion.11": {
+          "functions": [
+            "add_maximum_fusion.11"
+          ],
+          "objects": [
+            "obj-file.add_maximum_fusion.11_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "broadcast_maximum_fusion.4": {
+          "functions": [
+            "broadcast_maximum_fusion.4"
+          ],
+          "objects": [
+            "obj-file.broadcast_maximum_fusion.4_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion.10": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion.8": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion.9": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "wrapped_reduce-window.2": {
+          "functions": [
+            "wrapped_reduce-window.2"
+          ],
+          "objects": [
+            "obj-file.wrapped_reduce-window.2_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion.7": {
+          "functions": [
+            "add_maximum_fusion.7"
+          ],
+          "objects": [
+            "obj-file.add_maximum_fusion.7_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "broadcast_maximum_fusion.2": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion.4": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion.5": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion.3": {
+          "functions": [
+            "add_maximum_fusion.3"
+          ],
+          "objects": [
+            "obj-file.add_maximum_fusion.3_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "broadcast_maximum_fusion": {
+          "functions": [
+            "broadcast_maximum_fusion"
+          ],
+          "objects": [
+            "obj-file.broadcast_maximum_fusion_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "add_maximum_fusion.1": {
+          "functions": [],
+          "objects": [],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        },
+        "broadcast_multiply_fusion": {
+          "functions": [
+            "broadcast_multiply_fusion"
+          ],
+          "objects": [
+            "obj-file.broadcast_multiply_fusion_kernel_module.o"
+          ],
+          "buffer_reports": [
+            "cpu_after_optimizations-buffer-assignment.txt"
+          ]
+        }
+      },
+      "budgets": {
+        "target": {
+          "1": {
+            "tested": [],
+            "build_ns": 0,
+            "fraction_of_best": 0.0
+          },
+          "3": {
+            "tested": [],
+            "build_ns": 0,
+            "fraction_of_best": 0.0
+          }
+        },
+        "tasks": {
+          "1": {
+            "tested": [
+              "bitcast_reduce_fusion.1"
+            ],
+            "build_ns": 231336996,
+            "fraction_of_best": 0.03881061854803004
+          },
+          "3": {
+            "tested": [
+              "bitcast_reduce_fusion.1",
+              "bitcast_reduce_fusion",
+              "transpose_copy_fusion"
+            ],
+            "build_ns": 723248089,
+            "fraction_of_best": 0.03881061854803004
+          }
+        },
+        "output-bytes": {
+          "1": {
+            "tested": [
+              "broadcast_maximum_fusion.8"
+            ],
+            "build_ns": 221394867,
+            "fraction_of_best": 0.03465106611050948
+          },
+          "3": {
+            "tested": [
+              "broadcast_maximum_fusion.8",
+              "wrapped_reduce-window",
+              "add_maximum_fusion.15"
+            ],
+            "build_ns": 706434733,
+            "fraction_of_best": 1.0
+          }
+        }
+      },
+      "resolved": {
+        "bitcast_reduce_fusion.1": 185266.0,
+        "transpose_copy_fusion": 183705.5,
+        "broadcast_maximum_fusion.8": 165410.0,
+        "wrapped_reduce-window": 4773590.5,
+        "broadcast_maximum_fusion.7": 152990.0,
+        "add_maximum_fusion.15": 227101.0,
+        "wrapped_reduce-window.1": 2325675.5,
+        "broadcast_maximum_fusion.5": 164965.0,
+        "wrapped_reduce-window.2": 1207437.5,
+        "add_maximum_fusion.7": 136706.0,
+        "broadcast_maximum_fusion": 168560.5
+      },
+      "sweep_build_ns": 7910976945
+    }
+  }
+}

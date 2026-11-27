@@ -231,9 +231,9 @@ def run(args):
     (args.out / "run.json").write_text(json.dumps(record, indent=2, allow_nan=False) + "\n")
 
 
-def summarize(root, processes):
+def summarize(root, processes, affinities=("one", "four")):
     summary = {}
-    for affinity in ("one", "four"):
+    for affinity in affinities:
         summary[affinity] = {}
         for case in CASES:
             folder = root / affinity / case

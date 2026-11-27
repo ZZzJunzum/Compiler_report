@@ -22,7 +22,7 @@
 
 ## CC 2027 编译器调度归因
 
-[CC 匿名稿](output/pdf/FusionScope-CC2027.pdf) · [实验记录与复算](docs/experiments/cc2027-partition-probe.md)
+[CC 匿名稿](output/pdf/FusionScope-CC2027.pdf) · [实验记录与复算](docs/experiments/cc2027-partition-probe.md) · [Benchmark 扩展实验](docs/experiments/cc2027-benchmark-expansion.md)
 
 ## ISPASS 2027 扩展研究
 

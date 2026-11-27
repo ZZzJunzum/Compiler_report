@@ -19,6 +19,7 @@ from fusionscope.ispass2027.compiler_audit import artifact_sets, changes, functi
 
 
 REQUESTS = ("bert-attention-s128", "resnet18-b1", "squeezenet11", "mobilenetv2")
+TRANSFER_REQUESTS = ("bert-ffn-s64", "bert-attention-s64", "squeezenet11-b4", "mobilenetv2-b4")
 CONTROLS = ("one", "squares", "shared", "two", "pointwise", "main-only")
 PROCESSES, WARMUP, ROUNDS = 5, 10, 36
 
@@ -34,13 +35,15 @@ def request(case, assets):
     import numpy as np
     from fusionscope.ispass2027.telemetry import fixture, program
 
-    path = assets / "telemetry" / f"{case}.npz"
+    model = case.removesuffix("-b4")
+    indices = slice(1, 5) if case.endswith("-b4") else slice(0, 1)
+    path = assets / "telemetry" / f"{model}.npz"
     images, reference, params, metadata = fixture(path)
-    inputs = (jax.device_put(images[:1]), params)
-    main, sites = jax.device_get(jax.jit(program(case, "diagnostic"))(*inputs))
-    np.testing.assert_allclose(main, reference[:1], atol=3e-4, rtol=3e-4)
+    inputs = (jax.device_put(images[indices]), params)
+    main, sites = jax.device_get(jax.jit(program(model, "diagnostic"))(*inputs))
+    np.testing.assert_allclose(main, reference[indices], atol=3e-4, rtol=3e-4)
     counts = [np.count_nonzero(site > 0, axis=-1).reshape(-1) for site in sites]
-    return {"file": path.name, "sha256": metadata["fixture_sha256"]}, inputs, program(case, "J"), (main, *counts)
+    return {"file": path.name, "sha256": metadata["fixture_sha256"]}, inputs, program(model, "J"), (main, *counts)
 
 
 def covering_program(mode):
@@ -209,14 +212,16 @@ def run(case, assets, out, process, capture):
     save(out / "run.json", record)
 
 
-def summarize(root):
-    coverage = coverage_report(root / "coverage")
-    if coverage != json.loads((root / "coverage/coverage.json").read_text()):
-        raise ValueError("Coverage differs from archived HLO")
-    if any(v for k, v in coverage.items() if k.startswith(("shared-", "pointwise-", "main-only-"))):
-        raise ValueError("A negative control produced an eligible candidate")
+def summarize(root, transfer=False, cases=None):
+    coverage = {}
+    if not transfer:
+        coverage = coverage_report(root / "coverage")
+        if coverage != json.loads((root / "coverage/coverage.json").read_text()):
+            raise ValueError("Coverage differs from archived HLO")
+        if any(v for k, v in coverage.items() if k.startswith(("shared-", "pointwise-", "main-only-"))):
+            raise ValueError("A negative control produced an eligible candidate")
     output = {"coverage": coverage, "requests": {}}
-    for case in REQUESTS:
+    for case in cases or (TRANSFER_REQUESTS if transfer else REQUESTS):
         capture = root / "audit" / case
         recorded = json.loads((capture / "run.json").read_text())
         ranked = rankings((capture / "native.hlo").read_text())
@@ -267,14 +272,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--assets", type=Path)
-    parser.add_argument("--case", choices=REQUESTS)
+    parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS))
     parser.add_argument("--process", type=int, choices=range(PROCESSES), default=0)
     parser.add_argument("--audit", action="store_true")
     parser.add_argument("--coverage", action="store_true")
+    parser.add_argument("--transfer", action="store_true")
+    parser.add_argument("--only", action="append", choices=TRANSFER_REQUESTS)
     args = parser.parse_args()
+    if args.only and (not args.transfer or args.case or args.coverage):
+        parser.error("--only selects complete transfer cases for offline replay")
     if args.coverage:
         coverage(args.assets, args.out)
     elif args.case:
         run(args.case, args.assets, args.out, args.process, args.audit)
     else:
-        print(json.dumps(summarize(args.out), indent=2, allow_nan=False))
+        print(json.dumps(summarize(args.out, transfer=args.transfer, cases=args.only), indent=2, allow_nan=False))
