@@ -11,6 +11,7 @@ from itertools import combinations
 from statistics import median
 from time import perf_counter_ns
 
+from fusionscope.cc2027.efficientnet_request import CASE as EFFICIENTNET_CASE
 from fusionscope.cc2027.partition_probe import (
     ALIASES, compile_mode, model_request, partition_count, reduction_candidates, structure,
 )
@@ -22,7 +23,7 @@ from fusionscope.ispass2027.compiler_audit import artifact_sets, changes, functi
 REQUESTS = ("bert-attention-s128", "resnet18-b1", "squeezenet11", "mobilenetv2")
 TRANSFER_REQUESTS = ("bert-ffn-s64", "bert-attention-s64", "squeezenet11-b4", "mobilenetv2-b4")
 SCREEN_REQUESTS = ("bert-ffn-s128", "squeezenet11-b2", "mobilenetv2-logits", "regnetx-400mf-logits")
-REPLICATION_REQUESTS = ("squeezenet11-logits", "shufflenetv2-x05-logits")
+REPLICATION_REQUESTS = ("squeezenet11-logits", "shufflenetv2-x05-logits", EFFICIENTNET_CASE)
 CONTROLS = ("one", "squares", "shared", "two", "pointwise", "main-only")
 PROCESSES, WARMUP, ROUNDS = 5, 10, 36
 
@@ -32,6 +33,10 @@ def save(path, record):
 
 
 def request(case, assets):
+    if case == EFFICIENTNET_CASE:
+        from fusionscope.cc2027.efficientnet_request import request as efficientnet
+
+        return efficientnet(assets)
     if case.removesuffix("-logits") in VISION_REQUESTS:
         from fusionscope.cc2027.vision_requests import request as vision_request
 
