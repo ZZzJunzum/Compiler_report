@@ -22,6 +22,7 @@ from fusionscope.ispass2027.compiler_audit import artifact_sets, changes, functi
 REQUESTS = ("bert-attention-s128", "resnet18-b1", "squeezenet11", "mobilenetv2")
 TRANSFER_REQUESTS = ("bert-ffn-s64", "bert-attention-s64", "squeezenet11-b4", "mobilenetv2-b4")
 SCREEN_REQUESTS = ("bert-ffn-s128", "squeezenet11-b2", "mobilenetv2-logits", "regnetx-400mf-logits")
+REPLICATION_REQUESTS = ("squeezenet11-logits", "shufflenetv2-x05-logits")
 CONTROLS = ("one", "squares", "shared", "two", "pointwise", "main-only")
 PROCESSES, WARMUP, ROUNDS = 5, 10, 36
 
@@ -311,12 +312,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--assets", type=Path)
-    parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS))
+    parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS, *REPLICATION_REQUESTS))
     parser.add_argument("--process", type=int, choices=range(PROCESSES), default=0)
     parser.add_argument("--audit", action="store_true")
     parser.add_argument("--coverage", action="store_true")
     parser.add_argument("--transfer", action="store_true")
-    parser.add_argument("--only", action="append", choices=(*TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS))
+    parser.add_argument("--only", action="append", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS, *REPLICATION_REQUESTS))
     parser.add_argument("--candidate", action="append", help="Measure only these fusions in a follow-up")
     args = parser.parse_args()
     if args.candidate and not args.case:
