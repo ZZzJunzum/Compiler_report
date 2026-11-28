@@ -22,6 +22,30 @@
         "native-profile": 494283.0,
         "differential": 494283.0
       }
+    },
+    "mobilenetv2-logits": {
+      "proposed": {
+        "native-profile": [
+          "transpose_copy_fusion",
+          "transpose_copy_fusion.1",
+          "transpose_copy_fusion.2"
+        ],
+        "differential": [
+          "transpose_copy_fusion",
+          "broadcast_clamp_fusion.9"
+        ]
+      },
+      "floor_ns": 286610.0,
+      "effects_ns": {
+        "transpose_copy_fusion": 1318164.0,
+        "transpose_copy_fusion.1": 52851.5,
+        "transpose_copy_fusion.2": -62201.5,
+        "broadcast_clamp_fusion.9": 173340.0
+      },
+      "best_resolved_ns": {
+        "native-profile": 1318164.0,
+        "differential": 1318164.0
+      }
     }
   },
   "intel": {

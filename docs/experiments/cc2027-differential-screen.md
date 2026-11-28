@@ -10,16 +10,25 @@ The fresh panel runs BERT-Tiny with 128 tokens and feed-forward counts, SqueezeN
 
 After freezing the comparison, test whether the workflow produces usable recommendations without any scoped sweep as input. Run a new profile pair on both hosts for BERT-Tiny FFN 128 and MobileNetV2 logits, representing the auxiliary and standard inference interfaces. Generate and save the three-build prefixes first. Time only the union of the two proposed prefixes and the standard controls in five fresh processes. Compare resolved scoped effects within this measured union and note any shared recommendation. The confirmation uses a different four-core mask on each host.
 
-## Verified results on November 28
+## Complete two-host results, November 28, 2026
 
-The six fully downloaded fresh cohorts contain 213 candidate/host pairs: BERT FFN 128 and SqueezeNet batch two on AMD and Intel, plus MobileNetV2 logits and RegNetX logits on Intel. The missing AMD logits cohorts and the AMD MobileNetV2 confirmation remain outside the reported denominator pending SSH reauthentication. The fixed availability manifest records exactly what can be replayed. This availability rule is based on complete evidence retrieval, not measured latency.
+The first retrieval covered six fresh cohorts and three confirmations. That snapshot reported 81.3% versus 66.7% mean recovery at three builds. The recovered AMD evidence completes the originally specified panel. No workloads or thresholds changed. The manifest now contains eight fresh cohorts (300 candidate/host pairs) and four confirmations.
 
-With three comparison builds, native profiling recovers a mean 66.7% of the strongest resolved effect, and differential profiling recovers 81.3%. Both find the largest effect in four of six cohorts. Differential profiling recovers 88.0% in Intel RegNetX logits, where the first three native-profile candidates contain no resolved effect. Both methods miss the Intel MobileNetV2 logits winner in the original full sweep. Median cumulative build plus capture/export cost is 1.03 s for native profiling and 1.46 s for differential profiling. These costs exclude warm-up, repeated timing, audit dump generation and Python-side analysis. The differential method consumes one whole-pass build and two scoped builds, whereas native profiling consumes three scoped builds.
+| Three-build ordering | Mean recovery | Exact hits | Median measured cost |
+| --- | ---: | ---: | ---: |
+| Task count | 50.4% | 1/8 | 0.92 s |
+| Output bytes | 56.2% | 3/8 | 0.93 s |
+| Native profile | 62.5% | 5/8 | 1.43 s |
+| Differential profile | 86.0% | 6/8 | 1.83 s |
 
-On the 12 earlier request-shape and vision architecture cohorts, mean recovery increases from 68.7% to 90.6%, with exact first-sweep winners in eight versus ten cohorts. These are retrospective results and include noisy MobileNetV2 first sweeps whose winners did not replicate. They do not establish a stable winner for those requests.
+Differential profiling improves the two RegNetX logits cohorts and ties the other six. It recovers 100% on AMD and 88.0% on Intel, where both native prefixes find no resolved cap. Both methods miss the Intel MobileNetV2 logits winner. At two builds, differential and native recovery are 61.0% and 62.5%. At five they are 86.0% and 75.0%. Median measured costs include builds and capture/export. The whole-pass toggle consumes one comparison build. Execution for repeated timing, audit dump generation and analysis are excluded.
 
-The optimized-function filter removes unchanged-code trials without discarding any resolved candidate in the verified fresh and retrospective panels. At budget three it removes two such caps in the fresh panel and five in the retrospective panel, leaving recovery unchanged. It depends on the whole-pass LLVM audit and is not a claim that all unmodified LLVM is dynamically unaffected by a runtime change.
+On the 12 earlier request-shape and vision architecture cohorts, mean recovery is 68.7% for native and 90.6% for differential profiling, with exact first-sweep winners in eight and ten cohorts. These retrospective cohorts include noisy MobileNetV2 batch-four winners that do not replicate.
 
-The independent recommendations use only new native and global-toggle profiles. In BERT FFN 128, both methods include the same resolved window reduction on both hosts, costing 0.494 ms on AMD and 0.629 ms on Intel. Intel MobileNetV2 logits produces a different differential recommendation, broadcast_clamp_fusion.9, which resolves at 2.447 ms against a 1.499 ms alias floor. None of the native-profile recommendations resolves in that cohort. These confirmations measure the union of proposed candidates, not every eligible fusion, so they cannot identify an exhaustive best candidate.
+The optimized-function filter excludes no resolved candidate in the verified fresh and retrospective panels. At three builds it avoids two code-identical caps in the fresh panel and five in the retrospective panel without changing recovery. The filter uses the whole-pass LLVM audit. Its reported cost excludes that audit.
+
+Both independent BERT profiles recommend the window reduction on AMD (0.494 ms) and Intel (0.629 ms). On AMD MobileNetV2 logits, both recommend the transpose (1.318 ms, floor 0.287 ms). On Intel MobileNetV2 logits, only the differential prefix resolves a contrast, `broadcast_clamp_fusion.9` (2.447 ms, floor 1.499 ms). These results describe the measured union of the prefixes. The full sweep is a separate experiment.
+
+Fresh, retrospective, and confirmation reports matched byte for byte on replay from separately extracted archives. The CC supplement records the workload inventory, timing rules, detailed tables and replay commands.
 
 [Fresh](../../results/cc2027/partition/screen-fresh.json) · [Retrospective](../../results/cc2027/partition/screen-retrospective.json) · [Confirmation](../../results/cc2027/partition/screen-confirmation.json) · [Availability](../../results/cc2027/partition/screen-availability.json)

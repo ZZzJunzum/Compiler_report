@@ -90,4 +90,7 @@ if __name__ == "__main__":
     parser.add_argument("table", choices=("scaling", "transfer", "task-curve"))
     args = parser.parse_args()
     tables = {"scaling": scaling, "transfer": transfer, "task-curve": task_curve}
-    print("\n".join(tables[args.table]()))
+    rows = list(tables[args.table]())
+    if args.table in ("transfer", "task-curve"):
+        rows.append(r"\bottomrule")
+    print("\n".join(rows))

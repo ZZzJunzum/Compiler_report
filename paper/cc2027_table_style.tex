@@ -1,0 +1,8 @@
+% Shared CC table styling, adapted from the supplied paper-figure-style guide.
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor,colortbl}
+\definecolor{CCOurs}{HTML}{FBF3DC}
+\definecolor{CCSecond}{HTML}{3B6FB6}
+\newcommand{\CCHighlight}{\rowcolor{CCOurs}}
+\newcommand{\CCSecondValue}[1]{\textcolor{CCSecond}{#1}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}

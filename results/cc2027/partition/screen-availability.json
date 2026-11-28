@@ -2,7 +2,9 @@
   "fresh": {
     "amd": [
       "bert-ffn-s128",
-      "squeezenet11-b2"
+      "squeezenet11-b2",
+      "mobilenetv2-logits",
+      "regnetx-400mf-logits"
     ],
     "intel": [
       "bert-ffn-s128",
@@ -13,7 +15,8 @@
   },
   "confirmation": {
     "amd": [
-      "bert-ffn-s128"
+      "bert-ffn-s128",
+      "mobilenetv2-logits"
     ],
     "intel": [
       "bert-ffn-s128",
