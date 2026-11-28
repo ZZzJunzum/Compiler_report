@@ -12,8 +12,8 @@ and explain its implication. Detailed matrices and protocols appear in
 numbered appendix sections with explicit references from the main text.
 
 The current main text contains two labeled figure placeholders: teaser and
-benchmark construction. The task-cap plot remains in the main text; the
-cost/recovery plot is in the appendix. Public effects, coverage and all-budget
+benchmark construction. The task-cap and cost/recovery plots are in the appendix; the main text
+retains their quantitative tables. Public effects, coverage and all-budget
 results come from the replayed NPBench archives, through cc2027_public_rows.py.
 Full diagnostic phase timings move to the appendix to avoid duplicating the
 main full-workflow summary and accumulating floats after the conclusion.
@@ -51,3 +51,14 @@ sweeps with 71 scoped candidates, plus four Intel M sweeps with 17 candidates.
 The timing processes total 160. These are measurements of the public workloads,
 not 160 workloads. The complete Intel census spans 53 algorithms/presets at S;
 its four M configurations add sizes rather than algorithms.
+
+- CC-PART-20: a fixed 20-input Intel transfer panel (10 natural/dimmed pairs)
+  adds 15 fresh processes. Both ShuffleNet interfaces pass on all variants;
+  EfficientNet only resolves gains on five. The lifetime table reports a
+  same-source rebuild control and is explicitly component accounting.
+
+Latest rendered draft: ten main-text pages, one references page and nine
+appendix pages. The two main figure placeholders remain explicit. The task
+curve is now in the appendix beside its complete protocol. All 60 distinct
+input/interface results fit in one paired-input appendix table, with full
+raw timing, native latency and rebuild controls in the replay archive.

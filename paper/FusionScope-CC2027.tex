@@ -20,7 +20,7 @@
 \begin{document}
 \raggedbottom
 \begin{abstract}
-A global compiler-pass toggle changes several scheduling decisions at once. Its timing contrast cannot identify which fusion caused a request-level slowdown. We present a scoped XLA CPU diagnostic that caps one fusion's native task assignment, checks generated code, and measures the request. Controlled experiments cover 120 workload, host, and affinity conditions; the model suite contains 19 complete configurations across seven architectures. For large MaxAbs, the nominal target is already serial: an upstream window reduction accounts for most of the global slowdown. Differential profiling prioritizes local caps under a compilation budget. In eight prespecified host/request cohorts, three-build recovery averages 86.0\% versus 62.5\% for native profiling; later architectures expose ties. A diagnosed ShuffleNetV2 transpose yields a source change with 20.6--22.0\% request savings across two interfaces and both CPUs. The same change does not resolve a gain for EfficientNet. A 53-workload public NPBench census and 28 audited S-preset host/workload sweeps expose coverage and stability limits without adding a differential-ranking win. The evidence distinguishes locating assignment-sensitive work from validating a deployable improvement.
+A global compiler-pass toggle changes several scheduling decisions at once. Its timing contrast cannot identify which fusion caused a request-level slowdown. We present a scoped XLA CPU diagnostic that caps one fusion's native task assignment, checks generated code, and measures the request. Controlled experiments cover 120 workload, host, and affinity conditions; the model suite contains 19 complete configurations across seven architectures. For large MaxAbs, the nominal target is already serial: an upstream window reduction accounts for most of the global slowdown. Differential profiling prioritizes local caps under a compilation budget. In eight prespecified host/request cohorts, three-build recovery averages 86.0\% versus 62.5\% for native profiling; later architectures expose ties. A diagnosed ShuffleNetV2 transpose yields a source change with 20.6--22.0\% request savings across two interfaces and both CPUs. On 20 held-out input variants, both ShuffleNet interfaces retain resolved gains; EfficientNet resolves only five. A 53-workload public NPBench census and 28 audited S-preset host/workload sweeps expose coverage and stability limits without adding a differential-ranking win. The evidence distinguishes locating assignment-sensitive work from validating a deployable improvement.
 \end{abstract}
 
 \begin{teaserfigure}
@@ -201,11 +201,7 @@ Target & Native tasks & Cap 1 & Cap 2 & Cap 4\\
 \end{tabularx}
 \end{table*}
 
-\begin{figure}[t]
-\includegraphics[width=\linewidth]{paper/cc_figures/maxabs-task-curve.pdf}
-\caption{MaxAbs request slowdown relative to three native tasks on eight allowed cores. Points are medians over five processes; whiskers span all five paired differences. The plot shows the measured non-linear penalty from limiting the window reduction.}
-\label{fig:taskcurve}
-\end{figure}
+
 
 \subsection{Code scope is stronger evidence than timing alone}
 \textbf{The audit localizes changes that timing controls cannot.}
@@ -512,6 +508,27 @@ EfficientNet also loses its classifier transpose, but savings of \(+0.416/-0.595
 \textbf{Packing overhead needs repeated use.}
 ShuffleNet packing costs 4.00/9.02 ms with counts and 4.56/8.08 ms for logits-only; median savings amortize packing alone in five or six calls. Compilation is a separate cost. The earlier shape-based cap policy also misses its five-percent gate on both hosts (Appendix~\ref{app:deployment}), separating useful diagnosis from universal optimization.
 
+\textbf{ShuffleNet's benefit transfers across held-out input values.}
+An Intel follow-up uses ten natural images, one non-calibration image per class, and their ten dimmed partners. Both output interfaces resolve gains on all 20 inputs (Table~\ref{tab:input-transfer}). Median savings are 1.750/1.729 ms for natural/dimmed counts requests and 1.819/1.800 ms for logits-only requests. All logits pass their independent source references and count maps match exactly. This extends the source-change evidence beyond one image while retaining one model, input shape and processor.
+
+\begin{table}[!htbp]
+\caption{Intel rewrite transfer across ten natural images and their dimmed partners. Each input uses five process-paired medians; all 20 inputs share compiled executables within a process. Gain/loss counts require the effect to exceed its alias floor with at least four agreeing processes. The two strata are paired views of ten identities, not 20 independent scenes. Savings are ms; per-input floors and controls appear in Appendix~\ref{app:input-transfer}.}
+\label{tab:input-transfer}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}Xlrrrr@{}}
+\toprule
+Request & Inputs & Gain & Loss & Median & Range\\
+\midrule
+\input{paper/cc2027_input_summary.tex}
+\end{tabularx}
+\end{table}
+
+\textbf{The same input expansion does not establish uniform EfficientNet savings.}
+Only two natural and three dimmed EfficientNet inputs pass the gain criterion, although all 20 lose the classifier transpose and pass output validation. Fifteen remain unresolved and none resolves a regression. Combined with the original two-host negative result, this limits the rewrite claim to validated requests rather than the presence of a transpose.
+
+\textbf{Short-lifetime accounting cannot remove compilation variation.}
+For one request, accounting predicts 19.77 ms savings for ShuffleNet logits, but independently rebuilding the same native program predicts 37.19 ms (Table~\ref{tab:input-lifetimes}). At 1,000 requests, the rewrite estimate grows to 1.800 s against a 32.77 ms rebuild control. Measured warm execution supports amortized savings; this component accounting does not establish a cold-start speedup.
+
 \section{Limitations and Related Work}
 Timing noise can exceed a small assignment effect. Aliases characterize local variation, not all shared-host interference. We test interventions on one patched release and cap only at or below the native proposal. The contract covers entry fusions, not library-internal schedules or loop-body fusions. Native compiler variability can invalidate a contrast, as GoFast demonstrates. A source rewrite can change additional code and requires independent timing.
 
@@ -520,7 +537,7 @@ AutoNumerics-Zero reports XLA CPU dispatcher overhead~\cite{autonumericszero}; T
 \section{Conclusion}
 Scoped assignment distinguishes a suspect fusion from a global pass contrast. Two-CPU evidence supports local diagnosis and a validated source improvement, while ties, unresolved effects and failed transfer define the measured limits of differential ranking and optimization.
 
-\section*{Artifact}
+\paragraph{Artifact.}
 Anonymous archives contain HLO, code artifacts, timing samples, profiles and replay commands. The appendix gives complete configurations and detailed outcomes, including negative cases.
 
 \section*{AI Use}
@@ -569,6 +586,7 @@ Full candidate sweeps and confirmation & 4 & 5 & 10 & 36\\
 Partial task caps & 8 & 5 & 10 & 48\\
 Two-fusion interaction & 4 & 9 & 12 & 48\\
 Classifier-layout changes & 4 & 5 & 10 & 36\\
+Multi-input classifier rewrite & 4 & 5 & 5 per input & 24 per input\\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -602,6 +620,12 @@ Family & Shape & Readout & Scoped & Global & Floor & Scoped & Global & Floor\\
 
 \paragraph{Identical-code controls remain essential.}
 At one core, the reduction panel emits no parallel entry annotations and all compared functions and objects match. Three AMD contrasts nonetheless exceed their original alias floors. In the model panel, one 16-token code-identical pair also exceeds its floor in both Intel repeats. These observations remain timing false signals and are not used to claim a scheduling effect.
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{paper/cc_figures/maxabs-task-curve.pdf}
+\caption{MaxAbs request slowdown relative to three native tasks on eight allowed cores. Points are medians over five processes; whiskers span all five paired differences. The plot shows the measured non-linear penalty from limiting the window reduction.}
+\label{fig:taskcurve}
+\end{figure}
 
 \paragraph{Fixed-affinity partial caps.}
 The main partial-cap experiment contains 12 host/workload pairs, 60 timed processes and 12 separate audits. All 30 ceilings that reduce native task counts change only the selected LLVM function and object. The other 18 ceilings keep both assignment and code. Twenty-two changed-count contrasts resolve as slowdowns. A cap above the native proposal tests identity, not greater-than-native parallelism.
@@ -836,6 +860,37 @@ For each process, compute \(T_{AB}-T_A-T_B+T_N\) from four separately compiled l
 
 \paragraph{Source-change protocol.}
 Classifier weights are converted to a contiguous transposed layout once on the host and then passed as resident parameters. All compared lanes use their own compiled program. The original ShuffleNet request preserves four count maps; pure logits requests omit those outputs. Logits match the fixed source output within tolerance, and count maps match exactly. Five-process medians, compiler outputs and one-time packing costs are retained.
+
+\subsection{Input transfer and lifetime accounting}
+\label{app:input-transfer}
+The follow-up freezes source indices \(2+8k\), \(k=0,\ldots,9\), from the existing Imagenette fixture and their brightness-0.55 partners at index \(+80\). Each selected natural image is outside the calibration subset and comes from a different class. The ShuffleNet and EfficientNet checkpoints are the same as in the original experiment; TorchVision independently evaluates the 20 inputs using those exact parameters. Five fresh processes per interface compile native, native-repeat and packed programs once, in randomized order. Inputs and parameters are resident. Every round shuffles all input/lane pairs, with five warm-up and 24 measured rounds per pair. All 60 input/interface validations pass and no source count mismatch occurs. These are 15 processes sharing 20 inputs, not 300 independent input samples.
+
+For a lifetime of \(L\) calls, accounting adds the recorded compile time, one-time packing where applicable, and \(L\) times the mean per-input median over the fixed 20-input mixture. The comparison rebuilds the native program as well as the packed program. It excludes model loading, external request queuing and cold caches; values are component sums, not timed end-to-end lifetimes. Native rebuild controls can exceed the alias floor on individual inputs, reinforcing the original audit-and-noise caveat.
+
+\begin{table*}[!tbp]
+\caption{Intel lifetime accounting in ms. Every lifetime cell is rewrite saving / native-rebuild saving, both relative to the original native lane. Positive favors the alternate lane. Setup includes compilation and packing once; execution uses the fixed input mixture. The native-rebuild control makes compilation and execution variation visible. These are not independent cold-start measurements or confidence intervals.}
+\label{tab:input-lifetimes}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l r Y Y Y Y@{}}
+\toprule
+Request & Pack once & 1 call & 10 calls & 100 calls & 1,000 calls\\
+\midrule
+\input{paper/cc2027_input_lifetimes.tex}
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[!tbp]
+\caption{All paired-input rewrite results on Intel. N/D are natural/dimmed views of the same identity. Each effect cell is saving / alias floor in ms; the adjacent cell gives positive processes out of five and G (resolved gain), L (resolved loss), or U (unresolved). Unresolved means a complete measurement did not pass the declared criterion. All output checks pass. Full native timings and independent rebuild controls remain in the replay artifact.}
+\label{app:input-counts}\label{app:input-logits}\label{app:input-efficientnet}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}rlYrYrYr@{}}
+\toprule
+&& \multicolumn{2}{c}{ShuffleNet counts} & \multicolumn{2}{c}{ShuffleNet logits} & \multicolumn{2}{c}{EfficientNet logits}\\
+Identity & View & Saving / floor & Signs & Saving / floor & Signs & Saving / floor & Signs\\
+\midrule
+\input{paper/cc2027_input_detail.tex}
+\end{tabularx}
+\end{table*}
 
 \paragraph{Cap-policy negative result.}
 A separate frozen rule chooses paired-predicate caps from output shape and core allowance. Held-out ConvNeXt-Tiny and MobileNetV3-Small blocks use two batch sizes and one/four cores. Charging one build plus 1,000 warm calls, its cost exceeds the best simple comparator by 0.90\%, 0.27\%, and 0.33\% across three AMD sessions and 0.32\% on Intel. It misses the five-percent gate. A retrospective best-cap choice saves about 0.9\% on the original AMD four-core holdout without charging selection.

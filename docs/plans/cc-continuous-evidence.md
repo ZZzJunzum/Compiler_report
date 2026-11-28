@@ -32,10 +32,16 @@ reported panels. Acceptance cannot be guaranteed.
 - COMPLETE THIS CYCLE — Main and appendix public evidence tables, two
   figure placeholders, compact main results and full appendix matrices.
   Main text is ten pages; references and the expanded appendix follow.
-- NEXT — independent compiler-version intervention replication. The current
-  stock-version graph study is not a cross-version causal timing experiment.
-- NEXT — compare original and packed layout across more request lifetimes and
-  input instances; a fixed image and one architecture do not establish broad gains.
+- PARTIAL — CC-PART-20: 20 fixed inputs (10 natural/dimmed pairs), three
+  rewrite interfaces and five processes. Company Intel completed all 15 processes and the archive replays exactly.
+  Both ShuffleNet interfaces resolve all 20 input variants; EfficientNet
+  resolves five, with 15 unresolved.
+  Lifetime estimates include measured compilation and packing costs and remain
+  accounting, not independently timed cold-start trials.
+- IN PROGRESS — CC-PART-21: JAX 0.8.2 / pinned XLA 913ae2e source hashes verified;
+  the existing cap patch applies unchanged. Private hermetic build started after
+  multi-input timing completed, then both compiler versions run
+  the 12-reduction panel. Stock-version graphs are not causal replication.
 
 ## Candidate public suites
 NPBench has native JAX implementations and NumPy references and is the current
@@ -112,3 +118,17 @@ and call them unmodified benchmark results.
   constants, including the scalar-only Mandelbrot requests. This policy is
   now explicit. Test dynamic physical/region parameters separately before
   making any frontend-general performance claim.
+
+## Reviewer audit after multi-input rewrite transfer
+- The fixed-image objection is reduced: 20 preselected input variants across
+  ten identities repeat the ShuffleNet gain on Intel. The paired/dimmed
+  images are not independent scenes and the shape/batch remains fixed.
+- EfficientNet resolves only 5/20 gains. Its other 15 are unresolved; do not
+  infer a universal packing win or call unresolved effects zeros.
+- Same-source rebuilt programs give material setup and execution differences.
+  Report lifetime accounting beside that control, not as observed cold-start
+  savings. A direct cold-start service study is still distinct future work.
+- CC-PART-22 records a source hypothesis: unordered parameter collection in
+  ComputationKernelEmitter may explain kernel argument permutations. The
+  candidate deterministic-order patch applies but is unbuilt/unvalidated;
+  no paper claim about fixing native variability is warranted yet.

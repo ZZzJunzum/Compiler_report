@@ -1,0 +1,1460 @@
+{
+  "shufflenetv2-x05": {
+    "inputs": [
+      {
+        "index": 0,
+        "identity": 0,
+        "stratum": "natural",
+        "input_sha256": "645119518bfcb16ebf11c4019c805a2cececf4fbecad3c35b0f7b9142671898a",
+        "native_ns": 8973004.5,
+        "savings_ns": 1879203.0,
+        "floor_ns": 244607.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1897906.5,
+          1470673.5,
+          2036067.5,
+          1746968.0,
+          1879203.0
+        ],
+        "native_rebuild_ns": -5253.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 1,
+        "identity": 1,
+        "stratum": "natural",
+        "input_sha256": "93586ff9ce8b398548c943b4641ca548a446feaf70b9e207b992d9b4a7152db8",
+        "native_ns": 9008757.5,
+        "savings_ns": 1748653.0,
+        "floor_ns": 65511.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1748653.0,
+          1854395.0,
+          1879026.0,
+          1456230.0,
+          1640598.0
+        ],
+        "native_rebuild_ns": 81150.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 2,
+        "identity": 2,
+        "stratum": "natural",
+        "input_sha256": "a58b3f0ebbc4e3ca40b436f58dd0cf670cbcaaa01c1f309aa8550e37bf98a346",
+        "native_ns": 9249814.0,
+        "savings_ns": 1750745.0,
+        "floor_ns": 122168.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          2132169.0,
+          1974650.0,
+          1724143.5,
+          1455697.5,
+          1750745.0
+        ],
+        "native_rebuild_ns": -105205.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 3,
+        "identity": 3,
+        "stratum": "natural",
+        "input_sha256": "223ed9ab15948ac7b8131b4b765f3dcabff5f615bdd75b4870ea54721874fe30",
+        "native_ns": 9008444.0,
+        "savings_ns": 1744972.5,
+        "floor_ns": 166237.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1824642.0,
+          1750671.0,
+          1558660.0,
+          1744972.5,
+          1677449.0
+        ],
+        "native_rebuild_ns": 17852.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 4,
+        "identity": 4,
+        "stratum": "natural",
+        "input_sha256": "4174e643991d8433e1919984b7523659bd3088f681c2d6600b067f9765fb1720",
+        "native_ns": 9041999.0,
+        "savings_ns": 1588523.0,
+        "floor_ns": 220088.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1249076.5,
+          1670449.5,
+          1815325.0,
+          1588523.0,
+          1538361.0
+        ],
+        "native_rebuild_ns": 10745.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 5,
+        "identity": 5,
+        "stratum": "natural",
+        "input_sha256": "edd0596bb3f1faee08bba78d05f0d913b89d0c78c9fac868a2b5a7103028d993",
+        "native_ns": 9118306.5,
+        "savings_ns": 1735442.5,
+        "floor_ns": 60351.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1702134.5,
+          1930642.0,
+          1879095.5,
+          1524975.5,
+          1735442.5
+        ],
+        "native_rebuild_ns": -222298.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 6,
+        "identity": 6,
+        "stratum": "natural",
+        "input_sha256": "3c4b196be3f31f7f6e3581104413e0d971f0cc1f2b983c76e50fb66794ff7a53",
+        "native_ns": 9132371.0,
+        "savings_ns": 1789529.0,
+        "floor_ns": 154505.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1789529.0,
+          1389308.5,
+          1747195.5,
+          2236796.0,
+          1809992.0
+        ],
+        "native_rebuild_ns": 75506.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 7,
+        "identity": 7,
+        "stratum": "natural",
+        "input_sha256": "68a0195127e60bfea7b44d638a965e7ee641415fd632530e1321a8ea189f59d8",
+        "native_ns": 8983103.5,
+        "savings_ns": 1896327.5,
+        "floor_ns": 212406.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          2196539.5,
+          1598592.0,
+          1896327.5,
+          1832556.5,
+          1918718.0
+        ],
+        "native_rebuild_ns": 137620.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 8,
+        "identity": 8,
+        "stratum": "natural",
+        "input_sha256": "7c92b2dc94a45cf3841806e482494ede211e093dc1996f541f9d0b9e76cb4667",
+        "native_ns": 9060185.5,
+        "savings_ns": 1807431.5,
+        "floor_ns": 126062.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1612278.5,
+          2276992.0,
+          2003205.5,
+          1698031.5,
+          1807431.5
+        ],
+        "native_rebuild_ns": -67027.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 9,
+        "identity": 9,
+        "stratum": "natural",
+        "input_sha256": "172f1ac72d4a87fffbb0a7bf3fa3c28303966ccfb2636405afa333ec7b24198a",
+        "native_ns": 8995096.0,
+        "savings_ns": 1740937.0,
+        "floor_ns": 158946.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1740937.0,
+          1588357.0,
+          1702690.5,
+          1821610.0,
+          1793570.5
+        ],
+        "native_rebuild_ns": 358084.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 10,
+        "identity": 0,
+        "stratum": "dim",
+        "input_sha256": "7149f98883fd1d721eb48115867efc070423c03b079bd8e218dae05bf9dee48b",
+        "native_ns": 9044509.5,
+        "savings_ns": 1727989.0,
+        "floor_ns": 197460.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1727989.0,
+          1857489.0,
+          2050685.0,
+          1699477.5,
+          1641730.5
+        ],
+        "native_rebuild_ns": -55944.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 11,
+        "identity": 1,
+        "stratum": "dim",
+        "input_sha256": "eead305c277b93894aaf360dad73f60dc263582dc567fc16710aa06ee82d4405",
+        "native_ns": 8907634.0,
+        "savings_ns": 1730789.5,
+        "floor_ns": 187730.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          2414848.0,
+          1659931.5,
+          1477650.5,
+          1730789.5,
+          1779534.0
+        ],
+        "native_rebuild_ns": 71782.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 12,
+        "identity": 2,
+        "stratum": "dim",
+        "input_sha256": "24adeff673c239e8fbf8abd6bc4b06da6e9a9ccfa59a2b9e9011759f15c3fbe3",
+        "native_ns": 9124409.5,
+        "savings_ns": 1907578.5,
+        "floor_ns": 196716.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1907578.5,
+          1779747.0,
+          1993435.0,
+          1943879.0,
+          1797955.5
+        ],
+        "native_rebuild_ns": 109532.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 13,
+        "identity": 3,
+        "stratum": "dim",
+        "input_sha256": "06f4a40ea7ffa98189f76d9fe14bea7422514ad4d22c58582dc9215437971ab7",
+        "native_ns": 9193406.5,
+        "savings_ns": 1883650.0,
+        "floor_ns": 111365.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          2293461.0,
+          1552467.0,
+          1914865.5,
+          1883650.0,
+          1688874.0
+        ],
+        "native_rebuild_ns": 119232.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 14,
+        "identity": 4,
+        "stratum": "dim",
+        "input_sha256": "91354ca94e95a78b671360a2d93f999a9acc42cdfc57cc658938eb2f0a2418ed",
+        "native_ns": 9120413.5,
+        "savings_ns": 1655373.5,
+        "floor_ns": 155217.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1573560.5,
+          1655373.5,
+          1581325.5,
+          1808193.5,
+          1946246.0
+        ],
+        "native_rebuild_ns": 205693.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 15,
+        "identity": 5,
+        "stratum": "dim",
+        "input_sha256": "dd5b903ad0eb6859c816ef98872d2973fed6ea22a7bc6330da2f13ffaee5d048",
+        "native_ns": 9052952.5,
+        "savings_ns": 1711070.0,
+        "floor_ns": 147632.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          2075275.5,
+          1711070.0,
+          1453752.0,
+          1531699.5,
+          1793860.5
+        ],
+        "native_rebuild_ns": 36604.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 16,
+        "identity": 6,
+        "stratum": "dim",
+        "input_sha256": "c159ec9d939a64697f634e3dd48269dbaff6f758edc8a9944c4a888492d9516d",
+        "native_ns": 9191826.5,
+        "savings_ns": 1871168.5,
+        "floor_ns": 104210.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          2093784.0,
+          1838392.0,
+          1871168.5,
+          1844479.0,
+          1879911.5
+        ],
+        "native_rebuild_ns": 20587.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 17,
+        "identity": 7,
+        "stratum": "dim",
+        "input_sha256": "c264cd092f486b9387c53d40cc4cc35ef9e08fc818aa41bffc3228706c53eefc",
+        "native_ns": 8905312.5,
+        "savings_ns": 1644190.0,
+        "floor_ns": 101390.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1797260.0,
+          1749175.0,
+          1600118.5,
+          1555741.0,
+          1644190.0
+        ],
+        "native_rebuild_ns": 281262.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 18,
+        "identity": 8,
+        "stratum": "dim",
+        "input_sha256": "84d784ba4ececf859ae39eb35c8357e17575a1a79f7198521670119e8f65d4da",
+        "native_ns": 9072620.5,
+        "savings_ns": 1826511.0,
+        "floor_ns": 128556.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1756107.5,
+          1946649.0,
+          1732673.0,
+          1826511.0,
+          1848029.0
+        ],
+        "native_rebuild_ns": 30467.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 19,
+        "identity": 9,
+        "stratum": "dim",
+        "input_sha256": "1083dc2e6024bd3d67bd14ea67ddb73bda8541c234730b0ee49cf43c7586ecc2",
+        "native_ns": 8839473.5,
+        "savings_ns": 1709707.5,
+        "floor_ns": 101325.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1832279.5,
+          1857294.0,
+          1444285.0,
+          1623708.0,
+          1709707.5
+        ],
+        "native_rebuild_ns": 185174.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      }
+    ],
+    "lifetime_accounting": {
+      "1": {
+        "median_saving_ns": 28318023.449999988,
+        "process_savings_ns": [
+          11959458.450000048,
+          32059248.925000012,
+          -22295573.25,
+          49732346.42500001,
+          28318023.449999988
+        ],
+        "native_rebuild_saving_ns": 10935762.5,
+        "process_native_rebuild_savings_ns": [
+          10935762.5,
+          57226963.05,
+          -33814450.92500001,
+          32508890.575000025,
+          -21373556.65
+        ]
+      },
+      "10": {
+        "median_saving_ns": 44194720.5,
+        "process_savings_ns": [
+          28774162.5,
+          47859792.25,
+          -6382810.5,
+          65281866.25,
+          44194720.5
+        ],
+        "native_rebuild_saving_ns": 11248706.0,
+        "process_native_rebuild_savings_ns": [
+          11248706.0,
+          57234721.5,
+          -34325911.25,
+          31628218.75,
+          -21940193.5
+        ]
+      },
+      "100": {
+        "median_saving_ns": 202961691.0,
+        "process_savings_ns": [
+          196921203.0,
+          205865225.5,
+          152744817.0,
+          220777064.5,
+          202961691.0
+        ],
+        "native_rebuild_saving_ns": 14378141.0,
+        "process_native_rebuild_savings_ns": [
+          14378141.0,
+          57312306.00000012,
+          -39440514.5,
+          22821500.5,
+          -27606562.0
+        ]
+      },
+      "1000": {
+        "median_saving_ns": 1785919558.0,
+        "process_savings_ns": [
+          1878391608.0,
+          1785919558.0,
+          1744021092.0,
+          1775729047.0,
+          1790631396.0
+        ],
+        "native_rebuild_saving_ns": -65245682.0,
+        "process_native_rebuild_savings_ns": [
+          45672491.0,
+          58088151.0,
+          -90586547.0,
+          -65245682.0,
+          -84270247.0
+        ]
+      }
+    },
+    "median_pack_ns": 8183711,
+    "median_build_ns": {
+      "native": 501864162,
+      "native-repeat": 480559797,
+      "packed": 465494953
+    },
+    "fixture_sha256": "dba60382db0d17d2981cb33196278e2f88cd294d8083786f683d4c52a3b858b0",
+    "source_count_mismatches": 0
+  },
+  "shufflenetv2-x05-logits": {
+    "inputs": [
+      {
+        "index": 0,
+        "identity": 0,
+        "stratum": "natural",
+        "input_sha256": "645119518bfcb16ebf11c4019c805a2cececf4fbecad3c35b0f7b9142671898a",
+        "native_ns": 9018919.0,
+        "savings_ns": 1706890.5,
+        "floor_ns": 128882.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1342630.5,
+          2170798.5,
+          1424627.0,
+          1706890.5,
+          1758343.5
+        ],
+        "native_rebuild_ns": 80560.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 1,
+        "identity": 1,
+        "stratum": "natural",
+        "input_sha256": "93586ff9ce8b398548c943b4641ca548a446feaf70b9e207b992d9b4a7152db8",
+        "native_ns": 9280893.5,
+        "savings_ns": 2066407.0,
+        "floor_ns": 205664.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          2469743.0,
+          2066407.0,
+          1907203.0,
+          2072908.0,
+          1731383.0
+        ],
+        "native_rebuild_ns": -277556.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 2,
+        "identity": 2,
+        "stratum": "natural",
+        "input_sha256": "a58b3f0ebbc4e3ca40b436f58dd0cf670cbcaaa01c1f309aa8550e37bf98a346",
+        "native_ns": 9057921.5,
+        "savings_ns": 1825389.5,
+        "floor_ns": 81187.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1692218.5,
+          2371368.5,
+          1877634.0,
+          1805806.5,
+          1825389.5
+        ],
+        "native_rebuild_ns": 173590.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 3,
+        "identity": 3,
+        "stratum": "natural",
+        "input_sha256": "223ed9ab15948ac7b8131b4b765f3dcabff5f615bdd75b4870ea54721874fe30",
+        "native_ns": 9055756.5,
+        "savings_ns": 1789727.5,
+        "floor_ns": 137479.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1628689.0,
+          1789727.5,
+          2377648.5,
+          1733033.0,
+          1797353.0
+        ],
+        "native_rebuild_ns": -55626.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 4,
+        "identity": 4,
+        "stratum": "natural",
+        "input_sha256": "4174e643991d8433e1919984b7523659bd3088f681c2d6600b067f9765fb1720",
+        "native_ns": 9016200.0,
+        "savings_ns": 1954238.5,
+        "floor_ns": 261786.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1967291.0,
+          1796821.5,
+          1967199.0,
+          1954238.5,
+          1534031.5
+        ],
+        "native_rebuild_ns": 44508.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 5,
+        "identity": 5,
+        "stratum": "natural",
+        "input_sha256": "edd0596bb3f1faee08bba78d05f0d913b89d0c78c9fac868a2b5a7103028d993",
+        "native_ns": 8953302.5,
+        "savings_ns": 1812592.5,
+        "floor_ns": 135916.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1402392.0,
+          2117002.0,
+          1812592.5,
+          1978959.5,
+          1560628.0
+        ],
+        "native_rebuild_ns": 42038.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 6,
+        "identity": 6,
+        "stratum": "natural",
+        "input_sha256": "3c4b196be3f31f7f6e3581104413e0d971f0cc1f2b983c76e50fb66794ff7a53",
+        "native_ns": 9153049.0,
+        "savings_ns": 1948084.5,
+        "floor_ns": 276663.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          2013374.0,
+          2037717.0,
+          1337690.0,
+          1948084.5,
+          1635143.0
+        ],
+        "native_rebuild_ns": -42623.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 7,
+        "identity": 7,
+        "stratum": "natural",
+        "input_sha256": "68a0195127e60bfea7b44d638a965e7ee641415fd632530e1321a8ea189f59d8",
+        "native_ns": 9122587.0,
+        "savings_ns": 1738713.5,
+        "floor_ns": 131974.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1865877.0,
+          1738713.5,
+          1509085.0,
+          2025826.5,
+          1442133.5
+        ],
+        "native_rebuild_ns": 52485.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 8,
+        "identity": 8,
+        "stratum": "natural",
+        "input_sha256": "7c92b2dc94a45cf3841806e482494ede211e093dc1996f541f9d0b9e76cb4667",
+        "native_ns": 9225527.5,
+        "savings_ns": 1947947.0,
+        "floor_ns": 342361.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1547123.0,
+          1947947.0,
+          2067595.0,
+          1737225.5,
+          2027792.5
+        ],
+        "native_rebuild_ns": 6014.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 9,
+        "identity": 9,
+        "stratum": "natural",
+        "input_sha256": "172f1ac72d4a87fffbb0a7bf3fa3c28303966ccfb2636405afa333ec7b24198a",
+        "native_ns": 9059827.5,
+        "savings_ns": 1678381.5,
+        "floor_ns": 169857.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1812845.5,
+          1747101.0,
+          1678381.5,
+          1657930.0,
+          1512882.0
+        ],
+        "native_rebuild_ns": 76372.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 10,
+        "identity": 0,
+        "stratum": "dim",
+        "input_sha256": "7149f98883fd1d721eb48115867efc070423c03b079bd8e218dae05bf9dee48b",
+        "native_ns": 8991686.5,
+        "savings_ns": 1769927.5,
+        "floor_ns": 181909.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1826839.5,
+          1641100.5,
+          2070351.0,
+          1769927.5,
+          1552389.5
+        ],
+        "native_rebuild_ns": 74533.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 11,
+        "identity": 1,
+        "stratum": "dim",
+        "input_sha256": "eead305c277b93894aaf360dad73f60dc263582dc567fc16710aa06ee82d4405",
+        "native_ns": 9130121.5,
+        "savings_ns": 1823346.0,
+        "floor_ns": 120999.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1954165.0,
+          1894400.5,
+          1595656.5,
+          1823346.0,
+          1777004.0
+        ],
+        "native_rebuild_ns": 164607.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 12,
+        "identity": 2,
+        "stratum": "dim",
+        "input_sha256": "24adeff673c239e8fbf8abd6bc4b06da6e9a9ccfa59a2b9e9011759f15c3fbe3",
+        "native_ns": 9097713.0,
+        "savings_ns": 1691175.5,
+        "floor_ns": 174682.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1957644.0,
+          1691175.5,
+          905204.0,
+          1772233.5,
+          1538403.0
+        ],
+        "native_rebuild_ns": -23947.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 13,
+        "identity": 3,
+        "stratum": "dim",
+        "input_sha256": "06f4a40ea7ffa98189f76d9fe14bea7422514ad4d22c58582dc9215437971ab7",
+        "native_ns": 9245772.5,
+        "savings_ns": 1928769.5,
+        "floor_ns": 281825.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1619596.0,
+          1903272.5,
+          2167161.0,
+          2281346.5,
+          1928769.5
+        ],
+        "native_rebuild_ns": -177725.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 14,
+        "identity": 4,
+        "stratum": "dim",
+        "input_sha256": "91354ca94e95a78b671360a2d93f999a9acc42cdfc57cc658938eb2f0a2418ed",
+        "native_ns": 8974537.0,
+        "savings_ns": 1724839.5,
+        "floor_ns": 202760.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1724839.5,
+          1457837.0,
+          1408217.5,
+          2114837.5,
+          1768809.0
+        ],
+        "native_rebuild_ns": -24534.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 15,
+        "identity": 5,
+        "stratum": "dim",
+        "input_sha256": "dd5b903ad0eb6859c816ef98872d2973fed6ea22a7bc6330da2f13ffaee5d048",
+        "native_ns": 9036475.0,
+        "savings_ns": 1744109.5,
+        "floor_ns": 195400.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1651109.5,
+          1883236.5,
+          1744109.5,
+          1638382.5,
+          1913714.5
+        ],
+        "native_rebuild_ns": -32356.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 16,
+        "identity": 6,
+        "stratum": "dim",
+        "input_sha256": "c159ec9d939a64697f634e3dd48269dbaff6f758edc8a9944c4a888492d9516d",
+        "native_ns": 9186261.5,
+        "savings_ns": 2062958.0,
+        "floor_ns": 131076.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          2062958.0,
+          2206466.0,
+          2135134.0,
+          1671227.0,
+          1914898.5
+        ],
+        "native_rebuild_ns": -70571.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 17,
+        "identity": 7,
+        "stratum": "dim",
+        "input_sha256": "c264cd092f486b9387c53d40cc4cc35ef9e08fc818aa41bffc3228706c53eefc",
+        "native_ns": 9299798.0,
+        "savings_ns": 2010682.5,
+        "floor_ns": 203713.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1894066.0,
+          2010682.5,
+          2111066.5,
+          1827079.0,
+          2019256.5
+        ],
+        "native_rebuild_ns": 3001.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 18,
+        "identity": 8,
+        "stratum": "dim",
+        "input_sha256": "84d784ba4ececf859ae39eb35c8357e17575a1a79f7198521670119e8f65d4da",
+        "native_ns": 9178103.5,
+        "savings_ns": 2089232.0,
+        "floor_ns": 211600.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          2089232.0,
+          2382530.5,
+          2108493.5,
+          1986494.0,
+          1931039.0
+        ],
+        "native_rebuild_ns": -121827.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 19,
+        "identity": 9,
+        "stratum": "dim",
+        "input_sha256": "1083dc2e6024bd3d67bd14ea67ddb73bda8541c234730b0ee49cf43c7586ecc2",
+        "native_ns": 9155143.5,
+        "savings_ns": 1777323.0,
+        "floor_ns": 85234.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1777323.0,
+          1876908.5,
+          1400723.0,
+          2049743.0,
+          1679799.0
+        ],
+        "native_rebuild_ns": 26505.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      }
+    ],
+    "lifetime_accounting": {
+      "1": {
+        "median_saving_ns": 19769051.099999964,
+        "process_savings_ns": [
+          -64990986.19999999,
+          18497813.675000012,
+          21771090.600000024,
+          52428632.94999999,
+          19769051.099999964
+        ],
+        "native_rebuild_saving_ns": 37187779.65000001,
+        "process_native_rebuild_savings_ns": [
+          39297107.25,
+          63556431.525,
+          -11047917.399999976,
+          37187779.65000001,
+          -14311105.975000024
+        ]
+      },
+      "10": {
+        "median_saving_ns": 35926859.75,
+        "process_savings_ns": [
+          -48656006.0,
+          35926859.75,
+          37793688.0,
+          69328616.5,
+          35451174.0
+        ],
+        "native_rebuild_saving_ns": 37205569.5,
+        "process_native_rebuild_savings_ns": [
+          39238276.5,
+          64123769.25,
+          -11570092.0,
+          37205569.5,
+          -15082324.75
+        ]
+      },
+      "100": {
+        "median_saving_ns": 198019662.0,
+        "process_savings_ns": [
+          114693796.0,
+          210217320.5,
+          198019662.0,
+          238328452.0,
+          192272403.0
+        ],
+        "native_rebuild_saving_ns": 37383468.0,
+        "process_native_rebuild_savings_ns": [
+          38649969.0,
+          69797146.5,
+          -16791838.0,
+          37383468.0,
+          -22794512.5
+        ]
+      },
+      "1000": {
+        "median_saving_ns": 1800279402.0,
+        "process_savings_ns": [
+          1748191816.0,
+          1953121928.0,
+          1800279402.0,
+          1928326807.0,
+          1760484693.0
+        ],
+        "native_rebuild_saving_ns": 32766894.0,
+        "process_native_rebuild_savings_ns": [
+          32766894.0,
+          126530919.0,
+          -69009298.0,
+          39162453.0,
+          -99916390.0
+        ]
+      }
+    },
+    "median_pack_ns": 8448939,
+    "median_build_ns": {
+      "native": 466238383,
+      "native-repeat": 431376829,
+      "packed": 439611622
+    },
+    "fixture_sha256": "dba60382db0d17d2981cb33196278e2f88cd294d8083786f683d4c52a3b858b0",
+    "source_count_mismatches": 0
+  },
+  "efficientnet-b0-logits": {
+    "inputs": [
+      {
+        "index": 0,
+        "identity": 0,
+        "stratum": "natural",
+        "input_sha256": "645119518bfcb16ebf11c4019c805a2cececf4fbecad3c35b0f7b9142671898a",
+        "native_ns": 68354209.0,
+        "savings_ns": 65900.5,
+        "floor_ns": 898347.0,
+        "positive_processes": 3,
+        "paired_savings_ns": [
+          -3092416.0,
+          65900.5,
+          312751.0,
+          2209500.5,
+          -269153.5
+        ],
+        "native_rebuild_ns": -253566.0,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 1,
+        "identity": 1,
+        "stratum": "natural",
+        "input_sha256": "93586ff9ce8b398548c943b4641ca548a446feaf70b9e207b992d9b4a7152db8",
+        "native_ns": 68605071.5,
+        "savings_ns": 692594.0,
+        "floor_ns": 1399317.0,
+        "positive_processes": 3,
+        "paired_savings_ns": [
+          2329438.5,
+          692594.0,
+          3433802.0,
+          -2056869.5,
+          -3048282.0
+        ],
+        "native_rebuild_ns": 379329.0,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 2,
+        "identity": 2,
+        "stratum": "natural",
+        "input_sha256": "a58b3f0ebbc4e3ca40b436f58dd0cf670cbcaaa01c1f309aa8550e37bf98a346",
+        "native_ns": 68712971.0,
+        "savings_ns": 1723107.5,
+        "floor_ns": 961688.5,
+        "positive_processes": 4,
+        "paired_savings_ns": [
+          -1636282.5,
+          1818743.5,
+          417933.0,
+          3487175.0,
+          1723107.5
+        ],
+        "native_rebuild_ns": -546625.0,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 3,
+        "identity": 3,
+        "stratum": "natural",
+        "input_sha256": "223ed9ab15948ac7b8131b4b765f3dcabff5f615bdd75b4870ea54721874fe30",
+        "native_ns": 68179809.5,
+        "savings_ns": 455242.5,
+        "floor_ns": 1168641.0,
+        "positive_processes": 4,
+        "paired_savings_ns": [
+          1107698.0,
+          455242.5,
+          -26327.5,
+          6014420.0,
+          107215.5
+        ],
+        "native_rebuild_ns": 378084.0,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 4,
+        "identity": 4,
+        "stratum": "natural",
+        "input_sha256": "4174e643991d8433e1919984b7523659bd3088f681c2d6600b067f9765fb1720",
+        "native_ns": 68422491.0,
+        "savings_ns": -93267.0,
+        "floor_ns": 882859.5,
+        "positive_processes": 2,
+        "paired_savings_ns": [
+          1308447.0,
+          -2289926.5,
+          4199188.5,
+          -93267.0,
+          -98287.0
+        ],
+        "native_rebuild_ns": -1061735.0,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 5,
+        "identity": 5,
+        "stratum": "natural",
+        "input_sha256": "edd0596bb3f1faee08bba78d05f0d913b89d0c78c9fac868a2b5a7103028d993",
+        "native_ns": 67644671.0,
+        "savings_ns": 317361.0,
+        "floor_ns": 714830.0,
+        "positive_processes": 3,
+        "paired_savings_ns": [
+          317361.0,
+          -2007569.5,
+          -269341.0,
+          1388020.0,
+          1230592.0
+        ],
+        "native_rebuild_ns": 399354.0,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 6,
+        "identity": 6,
+        "stratum": "natural",
+        "input_sha256": "3c4b196be3f31f7f6e3581104413e0d971f0cc1f2b983c76e50fb66794ff7a53",
+        "native_ns": 69249448.5,
+        "savings_ns": 1369366.5,
+        "floor_ns": 1345024.5,
+        "positive_processes": 4,
+        "paired_savings_ns": [
+          3259391.5,
+          436013.5,
+          -3269985.5,
+          4515990.0,
+          1369366.5
+        ],
+        "native_rebuild_ns": 54109.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 7,
+        "identity": 7,
+        "stratum": "natural",
+        "input_sha256": "68a0195127e60bfea7b44d638a965e7ee641415fd632530e1321a8ea189f59d8",
+        "native_ns": 68365477.5,
+        "savings_ns": 993106.0,
+        "floor_ns": 1486298.0,
+        "positive_processes": 4,
+        "paired_savings_ns": [
+          -2675296.5,
+          947173.0,
+          993106.0,
+          1354533.0,
+          2845036.0
+        ],
+        "native_rebuild_ns": 648572.5,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 8,
+        "identity": 8,
+        "stratum": "natural",
+        "input_sha256": "7c92b2dc94a45cf3841806e482494ede211e093dc1996f541f9d0b9e76cb4667",
+        "native_ns": 68064421.0,
+        "savings_ns": -173133.5,
+        "floor_ns": 1160044.0,
+        "positive_processes": 2,
+        "paired_savings_ns": [
+          -1485092.5,
+          1891394.5,
+          -173133.5,
+          1909365.0,
+          -961289.0
+        ],
+        "native_rebuild_ns": 67482.5,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 9,
+        "identity": 9,
+        "stratum": "natural",
+        "input_sha256": "172f1ac72d4a87fffbb0a7bf3fa3c28303966ccfb2636405afa333ec7b24198a",
+        "native_ns": 67367318.5,
+        "savings_ns": 1197788.5,
+        "floor_ns": 1665193.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          2611803.5,
+          796562.0,
+          1463037.0,
+          829605.0,
+          1197788.5
+        ],
+        "native_rebuild_ns": 308582.5,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 10,
+        "identity": 0,
+        "stratum": "dim",
+        "input_sha256": "7149f98883fd1d721eb48115867efc070423c03b079bd8e218dae05bf9dee48b",
+        "native_ns": 67446813.5,
+        "savings_ns": 261680.0,
+        "floor_ns": 1003743.5,
+        "positive_processes": 3,
+        "paired_savings_ns": [
+          -1223386.5,
+          261680.0,
+          434674.5,
+          -311233.5,
+          1473455.5
+        ],
+        "native_rebuild_ns": 622469.0,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 11,
+        "identity": 1,
+        "stratum": "dim",
+        "input_sha256": "eead305c277b93894aaf360dad73f60dc263582dc567fc16710aa06ee82d4405",
+        "native_ns": 68596296.0,
+        "savings_ns": 281721.5,
+        "floor_ns": 794804.5,
+        "positive_processes": 3,
+        "paired_savings_ns": [
+          -513151.5,
+          1843695.0,
+          -135986.5,
+          281721.5,
+          871993.5
+        ],
+        "native_rebuild_ns": -613616.5,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 12,
+        "identity": 2,
+        "stratum": "dim",
+        "input_sha256": "24adeff673c239e8fbf8abd6bc4b06da6e9a9ccfa59a2b9e9011759f15c3fbe3",
+        "native_ns": 68063036.0,
+        "savings_ns": 1049092.0,
+        "floor_ns": 1168492.0,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          888267.0,
+          1049092.0,
+          617538.0,
+          2264087.5,
+          1308125.0
+        ],
+        "native_rebuild_ns": 1298346.0,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 13,
+        "identity": 3,
+        "stratum": "dim",
+        "input_sha256": "06f4a40ea7ffa98189f76d9fe14bea7422514ad4d22c58582dc9215437971ab7",
+        "native_ns": 67552714.0,
+        "savings_ns": 495418.0,
+        "floor_ns": 1157453.0,
+        "positive_processes": 4,
+        "paired_savings_ns": [
+          556138.5,
+          1142928.0,
+          495418.0,
+          -2161816.0,
+          474232.5
+        ],
+        "native_rebuild_ns": -351390.0,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 14,
+        "identity": 4,
+        "stratum": "dim",
+        "input_sha256": "91354ca94e95a78b671360a2d93f999a9acc42cdfc57cc658938eb2f0a2418ed",
+        "native_ns": 68654016.0,
+        "savings_ns": 1608215.5,
+        "floor_ns": 1433872.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          310542.0,
+          1996460.5,
+          1962347.5,
+          1454646.0,
+          1608215.5
+        ],
+        "native_rebuild_ns": -373895.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 15,
+        "identity": 5,
+        "stratum": "dim",
+        "input_sha256": "dd5b903ad0eb6859c816ef98872d2973fed6ea22a7bc6330da2f13ffaee5d048",
+        "native_ns": 68662673.5,
+        "savings_ns": 1150401.5,
+        "floor_ns": 797115.0,
+        "positive_processes": 4,
+        "paired_savings_ns": [
+          1184057.5,
+          -5044.5,
+          291581.0,
+          4898172.0,
+          1150401.5
+        ],
+        "native_rebuild_ns": -84283.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 16,
+        "identity": 6,
+        "stratum": "dim",
+        "input_sha256": "c159ec9d939a64697f634e3dd48269dbaff6f758edc8a9944c4a888492d9516d",
+        "native_ns": 68090989.5,
+        "savings_ns": 387891.5,
+        "floor_ns": 1464822.0,
+        "positive_processes": 4,
+        "paired_savings_ns": [
+          3952888.5,
+          999355.5,
+          387891.5,
+          107153.0,
+          -413614.0
+        ],
+        "native_rebuild_ns": -353513.0,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 17,
+        "identity": 7,
+        "stratum": "dim",
+        "input_sha256": "c264cd092f486b9387c53d40cc4cc35ef9e08fc818aa41bffc3228706c53eefc",
+        "native_ns": 68437706.0,
+        "savings_ns": 1685311.0,
+        "floor_ns": 1273155.5,
+        "positive_processes": 5,
+        "paired_savings_ns": [
+          1685311.0,
+          4014666.5,
+          350957.5,
+          2084822.5,
+          1076988.5
+        ],
+        "native_rebuild_ns": -1588170.5,
+        "resolved_positive": true,
+        "resolved_negative": false
+      },
+      {
+        "index": 18,
+        "identity": 8,
+        "stratum": "dim",
+        "input_sha256": "84d784ba4ececf859ae39eb35c8357e17575a1a79f7198521670119e8f65d4da",
+        "native_ns": 68743738.0,
+        "savings_ns": 24451.5,
+        "floor_ns": 1425948.0,
+        "positive_processes": 3,
+        "paired_savings_ns": [
+          -813065.5,
+          24451.5,
+          1972257.5,
+          -1159187.5,
+          1881455.5
+        ],
+        "native_rebuild_ns": -455656.0,
+        "resolved_positive": false,
+        "resolved_negative": false
+      },
+      {
+        "index": 19,
+        "identity": 9,
+        "stratum": "dim",
+        "input_sha256": "1083dc2e6024bd3d67bd14ea67ddb73bda8541c234730b0ee49cf43c7586ecc2",
+        "native_ns": 67387438.0,
+        "savings_ns": 1039748.0,
+        "floor_ns": 1045418.0,
+        "positive_processes": 4,
+        "paired_savings_ns": [
+          1492262.5,
+          1322796.0,
+          -587068.0,
+          1039748.0,
+          200823.0
+        ],
+        "native_rebuild_ns": 382810.0,
+        "resolved_positive": false,
+        "resolved_negative": false
+      }
+    ],
+    "lifetime_accounting": {
+      "1": {
+        "median_saving_ns": 30536087.275000095,
+        "process_savings_ns": [
+          20754338.774999857,
+          54972712.399999976,
+          -7304233.950000048,
+          30536087.275000095,
+          39032950.54999995
+        ],
+        "native_rebuild_saving_ns": 31690911.69999996,
+        "process_native_rebuild_savings_ns": [
+          51095589.17499995,
+          86446851.825,
+          31690911.69999996,
+          -5658446.949999958,
+          19401765.624999955
+        ]
+      },
+      "10": {
+        "median_saving_ns": 43161550.75,
+        "process_savings_ns": [
+          25058550.75,
+          61928006.0,
+          -1512445.5,
+          43161550.75,
+          45210627.5
+        ],
+        "native_rebuild_saving_ns": 26037649.0,
+        "process_native_rebuild_savings_ns": [
+          53265796.75,
+          88667600.25,
+          26037649.0,
+          3159537.5,
+          14279961.25
+        ]
+      },
+      "100": {
+        "median_saving_ns": 106987397.0,
+        "process_savings_ns": [
+          68100670.49999905,
+          131480942.00000095,
+          56405439.0,
+          169416185.5,
+          106987397.0
+        ],
+        "native_rebuild_saving_ns": 74967872.5,
+        "process_native_rebuild_savings_ns": [
+          74967872.5,
+          110875084.5,
+          -30494977.999999046,
+          91339381.99999905,
+          -36938082.5
+        ]
+      },
+      "1000": {
+        "median_saving_ns": 724755092.0,
+        "process_savings_ns": [
+          498521868.0,
+          827010302.0000076,
+          635584284.0,
+          1431962533.0,
+          724755092.0
+        ],
+        "native_rebuild_saving_ns": 291988630.0,
+        "process_native_rebuild_savings_ns": [
+          291988630.0,
+          332949927.0,
+          -595821247.9999924,
+          973137826.9999924,
+          -549118520.0
+        ]
+      }
+    },
+    "median_pack_ns": 11304023,
+    "median_build_ns": {
+      "native": 1047196841,
+      "native-repeat": 999207171,
+      "packed": 1013075152
+    },
+    "fixture_sha256": "dba60382db0d17d2981cb33196278e2f88cd294d8083786f683d4c52a3b858b0",
+    "source_count_mismatches": 0
+  }
+}

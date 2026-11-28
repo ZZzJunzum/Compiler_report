@@ -1,0 +1,44 @@
+--- a/xla/backends/cpu/codegen/computation_kernel_emitter.cc
++++ b/xla/backends/cpu/codegen/computation_kernel_emitter.cc
+@@ -15,9 +15,11 @@
+ 
+ #include "xla/backends/cpu/codegen/computation_kernel_emitter.h"
+ 
++#include <algorithm>
+ #include <cstdint>
+ #include <memory>
+ #include <string>
++#include <tuple>
+ #include <utility>
+ #include <vector>
+ 
+@@ -160,13 +162,25 @@
+   TF_ASSIGN_OR_RETURN(std::string kernel_name,
+                       kernel_api_ir_builder.GetKernelName(instr_, "_kernel"));
+ 
++  // Hash-container iteration does not define a stable kernel ABI. Order both
++  // sides by buffer slice and shape before assigning argument positions.
++  auto ordered_parameters = [](const auto& parameters) {
++    std::vector<KernelApiIrBuilder::KernelParameter> ordered(parameters.begin(),
++                                                            parameters.end());
++    auto key = [](const auto& parameter) {
++      return std::make_tuple(parameter.slice.index(), parameter.slice.offset(),
++                             parameter.slice.size(),
++                             parameter.shape.ToString(/*print_layout=*/true));
++    };
++    std::sort(ordered.begin(), ordered.end(),
++              [&](const auto& a, const auto& b) { return key(a) < key(b); });
++    return ordered;
++  };
+   TF_ASSIGN_OR_RETURN(KernelApiIrBuilder::KernelPrototype kernel_prototype,
+                       kernel_api_ir_builder.EmitKernelPrototype(
+                           *llvm_module, kernel_name,
+-                          std::vector<KernelApiIrBuilder::KernelParameter>(
+-                              arguments.begin(), arguments.end()),
+-                          std::vector<KernelApiIrBuilder::KernelParameter>(
+-                              results.begin(), results.end()),
++                          ordered_parameters(arguments),
++                          ordered_parameters(results),
+                           BuildModuleMemoryRegionName(name(), instr_)));
+ 
+   llvm::IRBuilder<> ir_builder(*ctx);
