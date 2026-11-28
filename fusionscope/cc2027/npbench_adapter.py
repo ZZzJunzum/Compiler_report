@@ -8,6 +8,8 @@ REVISION = "f2d7f27d87ba4881991e62c18a607aa6ba52b260"
 NAMES = ("softmax", "compute", "arc_distance", "go_fast", "atax", "bicg", "mvt",
          "gesummv", "gemm", "k2mm", "k3mm", "doitgen", "hdiff", "covariance",
          "correlation", "jacobi_2d")
+LARGE_NAMES = ("softmax", "hdiff", "covariance", "correlation")
+LARGE_CASES = tuple(f"npbench-{name}-M" for name in LARGE_NAMES)
 CASES = tuple(f"npbench-{name}-S" for name in NAMES)
 
 
@@ -22,10 +24,10 @@ def request(case, assets):
     import jax
     import numpy as np
 
-    if case not in CASES:
+    if case not in (*CASES, *LARGE_CASES):
         raise ValueError(f"Unfrozen public case: {case}")
     jax.config.update("jax_enable_x64", True)
-    name = case.removeprefix("npbench-").removesuffix("-S")
+    name, preset = case.removeprefix("npbench-").rsplit("-", 1)
     root = assets / "npbench"
     revision = (root / "REVISION").read_text().strip()
     if revision != REVISION:
@@ -37,7 +39,7 @@ def request(case, assets):
              directory / f'{config["module_name"]}_numpy.py',
              directory / f'{config["module_name"]}_jax.py']
     hashes = {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
-    parameters = config["parameters"]["S"]
+    parameters = config["parameters"][preset]
     init = config["init"]
     initialized = getattr(module(paths[1]), init["func_name"])(*(parameters[key] for key in init["input_args"]))
     initialized = (initialized,) if len(init["output_args"]) == 1 else initialized
@@ -72,8 +74,8 @@ def request(case, assets):
         return result if isinstance(result, tuple) else (result,)
 
     provenance = {
-        "file": f"NPBench/{name}/S", "sha256": input_hash.hexdigest(),
-        "upstream_revision": revision, "source_hashes": hashes, "preset": "S",
+        "file": f"NPBench/{name}/{preset}", "sha256": input_hash.hexdigest(),
+        "upstream_revision": revision, "source_hashes": hashes, "preset": preset,
         "parameters": parameters,
         "inputs": {key: {"shape": list(a.shape), "dtype": str(a.dtype)}
                    for key, a in zip(dynamic, input_arrays, strict=True)},

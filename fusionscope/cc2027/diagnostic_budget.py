@@ -12,7 +12,7 @@ from itertools import combinations
 from statistics import median
 from time import perf_counter_ns
 
-from fusionscope.cc2027.npbench_adapter import CASES as PUBLIC_CASES
+from fusionscope.cc2027.npbench_adapter import CASES as SMALL_PUBLIC_CASES, LARGE_CASES
 from fusionscope.cc2027.efficientnet_request import CASE as EFFICIENTNET_CASE
 from fusionscope.cc2027.partition_probe import (
     ALIASES, compile_mode, model_request, partition_count, reduction_candidates, structure,
@@ -22,6 +22,7 @@ from fusionscope.hlo import Module
 from fusionscope.ispass2027.compiler_audit import artifact_sets, changes, functions, signatures
 
 
+PUBLIC_CASES = (*SMALL_PUBLIC_CASES, *LARGE_CASES)
 REQUESTS = ("bert-attention-s128", "resnet18-b1", "squeezenet11", "mobilenetv2")
 TRANSFER_REQUESTS = ("bert-ffn-s64", "bert-attention-s64", "squeezenet11-b4", "mobilenetv2-b4")
 SCREEN_REQUESTS = ("bert-ffn-s128", "squeezenet11-b2", "mobilenetv2-logits", "regnetx-400mf-logits")
