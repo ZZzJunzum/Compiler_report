@@ -27,16 +27,16 @@
 The benchmark uses distinct workloads for attribution, selection, and candidate ranking. A workload specifies the input shape, computation, and returned outputs. A cohort is one workload on one host and core allocation. Repeating a workload across cores or hosts adds evidence for the same workload. The model fixtures use fixed inputs and resident pretrained weights.
 
 \begin{evidencetable}
-\caption{The 16 complete model configurations. Counts are numbers of distinct request interfaces and shapes. BERT uses four token sequences per request.}
+\caption{The 18 complete model configurations. Counts are numbers of distinct request interfaces and shapes. BERT uses four token sequences per request.}
 \begin{tabularx}{\linewidth}{@{}lXr@{}}
 \toprule
 Model & Settings and returned outputs & Count\\
 \midrule
 BERT-Tiny & 16, 64, and 128 tokens, with final hidden state and either two feed-forward or eight attention counts & 6\\
 ResNet-18 & Batch one, logits and two count maps & 1\\
-SqueezeNet 1.1 & Batches one, two, and four, logits and eight count maps & 3\\
+SqueezeNet 1.1 & Batches one, two, and four with logits and eight count maps, plus batch one with logits only & 4\\
 MobileNetV2 & Batches one and four with logits and eight count maps, plus batch one with logits only & 3\\
-ShuffleNetV2 x0.5 & Batch one, logits and four count maps & 1\\
+ShuffleNetV2 x0.5 & Batch one, with logits and four count maps or logits only & 2\\
 RegNetX-400MF & Batch one, logits and four count maps, plus logits only & 2\\
 \bottomrule
 \end{tabularx}
@@ -79,10 +79,10 @@ Family & Shape & Readout & Scoped & PassOff & Floor & Scoped & PassOff & Floor\\
 \end{evidencetable}
 
 \begin{evidencetable}
-\caption{Eight-core partial caps. Entries give AMD / Intel paired differences from native in microseconds. An asterisk denotes a change exceeding the timing floor with the same sign in four or more processes and changed code. A dash denotes an unchanged task count.}
+\caption{Eight-core partial caps. Entries give AMD / Intel paired differences from native in microseconds. An asterisk denotes a change exceeding the timing floor with the same sign in four or more processes and changed code. The dagger marks a cap that retains the native count. Its measured difference is a timing control.}
 \begin{tabularx}{\linewidth}{@{}lYYYY@{}}
 \toprule
-Target & Native tasks & 1 task & 2 tasks & 4 tasks\\
+Target & Native tasks & Cap at 1 & Cap at 2 & Cap at 4\\
 \midrule
 \input{paper/cc2027_task_curve_rows.tex}
 \end{tabularx}
@@ -95,7 +95,7 @@ Target & Native tasks & 1 task & 2 tasks & 4 tasks\\
 The scoped protocol compiles the same input StableHLO under native assignment and a single-entry cap. The pre-assignment HLO comparison establishes that the input to the assigner matches. The post-assignment check identifies the selected entry operation and compares the other task annotations. LLVM and object checks establish which captured functions and object files change. The resulting latency includes the downstream consequences of the cap through compilation and execution.
 
 \begin{evidencetable}
-\caption{Intel allocation and runtime checks. Static footprint is unchanged across variants for the three audited allocation cases. Worker starts are per-request medians over 20 instrumented calls per executable. A dash denotes an unmeasured allocation case.}
+\caption{Intel allocation and runtime checks. Static footprint is unchanged across variants. Worker starts are per-request medians over 20 instrumented calls per executable.}
 \begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
 \toprule
 & \multicolumn{2}{c}{Allocation (bytes)} & \multicolumn{3}{c}{Worker starts}\\
@@ -103,17 +103,17 @@ The scoped protocol compiles the same input StableHLO under native assignment an
 Request & Total & Temporary & Native & Scoped & PassOff\\
 \midrule
 MaxAbs, large and heavy & 25,376,812 & 6,488,064 & 4 & 4 & 1\\
-BERT attention, 16 & -- & -- & 14 & 14 & 7\\
+BERT attention, 16 & 17,939,596 & 426,048 & 14 & 14 & 7\\
 BERT attention, 128 & 21,169,280 & 3,407,936 & 68 & 67 & 27\\
 ResNet-18, batch one & 51,403,436 & 4,014,096 & 1199.5 & 1200 & 1188.5\\
 \bottomrule
 \end{tabularx}
 \end{evidencetable}
 
-The four traced cases preserve their static scheduled entry order across variants. The three allocation cases have zero explicit entry HLO copies. The buffer plans report reserved bytes. They do not measure memory traffic. The worker counts include activity outside the selected fusion and can vary even with code-identical scoped and native lanes.
+The four traced cases preserve their static scheduled entry order across variants. All four cases have zero explicit entry HLO copies. The buffer plans report reserved bytes. They do not measure memory traffic. The worker counts include activity outside the selected fusion and can vary even with code-identical scoped and native lanes.
 
 \begin{evidencetable}
-\caption{Native selection and assignment on the same Intel core mask across unmodified JAX/JAXLIB versions. Entries report the number of eligible fusions, their task counts, and the total number of partitioned entry kernels. A dash denotes zero eligible fusions.}
+\caption{Native selection and assignment on the same Intel core mask across unmodified JAX/JAXLIB versions. Entries report the number of eligible fusions, their task counts, and the total number of partitioned entry kernels.}
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
 \toprule
@@ -142,7 +142,7 @@ Request & Native tasks & Scoped $-$ Native & PassOff $-$ Scoped & Floor\\
 The shape and architecture follow-up runs six complete requests on both hosts. For a prefix $P$, recovery is the largest resolved slowdown among $P$ divided by the largest resolved slowdown in the same sweep. The score is zero when no cap in the prefix resolves and the reference sweep resolves at least one. Automatic abstention spends zero builds.
 
 \begin{evidencetable}
-\caption{Shape and architecture transfer. Cells show recovery fractions with one / three scoped builds. The last column is the strongest first-sweep cap in milliseconds. The marker a denotes automatic abstention.}
+\caption{Shape and architecture transfer. Cells show recovery fractions with one / three scoped builds. The last column is the strongest first-sweep cap in milliseconds. An abstention spends zero builds.}
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabularx}{\linewidth}{@{}llYYYYYY@{}}
 \toprule
@@ -188,7 +188,7 @@ Method & Rec. & Hits & Cost & Rec. & Hits & Cost & Rec. & Hits & Cost\\
 \end{evidencetable}
 
 \begin{evidencetable}
-\caption{Independent confirmation on new four-core masks. Prefixes are saved before scoped timing. Results are the largest resolved effect among the measured candidates in each prefix, in milliseconds. A dash denotes no resolved cap in that prefix.}
+\caption{Independent confirmation on new four-core masks. Prefixes are saved before scoped timing. Results are the largest resolved effect among the measured candidates in each prefix, in milliseconds. An unresolved prefix contains no cap that meets the timing criterion.}
 \begin{tabularx}{\linewidth}{@{}lXrrrr@{}}
 \toprule
 Host & Request & Caps in union & Floor (ms) & Native (ms) & Differential (ms)\\
@@ -197,10 +197,24 @@ Host & Request & Caps in union & Floor (ms) & Native (ms) & Differential (ms)\\
 \end{tabularx}
 \end{evidencetable}
 
+\paragraph{Uniform baseline.}
+Selecting distinct caps uniformly without replacement gives expected recovery of 13.3\%, 19.2\%, and 29.7\% at two, three, and five builds on these eight full sweeps. For \(n\) candidates, sort the resolved slowdowns together with a zero for each unresolved cap. At budget \(b\) the \((i+1)\)-th value is the maximum in \(\binom{i}{b-1}\) of the \(\binom{n}{b}\) possible subsets. We average the expected recovery over the eight cohorts.
+
 On both hosts the BERT prefixes share the cap for \texttt{wrapped\_reduce-window.2}. For MobileNetV2 logits, AMD resolves the transpose in both prefixes. Intel resolves \texttt{broadcast\_clamp\_fusion.9} in the differential prefix only. Because the confirmation times the union of the two prefixes, it tests usable recommendations within the budget. The full-sweep winner in the corresponding earlier cohort is a separate measurement.
 
 \clearpage
-\section{Offline replay}
+\section{Replication and offline replay}
+The follow-up uses a new four-core mask per host. We repeat the MobileNetV2 batch-one auxiliary request and test two new logits-only interfaces on fixed fixtures. Each row uses 20 profiled calls per executable, a full cap sweep, and five fresh timing processes.
+\begin{evidencetable}
+\caption{Follow-up with a three-build budget. Floor, signed independent native rebuild difference, and strongest resolved slowdown are in milliseconds. Recovery is percent of the same cohort's full-sweep reference.}
+\begin{tabularx}{\linewidth}{@{}Xlrrrrrr@{}}
+\toprule
+Request & Host & Caps & Floor & Rebuild & Best & Native & Diff.\\
+\midrule
+\input{paper/cc2027_supp_replication.tex}
+\end{tabularx}
+\end{evidencetable}
+
 Extract \texttt{cc-differential-screen.zip} to replay the eight fresh sweeps and four independent confirmations listed in \texttt{availability.json}. The archive provides input StableHLO, native scheduled HLO, timing and build records, audit files, and sanitized native and pass-off Perfetto traces. Confirmation also includes the prefixes saved before scoped timing.
 
 Extract \texttt{cc-benchmark-expansion.zip} for the earlier shape and architecture cohorts used in the retrospective replay. Both archives operate on recorded data and the commands work without access to the benchmark CPUs or an XLA build.
@@ -231,7 +245,7 @@ cmp confirmation.json actual-confirmation.json
 cmp retrospective.json actual-retrospective.json
 \end{verbatim}
 
-\paragraph{Reading one diagnostic.} Start with a request and inspect its native task counts. For a named fusion, compare its optimized function and object against the corresponding scoped variant. Check the modeled output and then read the paired effect alongside the native aliases. For a ranking investigation, reconstruct the prefixes from the profiles before opening the scoped results. In the fresh AMD RegNetX case, the native prefix has no resolved cap and the differential prefix contains the full-sweep winner. For the Intel MobileNetV2 fresh sweep, inspect the reported floor alongside the two zero recoveries. Its independent three-build confirmation has one differential recommendation above the floor and no such native recommendation.
+The follow-up archives, \texttt{cc-screen-replication-amd.zip} and \texttt{cc-screen-replication-intel.zip}, each replay three full sweeps. Extract them separately and use the \texttt{--case} commands in their README files to reconstruct each table entry.
 
 \paragraph{Applicability.} The version comparison tests selection and annotation differences on the same hardware. The intervention timings use one patched release. The local cap can reduce a native proposal, and no result in this supplement tests increasing it. Under a noisy timing floor, the procedure can still verify scope at the code level while leaving the request effect unresolved. Consequently, differences among costs and recovery scores are reported for the measured requests and allocations.
 

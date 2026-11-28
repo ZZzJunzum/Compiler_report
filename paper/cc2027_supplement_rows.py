@@ -26,10 +26,32 @@ def write(name, rows):
 
 
 def ms(value):
-    return "--" if value is None else f"{value / 1e6:.3f}"
+    return r"\emph{Unresolved}" if value is None else f"{value / 1e6:.3f}"
+
+
+def replication_rows():
+    labels = {
+        "mobilenetv2": "MobileNetV2, logits and counts",
+        "squeezenet11-logits": "SqueezeNet, logits only",
+        "shufflenetv2-x05-logits": "ShuffleNetV2, logits only",
+    }
+    data = load("screen-replication")
+    for case, label in labels.items():
+        for host, requests in data.items():
+            result = requests[case]
+            scores = [result["methods"][method]["3"]["recovered"]
+                      for method in ("native-profile", "differential")]
+            cells = [label, host.upper() if host == "amd" else "Intel", str(result["eligible"]),
+                     ms(result["floor_ns"]), f'{result["native_repeat_ns"] / 1e6:+.3f}']
+            if result["strongest_ns"] is None:
+                cells.append(r"\multicolumn{3}{c}{\emph{No resolved cap}}")
+            else:
+                cells.extend([ms(result["strongest_ns"]), *(f"{score * 100:.1f}" for score in scores)])
+            yield " & ".join(cells)
 
 
 def main():
+    write("replication", replication_rows())
     fresh = load("screen-fresh")
     rows = []
     for host, requests in fresh["requests"].items():
@@ -86,7 +108,7 @@ def main():
         cells = [label]
         for version in versions:
             entry = version[case]
-            tasks = ", ".join(map(str, entry["candidates"].values())) or "--"
+            tasks = ", ".join(map(str, entry["candidates"].values())) or r"\emph{None}"
             cells.extend((str(len(entry["candidates"])), tasks, str(entry["partitioned_entry_kernels"])))
         rows.append(" & ".join(cells))
     write("versions", rows)

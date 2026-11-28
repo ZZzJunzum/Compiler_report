@@ -1,4 +1,4 @@
-"""Summarize archived XLA allocation and entry-copy evidence for three cases."""
+"""Summarize archived XLA allocation and entry-copy evidence for the four traced cases."""
 import argparse
 import json
 from pathlib import Path
@@ -12,6 +12,7 @@ from fusionscope.ispass2027.compiler_audit import artifact_sets
 def report(synthetic, models):
     output = {}
     cases = ((synthetic / "audit/four", "maxabs-large-heavy"),
+             (models / "audit", "bert-attention-s16"),
              (models / "audit", "bert-attention-s128"),
              (models / "audit", "resnet18-b1"))
     for folder, name in cases:

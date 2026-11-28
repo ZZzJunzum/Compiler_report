@@ -52,7 +52,7 @@ def transfer():
                 if best is None:
                     fields.append("--")
                 elif method == "target" and not row["prefix_build_ns"]["target"]["1"]:
-                    fields.append("a")
+                    fields.append(r"\emph{Abstains}")
                 else:
                     fields.append(" / ".join(f"{pair[key]:.2g}" for key in ("1", "3")))
             fields.append("--" if best is None else f"{best / 1e6:.2f}")
@@ -79,9 +79,9 @@ def task_curve():
             for host, cohort in enumerate(cohorts):
                 row = cohort[case]["modes"][mode]
                 delta = row["delta_ns"] / 1000
-                value = "--" if row["tasks"] == native[host] else f"{delta:.1f}"
+                value = f"{delta:.1f}"
                 cells.append(value + (r"\textsuperscript{*}" if row["resolved"] else ""))
-            values.append(" / ".join(cells))
+            values.append(" / ".join(cells) + (r"$^\dagger$" if mode == "cap4" and native[0] < 4 else ""))
         yield " & ".join(values) + r" \\"
 
 

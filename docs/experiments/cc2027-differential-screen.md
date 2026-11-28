@@ -32,3 +32,5 @@ Both independent BERT profiles recommend the window reduction on AMD (0.494 ms) 
 Fresh, retrospective, and confirmation reports matched byte for byte on replay from separately extracted archives. The CC supplement records the workload inventory, timing rules, detailed tables and replay commands.
 
 [Fresh](../../results/cc2027/partition/screen-fresh.json) · [Retrospective](../../results/cc2027/partition/screen-retrospective.json) · [Confirmation](../../results/cc2027/partition/screen-confirmation.json) · [Availability](../../results/cc2027/partition/screen-availability.json)
+
+Post-hoc baseline: exact enumeration by maximum rank gives uniform random expected recovery of 13.3%, 19.2%, and 29.7% at budgets two, three and five on the eight fresh cohorts. Each prefix is a uniformly drawn subset of natively partitioned entry fusions. Unresolved caps contribute zero when the reference resolves. This comparison uses the recorded full sweeps and does not estimate additional runtime costs. [Calculation](../../paper/cc2027_random_baseline.py) · [Reported values](../../results/cc2027/partition/screen-uniform.json)

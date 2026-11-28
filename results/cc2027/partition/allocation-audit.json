@@ -16,6 +16,23 @@
       "entry_copies": []
     }
   },
+  "bert-attention-s16": {
+    "native": {
+      "total_bytes": 17939596,
+      "temp_bytes": 426048,
+      "entry_copies": []
+    },
+    "target-off": {
+      "total_bytes": 17939596,
+      "temp_bytes": 426048,
+      "entry_copies": []
+    },
+    "pass-off": {
+      "total_bytes": 17939596,
+      "temp_bytes": 426048,
+      "entry_copies": []
+    }
+  },
   "bert-attention-s128": {
     "native": {
       "total_bytes": 21169280,
