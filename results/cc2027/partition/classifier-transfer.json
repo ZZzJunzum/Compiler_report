@@ -1,0 +1,98 @@
+{
+  "amd": {
+    "shufflenetv2-x05-logits": {
+      "native_ns": 3965266.0,
+      "paired_savings_ns": [
+        934145.5,
+        593539.5,
+        1179938.0,
+        873008.0,
+        853213.5
+      ],
+      "alias_floor_ns": 28195.5,
+      "native_rebuild_ns": 50995.5,
+      "pack_ns": 4561471,
+      "build_delta_ns": -6728656,
+      "classifier_transposes": {
+        "native": {
+          "transpose_copy_fusion": 2
+        },
+        "native-repeat": {
+          "transpose_copy_fusion": 2
+        },
+        "packed": {}
+      }
+    },
+    "efficientnet-b0-logits": {
+      "native_ns": 32288701.0,
+      "paired_savings_ns": [
+        416001.0,
+        358290.5,
+        1244907.5,
+        348839.5,
+        925094.0
+      ],
+      "alias_floor_ns": 454953.0,
+      "native_rebuild_ns": -74658.0,
+      "pack_ns": 3351990,
+      "build_delta_ns": -10757946,
+      "classifier_transposes": {
+        "native": {
+          "transpose_copy_fusion": 2
+        },
+        "native-repeat": {
+          "transpose_copy_fusion": 2
+        },
+        "packed": {}
+      }
+    }
+  },
+  "intel": {
+    "shufflenetv2-x05-logits": {
+      "native_ns": 8257849.0,
+      "paired_savings_ns": [
+        1839989.0,
+        1800573.5,
+        1710255.5,
+        1570665.5,
+        1710904.5
+      ],
+      "alias_floor_ns": 111453.0,
+      "native_rebuild_ns": -170018.5,
+      "pack_ns": 8076144,
+      "build_delta_ns": -19890450,
+      "classifier_transposes": {
+        "native": {
+          "transpose_copy_fusion": 2
+        },
+        "native-repeat": {
+          "transpose_copy_fusion": 2
+        },
+        "packed": {}
+      }
+    },
+    "efficientnet-b0-logits": {
+      "native_ns": 63843060.5,
+      "paired_savings_ns": [
+        1404561.5,
+        -1716521.5,
+        618217.0,
+        -594937.0,
+        -1409377.0
+      ],
+      "alias_floor_ns": 1739764.0,
+      "native_rebuild_ns": -154205.0,
+      "pack_ns": 6445365,
+      "build_delta_ns": -40742016,
+      "classifier_transposes": {
+        "native": {
+          "transpose_copy_fusion": 2
+        },
+        "native-repeat": {
+          "transpose_copy_fusion": 2
+        },
+        "packed": {}
+      }
+    }
+  }
+}

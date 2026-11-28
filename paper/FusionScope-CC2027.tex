@@ -3,6 +3,7 @@
 \acmConference[CC 2027]{ACM SIGPLAN International Conference on Compiler Construction}{2027}{}
 \renewcommand\footnotetextcopyrightpermission[1]{}
 \input{paper/cc2027_table_style.tex}
+\usepackage{placeins}
 \setlength{\emergencystretch}{2em}
 \title{Attributing CPU Task Assignment to Individual Fusions in XLA}
 \author{Anonymous Author(s)}
@@ -11,27 +12,51 @@
 \newcommand{\Scoped}{\textsc{Scoped}}
 \newcommand{\PassOff}{\textsc{PassOff}}
 \newcounter{ccalgorithm}
-
+\newcommand{\FigurePlaceholder}[2]{%
+\begingroup\setlength{\fboxsep}{0pt}%
+\fbox{\begin{minipage}[c][#1][c]{\dimexpr\linewidth-2\fboxrule\relax}
+\centering\small\textcolor{gray}{Figure placeholder: #2}
+\end{minipage}}\endgroup}
 \begin{document}
 \begin{abstract}
-Disabling an XLA CPU pass changes task assignment across the module. Its timing effect can be difficult to attribute to a particular fusion. We present a diagnostic that selects an auxiliary reduction from optimized HLO, caps one fusion within the original module, and verifies the generated code before timing. Across 120 workload, host, and affinity conditions on AMD and Intel, the whole-pass contrast often includes changes to other functions. In a large MaxAbs workload, the terminal reduction already uses one task. The diagnostic locates most of the whole-pass slowdown in a preceding window reduction. At a fixed eight-core allowance, reducing that fusion's assignment from three tasks to two costs 0.96--1.27 ms, while serializing it costs 3.81--5.81 ms. In ShuffleNetV2, the diagnostic identifies the classifier weight transpose. Moving it to model load cuts request latency by 0.83--1.88 ms across the two CPUs. A differential profile prioritizes scoped caps under a fixed build budget; across eight prospectively specified host/request cohorts it recovers a mean 86.0\% of the strongest resolved effect versus 62.5\% for native profiling.
+A global compiler-pass toggle changes several scheduling decisions at once. Its timing contrast cannot identify which fusion caused a request-level slowdown. We present a scoped XLA CPU diagnostic that caps one fusion's native task assignment, checks generated code, and measures the request. Controlled experiments cover 120 workload, host, and affinity conditions; the model suite contains 19 complete configurations across seven architectures. For large MaxAbs, the nominal target is already serial: an upstream window reduction accounts for most of the global slowdown. Differential profiling prioritizes local caps under a compilation budget. In eight prespecified host/request cohorts, three-build recovery averages 86.0\% versus 62.5\% for native profiling; later architectures expose ties. A diagnosed ShuffleNetV2 transpose yields a source change with 20.6--22.0\% request savings across two interfaces and both CPUs. The same change does not resolve a gain for EfficientNet. The evidence distinguishes locating assignment-sensitive work from validating a deployable improvement.
 \end{abstract}
+
+\begin{teaserfigure}
+\FigurePlaceholder{1.25in}{scoped diagnosis and verified source change}
+\caption{Planned teaser, using measured cases. Left: a whole-pass toggle changes MaxAbs primary, producer and window kernels while its terminal reduction already has one task. A scoped cap locates a 2.86/3.74 ms window effect on AMD/Intel. Right: the ShuffleNet classifier transpose motivates prepacking its resident weight, saving 0.83/1.88 ms with count outputs. The panels distinguish an assignment intervention from a subsequent source-level optimization; they are different experiments.}
+\label{fig:teaser}
+\end{teaserfigure}
+
 \maketitle
 
 \section{Introduction}
-Tensor compilers fuse operators and assign partitions to the generated work. A developer investigating latency can disable a compiler pass and compare the resulting executable against the default. For a module with several fusions, a pass toggle can change the parallel execution of producers, a reduction, and the primary output at once. Splitting the program into separately compiled functions introduces another set of changes, including dispatches, copies, and duplicated producers. The developer still needs to know how much of the observed difference is associated with the fusion they intend to change.
+Tensor compilers fuse operators and schedule the generated work. When a compiled request is slow, disabling a compiler pass is a convenient diagnostic: rebuild, rerun and compare. The change is easy to observe but hard to attribute. A module may contain several parallel fusions, and the global toggle changes their assignments together. Separately compiling a suspect operation changes its producers, dispatches and materialization. Neither contrast directly measures that fusion's assignment in the original request.
 
-Consider a compiled image or sequence model that returns its prediction and a statistic of an intermediate tensor. Computing the statistic requires a reduction. Even when it returns a few integers, the additional consumers can change intermediate allocations and generate a parallel loop. XLA CPU uses an estimated workload and the shape of the generated output to assign tasks~\cite{xlataskassign}. Prior work already documents assignment overhead for particular small programs~\cite{autonumericszero}. We focus on attributing timing changes to an individual assigned fusion after it has been combined with other work in the same module.
+The problem arises when predictions and observations share one graph. An auxiliary reduction can be a small terminal kernel after a much larger parallel producer. A source-level maximum does not identify which scheduled kernel benefits from parallel work. XLA CPU assigns tasks from an estimated workload and the generated output shape~\cite{xlataskassign}. Its annotations describe decisions but do not establish their request-level timing effects.
 
-We contribute a diagnostic that selects a reduction on the auxiliary output slice, caps only that fusion, and checks compiler artifacts. We compare native assignment, a cap on one target, and disabling the pass across the module. A benchmark of controlled reductions, selector controls, and complete requests measures when the global intervention overstates the target effect. A differential-profile ranking uses the global toggle to propose scoped caps within a fixed compilation budget. We test its recovery and cost against native profiling, task counts and output bytes, then confirm recommendations without a scoped sweep. We also test a source change that removes the diagnosed ShuffleNetV2 transpose from the request.
+We study an intervention at this decision boundary. The driver identifies an entry fusion, changes only its proposed task count, and recompiles the same StableHLO. It checks other task annotations, optimized functions, object files and outputs before interpreting the request contrast. For an auxiliary output, dependency analysis selects a unique reduction or abstains. For a general request, a differential profile orders candidates for scoped verification.
 
-\section{A Scoped Assignment Diagnostic}
-\subsection{The Attribution Problem}
-We distinguish source operations, scheduled HLO instructions, and generated kernels. An operation such as a row maximum can become several kernels. A fusion name identifies one concrete target in one native module. A diagnosis therefore first establishes which compiled fusion an intervention changes, then measures the resulting request.
+Our contribution is a way to obtain and verify a local scheduling counterfactual inside a complete XLA CPU module. The evaluation addresses three questions: what a global toggle hides; which fusions merit limited diagnostic builds; and whether a diagnosed fusion suggests a validated source change. We measure successful fixes and failed transfer. We do not infer that every hot fusion benefits from parallelism, or that removing every expensive fusion improves the request.
 
-Let the native task assignment be a vector \(s\), with a value of one for each serial instruction. For a selected fusion \(f\), the diagnostic changes \(s_f\) to one while preserving every other proposal. Disabling the pass sets the entire vector to one. The two experiments coincide when \(f\) is the only partitioned instruction and applying the cap emits the same code as disabling the pass. If \(f\) is already serial, the local experiment leaves the vector unchanged. A global pass toggle can still be useful as a first check for assignment sensitivity, but by itself provides no evidence that work in \(f\) is responsible.
+\section{Scoped Assignment Diagnosis}
+\label{sec:method}
+\subsection{Intervention and scope}
+Let \(M\) be an input StableHLO module, \(s\) the vector of native task proposals, and \(f\) an entry fusion. A cap \(k\) replaces \(s_f\) with \(\min(s_f,k)\), preserving other proposals. The patch runs after native assignment is computed and before it is applied. A cap of one removes \(f\)'s parallel entry. The driver rejects malformed caps and names that do not identify entry fusions.
 
-\subsection{Selection and Intervention}
+For request \(x\), let \(T(E,x)\) denote median synchronized execution time. We compare
+\begin{align*}
+\Delta_f &= T(\Scoped_f,x)-T(\Native,x),\\
+\Delta_{\rm rest} &= T(\PassOff,x)-T(\Scoped_f,x).
+\end{align*}
+Here \(\Scoped_f\) uses \(k=1\); \(\PassOff\) disables the entire assigner. The first contrast measures consequences of one decision on the native background. The second removes all remaining assignments after making \(f\) serial. Their sum equals the global contrast. Effects of independently capped fusions need not be additive.
+
+The intervention boundary is an assignment proposal. Buffer placement or runtime scheduling can respond to that decision, so the driver reports artifacts and latency together. A target already assigned one task is a control: capping it cannot remove parallelism from that target.
+
+\subsection{Selecting the target}
+The auxiliary selector expects a top-level result tuple with the primary result first. Reverse traversals mark entry instructions that feed the primary and auxiliary outputs. Eligible fusions lie exclusively on the auxiliary slice and contain a reduction in their called computation. Exactly one is selected; zero or several cause abstention. A developer may explicitly name a different entry fusion.
+
+Selection is conservative at the fusion boundary. A tuple-valued fusion used by both outputs is shared even when different projections reach those outputs. Names identify one native compilation only. The driver checks that each comparison still refers to the same entry structure; it does not assign stable identities across shape or compiler changes.
 
 \begin{figure}[t]
 \centering
@@ -44,88 +69,73 @@ Let the native task assignment be a vector \(s\), with a value of one for each s
  & \textbf{Input} StableHLO \(M\), request \(x\), cap \(k\), selection mode, screening budget \(B\ge2\)\\
 1 & \(N \gets \mathrm{CompileNative}(M)\). Read entry graph \(G\) and task counts \(s\).\\
 2 & \textbf{If} selecting an auxiliary target, compute its exclusive backward slice in \(G\). Keep entry fusions containing a \texttt{reduce}. Abstain unless exactly one remains.\\
-3 & \textbf{If} screening a request, compile \(P\) with assignment disabled. Profile \(N,P\) and rank partitioned entry fusions by span change \(m_f(P)-m_f(N)\) (Section~\ref{sec:diff-profile}). Keep at most \(B-1\).\\
+3 & \textbf{If} screening a request, compile \(P\) with assignment disabled. Profile \(N,P\) and rank partitioned entry fusions by span change \(m_f(P)-m_f(N)\) (Section~\ref{sec:screen-method}). Keep at most \(B-1\).\\
 4 & \textbf{For each} selected \(f\), recompile \(M\) with \(s_f\) capped at \(\min(s_f,k)\). Use \(k=1\) for screening.\\
 5 & Verify scope and outputs. Measure paired request effects against \(N\). Report the code change and timing floor.\\
 \bottomrule
 \end{tabularx}
 \end{figure}
 
-\paragraph{Inputs and outputs of the diagnostic.}
-The caller supplies a pure, statically shaped CPU computation and a representative request. The output convention puts the primary result first and auxiliary results after it. The driver returns the selected fusion, native and modified annotations, and the measured request deltas. An artifact audit records exactly which optimized functions and objects change. A developer can choose an explicit entry fusion to follow up on changes outside the default auxiliary target. The fusion identifier refers to this compilation and carries no identity across compiler versions or input shapes. Algorithm~\ref{alg:diagnosis} gives both selection paths. The screening budget counts candidate builds after the shared native build. Separate audit builds and timing repetitions verify the selected caps.
-\paragraph{Discovering the target.}
-We compile the original program once and read the optimized HLO. The request returns a top-level tuple whose first component is the main output. A reverse traversal of entry operands marks the dependencies of the primary and auxiliary outputs. We select a unique entry fusion on the auxiliary slice and outside the primary slice whose called computation contains a reduction. An ambiguous candidate set, a shared reduction, and a program with no candidate yield a diagnostic refusal. Optimization can split a source reduction into several kernels, so the selected fusion is reported by name together with the other kernels and their task annotations.
+\subsection{Ordering a general request}
+\label{sec:screen-method}
+A native profile ranks current cost. A scheduling diagnosis seeks sensitivity to an assignment change. Differential profiling ranks the increase in median inclusive HLO span:
+\[
+ d_f=\operatorname{median} m_f(\PassOff)
+     -\operatorname{median}m_f(\Native).
+\]
+Each profile contains 20 synchronized calls. Candidates in both traces come first, sorted by decreasing \(d_f\), then native span, then stable native task-count order. Candidates missing a span follow in native-span order. Global span changes propose local experiments; they do not themselves establish local effects.
 
-The entry scan traverses operand references once per output group and inspects the bodies of eligible fusions. The dependency analysis is deliberately at the instruction level. For example, the two uses of a tuple-valued fusion can lead to two different output components. We classify that fusion as shared when it appears in both backward slices, even when a finer analysis could prove that the paths exercise different internal instructions. Intermediate names are local to the probe compilation. The driver verifies that they still identify the same entry operations in the comparison compilation.
+The budget counts additional candidate compilations after a shared native build. Native profiling can verify \(B\) caps. Differential profiling spends one build on the global toggle and verifies at most \(B-1\). An ablation filters candidates whose optimized function stays unchanged under the global toggle. This filter requires an additional artifact audit.
 
-\paragraph{Intervening in XLA.}
-The patch changes the map of instruction-to-task counts after the CPU assigner computes its native proposals and before it applies them. It resolves the selected name in the entry computation. For one requested task it removes that fusion's map entry. Other entries retain their native values. A positive cap above one leaves the task count at the smaller of the two values. The compiler rejects a malformed cap and a name that does not resolve to an entry fusion. This lets the driver target a primary or producer fusion during follow-up analysis with the same intervention. Here one task refers to the selected instruction's assignment. The host runtime still has the same core allowance and any parallel work outside the scope runs as compiled.
+\subsection{Verification}
+The driver checks StableHLO identity, target assignment, other entry annotations and output agreement. Optimized LLVM function hashes and object bytes identify generated-code changes. Helper symbols are scoped by their LLVM module when multiple modules define the same name. Independently built native executables and same-executable aliases provide distinct timing controls.
 
-\subsection{Measuring the Counterfactual}
+A full-sweep positive effect resolves if code changes, its paired median exceeds the maximum native-alias difference, and at least four of five process differences are positive. Other experiments retain their declared floors (Appendix~\ref{app:protocol}). Unresolved timing is explicit; completed noisy cohorts are not omitted or assigned zero effect.
 
-\paragraph{Comparing counterfactuals.}
-Let \(\Native\) compile the original program with normal assignment, \(\Scoped\) cap the selected fusion at one task, and \(\PassOff\) disable the whole assignment pass. We compare those variants using identical input StableHLO and the same arguments. For a process with timing summary \(t\), we use
-\begin{align*}
-\Delta_{\mathrm{target}} &= t(\Scoped)-t(\Native),\\
-\Delta_{\mathrm{rest}} &= t(\PassOff)-t(\Scoped).
-\end{align*}
-The second contrast removes assignment elsewhere after making the target serial. Positive differences favor retaining assignment. We summarize the paired differences over processes. Because schedules can interact, caps on other individual fusions are measured separately and we do not add their effects.
+\section{Benchmark Construction}
+\label{sec:benchmark}
+A workload fixes computation, input shape and output interface. A host, core mask, process or cap gives another measurement of that workload. The three families in Table~\ref{tab:inventory} separate attribution, selection and complete-request transfer.
 
-\paragraph{Audit and timing.}
-The driver verifies identity and partition annotations of other entry kernels when targeting a fusion. Separate compilations record optimized LLVM, object files, and buffer reports. The audit compares optimized functions and object bytes independently. In the 48 synthetic audits and 14 complete-model audits, the full HLO snapshots immediately before task assignment match byte for byte between the native and scoped compilations. This check complements the shared input StableHLO and the post-assignment annotation comparison. Buffer placement can still change with a target intervention, so the effect covers the consequences of changing its assignment through compilation and execution. A matched check compares outputs against a reference on every measured input. Diagnostic compilation and file I/O sit outside the timing loops.
-
-\paragraph{Interpretation.}
-The scoped contrast is the effect of a compiler decision on the request under the tested settings. Its unit is end-to-end time for the compiled call. The downstream consequences of the decision, including buffer assignment and scheduling, are part of that effect. Comparing artifacts helps determine whether a claimed timing change has a corresponding code change. A generated function can remain byte-identical even when an annotation changes. The same-executable aliases characterize repeated timing of one executable. The separate code capture checks whether recompiling with a cap changes the emitted functions or objects.
-
-\input{paper/cc2027_benchmark.tex}
-
-\section{Controlled Attribution Experiments}
-\label{sec:controlled}
-\begin{table*}[t]
-\caption{All 12 four-core reduction workloads measured on each CPU. Values are medians of paired process differences in microseconds. Scoped and PassOff are both relative to Native. The floor comes from identical native lanes.}
-\label{tab:matched}
-\centering
-\small
-\begin{tabular}{@{}lllrrrrrr@{}}
-\toprule
-& & & \multicolumn{3}{c}{AMD} & \multicolumn{3}{c}{Intel}\\
-\cmidrule(lr){4-6}\cmidrule(lr){7-9}
-Family & Shape & Readout & Scoped & PassOff & Floor & Scoped & PassOff & Floor\\
-\midrule
-\input{paper/cc2027_panel_rows.tex}
-\end{tabular}
-\end{table*}
-
-\subsection{What Whole-Pass Disabling Changes}
-The original one- and four-core panel has 48 workload, host, and affinity cells, with 240 timing runs and 48 separate artifact audits. At one core there are no native partition annotations and the optimized functions and objects match across all variants. Three AMD comparisons still exceed their alias floors. We retain these differences as empirical false signals in an identical-code control.
-
-At four cores, the selected fusion receives four tasks in the medium and large Moments workloads on both CPUs, irrespective of readout size. With the scoped cap, the selected LLVM function and its object change in all eight of those host/workload conditions, with the other audited functions and objects matching. All other scoped variants preserve the captured optimized functions and objects. On each CPU, eight of twelve conditions show a whole-pass minus scoped timing difference beyond the empirical floor. Seven of those eight also have a non-target optimized function change. No condition has a resolved directional reversal between the two interventions.
-
-Table~\ref{tab:matched} shows two ways the global toggle can overstate the effect. For medium Moments with the light readout, both interventions add roughly 11\us{} on both hosts. Making the readout heavy changes the whole-pass effect to 64.86\us{} and 248.38\us{}. The targeted effect is much smaller. On Intel its measured 7.37\us{} lies below the floor.
-
-Full-row MaxAbs illustrates a different path. In the large case, optimized XLA first computes the affine/absolute-value array, then reduces consecutive windows of 32 columns, and finally reduces the 32 partial values per row. The selector identifies the terminal reduction, which had one task. With the heavy readout, the whole-pass intervention changes the pointwise primary, the auxiliary producer, and the window reduction. The two scoped differences lie within their empirical floors. The corresponding whole-pass differences are 2.77 and 4.52 ms.
-
-\subsection{Repeatability across core allowances}
-We recompile the complete reduction panel with nested masks of two, four, and eight physical cores on each host. This adds 72 workload, host, and affinity cells, 360 timing runs, and 72 compiler audits. The new four-core cohort checks repeatability. We use the same inputs, timing protocol, and alias calibration as in Section~\ref{sec:benchmark}.
+\begin{figure*}[t]
+\FigurePlaceholder{1.15in}{benchmark construction and evidence provenance}
+\caption{Planned benchmark diagram. Three branches create (a) 12 controlled reductions, (b) 19 complete model configurations from pinned inputs and resident pretrained parameters, and (c) 18 selection-boundary graphs. Native compilation supplies dependencies and task counts; scoped builds feed output, code-scope and timing checks. Host and affinity repeats are measurement axes, not additional workloads. Appendix~\ref{app:protocol} lists configurations.}
+\label{fig:benchmark}
+\end{figure*}
 
 \begin{table}[t]
-\caption{Core scaling. Each row contains 12 workloads. Scoped counts changes to the selected LLVM function. Timing counts whole-pass minus scoped contrasts above the alias floor. Both also requires a non-target LLVM change.}
-\label{tab:scaling}
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrrr@{}}
+\caption{Workload families and purpose. Complete models span seven architectures.}
+\label{tab:inventory}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}lrX@{}}
 \toprule
-Host & Cores & Scoped & Timing & Both & Sign flips\\
+Family & Configs. & Controlled question\\
 \midrule
-\input{paper/cc2027_scaling_rows.tex}
-\end{tabular}
+Reductions & 12 & Fixed auxiliary work, changed primary readout\\
+Complete models & 19 & Request diagnosis and interface transfer\\
+Selection controls & 18 & Unique, shared, ambiguous and tuple paths\\
+\bottomrule
+\end{tabularx}
 \end{table}
 
-Table~\ref{tab:scaling} shows that 6--7 workloads in every row have both a resolved residual contrast and a non-target code change. In large MaxAbs with a heavy readout, the residual contrast grows from 2.98 to 4.06 ms on AMD and from 3.92 to 5.11 ms on Intel between two and eight cores. The selected terminal reduction emits the same code throughout. Three measured sign flips cross the alias floor, but all have identical scoped code. The artifact check therefore prevents assigning those sign changes to the targeted decision.
+\paragraph{Controlled reductions.}
+Moments computes row sums and squared sums; MaxAbs computes row maximum absolute value after an affine transform. Three auxiliary shapes (\(4\times160\), \(288\times160\), \(1536\times1024\)) cross independent primary readouts of \(4\times128\) and \(1536\times1024\). This varies collateral work while fixing each auxiliary computation. Seeded FP64 NumPy evaluation supplies the reference.
 
-\subsection{Localizing the Difference}
-We select three cases for localization after reviewing the first AMD panel and repeat them in five fresh processes per case on a different four-core allocation on each host. This time we separately cap every natively partitioned entry fusion. For large MaxAbs with a heavy readout, capping the window reduction alone adds 2.86 ms on AMD and 3.74 ms on Intel. Whole-pass disabling adds 2.98 and 4.34 ms in the same cohort. The comparison with the light readout also attributes most of the delay to this window, with effects of 2.75 and 3.62 ms against whole-pass changes of 2.72 and 3.89 ms. For medium Moments with a heavy readout, capping the primary adds 57.23 and 206.21\us{}. Capping the auxiliary reduction adds 12.92 and 3.98\us{}, and the latter lies within the 28.67\us{} floor. The program can therefore contain important parallel work outside the targeted reduction, on either the primary or auxiliary dependency slice. Table~\ref{tab:individual} reports every tested kernel. One secondary producer effect exceeds the floor on Intel in both MaxAbs cases. The window reduction still gives the largest single-cap slowdown by more than a factor of ten wherever a second individual effect exceeds the floor.
+\paragraph{Complete requests.}
+BERT-Tiny uses four sequences at 16/64/128 tokens, with feed-forward or attention count outputs. Vision models include ResNet-18, SqueezeNet, MobileNetV2, ShuffleNetV2, RegNetX-400MF and EfficientNet-B0. Interfaces return logits alone or add positive-channel counts at fixed activation sites. Parameters remain resident; data loading is outside timed calls. Fixtures record image and parameter digests. Predictions use a \(3\cdot10^{-4}\) tolerance; integer counts match exactly.
+
+\paragraph{Selection boundaries.}
+Six dependency patterns at two sizes include exclusive MaxAbs, exclusive sum of squares, two independent reductions, a shared reduction, a pointwise auxiliary result and a primary-only output. Six further graphs expose tuple projections and nested primary outputs. Eligibility is read from the optimized graph rather than assumed from source operations.
+
+\paragraph{Execution.}
+Patched XLA from JAX 0.9.0.1 runs on AMD Threadripper PRO 9975WX and Intel Xeon Gold 6426Y. Masks contain physical cores on one socket. Fresh processes use warm-up, synchronized calls and shuffled executable order. The reduction panel covers 120 workload/host/affinity conditions. Candidate sweeps use five processes, ten warm-ups and 36 measured rounds. Appendix~\ref{app:protocol} records the separate reduction, interaction and task-cap protocols.
+
+\section{Experimental Evaluation}
+\label{sec:eval}
+We evaluate attribution, ordering and source changes separately. Full cap sweeps supply references for ranking evaluation. They are not input to deployed recommendations. A source rewrite is independently timed against the original request; it does not inherit the effect of a serial cap.
+
+\subsection{A global slowdown can lie outside the selected reduction}
+\textbf{A global toggle can implicate an already-serial reduction.}
+Large MaxAbs selects a terminal reduction with one task. A window-only cap costs 2.86/3.74 ms on AMD/Intel, close to global slowdowns of 2.98/4.34 ms (Table~\ref{tab:individual}). The assignment-sensitive stage is upstream of the nominal target, so the source reduction label is insufficient for attribution.
 
 \begin{table*}[t]
 \caption{Individual cap experiments on fresh four-core allocations. Each entry is the median paired difference from native in microseconds. \emph{Serial} denotes a fusion already assigned one task. \emph{Fused} means the producer is part of the terminal reduction and \emph{Absent} means there is no separate window stage.}
@@ -146,242 +156,497 @@ Moments, medium and heavy & AMD & 57.23 & \emph{Fused} & \emph{Absent} & 12.92 &
 \end{tabular}
 \end{table*}
 
+\textbf{Collateral work can instead lie on the primary slice.}
+For medium Moments with a heavy readout, a primary cap adds 57.23/206.21\us{} versus 12.92/3.98\us{} for the terminal reduction. The Intel terminal effect is below its 28.67\us{} floor. The dominant work moves between dependency slices, motivating per-fusion verification.
+
 \begin{figure}[t]
-\centering
-\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Audited fusion & Native & Scoped & PassOff\\
-\midrule
-Primary pointwise & 2 & 2 & 1\\
-Auxiliary affine and absolute value & 2 & 2 & 1\\
-\(\quad\downarrow\) Window reduction & 2 & 2 & 1\\
-\(\quad\downarrow\) Terminal reduction & 1 & 1 & 1\\
-\bottomrule
-\end{tabular}
-\caption{Task counts for large MaxAbs with the heavy readout on four allowed cores, identical on the two CPUs. The arrows follow the auxiliary data path. Automatic selection picks the last row.}
-\label{fig:maxabs}
+\FigurePlaceholder{1.3in}{MaxAbs graph and task assignments}
+\caption{Planned compiled-graph view of large MaxAbs with a heavy readout on four cores. Native counts are two for primary, two for auxiliary producer, two for window reduction and one for terminal reduction. The default scoped cap preserves this vector; the global toggle serializes the first three. Labels will use Table~\ref{tab:individual}'s individually measured effects.}
+\label{fig:localization}
 \end{figure}
 
-Figure~\ref{fig:maxabs} shows what a developer can read from the assignment record before timing. The terminal reduction cannot account for the effect of the global toggle through its own task count. Comparing the other assignments identifies three follow-up candidates. Capping them individually is what identifies the window stage as the largest measured contributor in this case. A source-level label for the maximum covers both stages. The code audit distinguishes them.
+\textbf{The attribution gap survives processor and core changes.}
+Every two-, four- and eight-core scaling row has 6--7 of 12 workloads with both a resolved residual contrast and changed non-target code (Table~\ref{tab:scaling}). Three apparent sign reversals have identical scoped code. This replicates the gap while the audit prevents timing-only reversals from becoming assignment claims. Full contrasts appear in Appendix~\ref{app:controlled}.
 
-\subsection{How Much Parallel Assignment to Retain}
-We fix the host allowance at eight cores and cap one fusion at 1, 2, 4, or 8 tasks. We test three Moments targets, the MaxAbs window, and the selected reductions in BERT attention and ResNet-18. Each of the 12 host and workload pairs has five fresh processes, 10 warm-ups and 48 measured rounds. A comparison needs a code change, a paired median outside the maximum native alias difference, and the same sign in at least four processes. All 30 caps that lower the native count change just the selected LLVM function and object. The 18 caps that retain the native count preserve those artifacts.
+\begin{table}[t]
+\caption{Scaling over 12 workloads per row. Scoped counts changed target functions; Residual counts Global minus Scoped above the floor; Both also requires changed non-target code. Flips with identical scoped code are not attributed.}
+\label{tab:scaling}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Host & Cores & Scoped & Residual & Both & Flips\\
+\midrule
+\input{paper/cc2027_scaling_rows.tex}
+\end{tabular}
+\end{table}
+
+\subsection{Partial caps expose the sensitive task range}
+\textbf{The loss from reducing parallelism is not all-or-nothing.}
+For the MaxAbs window, a three-to-two task reduction costs 0.96/1.27 ms on AMD/Intel; serializing it costs 3.81/5.81 ms (Table~\ref{tab:partial}). For large Moments, four tasks recover most of the serial loss but still trail eight by 46/209\us{}. A diagnosed assignment can therefore guide an intermediate experiment instead of forcing a binary retain-or-disable policy.
+
+\begin{table*}[t]
+\caption{Fixed eight-core allowance with per-fusion task caps. Entries are AMD/Intel paired slowdowns in microseconds. Stars denote changed code and a resolved contrast. A dagger marks a cap above the native proposal: assignment and code are unchanged, and its measured value is a timing control.}
+\label{tab:partial}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lYYYY@{}}
+\toprule
+Target & Native tasks & Cap 1 & Cap 2 & Cap 4\\
+\midrule
+\input{paper/cc2027_task_curve_rows.tex}
+\end{tabularx}
+\end{table*}
 
 \begin{figure}[t]
-\centering
 \includegraphics[width=\linewidth]{paper/cc_figures/maxabs-task-curve.pdf}
-\caption{Large MaxAbs with the heavy readout, on AMD and Intel with eight allowed cores. Points are median paired request slowdowns relative to the native three tasks. Whiskers span the five process differences.}
+\caption{MaxAbs request slowdown relative to three native tasks on eight allowed cores. Points are medians over five processes; whiskers span all five paired differences. The plot shows the measured non-linear penalty from limiting the window reduction.}
 \label{fig:taskcurve}
 \end{figure}
 
-For the MaxAbs window, decreasing from three tasks to two costs 0.96--1.27 ms. Serializing it costs 3.81--5.81 ms. For large Moments, four tasks already recover most of the serial loss, though both hosts still resolve a penalty relative to eight. Both hosts resolve the serial BERT attention cap, but neither resolves its two-task effect. Figure~\ref{fig:taskcurve} shows the MaxAbs task curve. The supplement gives the full partial-cap matrix. The cap cannot test counts above the native proposal.
+\subsection{Code scope is stronger evidence than timing alone}
+\textbf{The audit localizes changes that timing controls cannot.}
+All 48 synthetic and 14 complete-model pre-assignment HLO pairs match. The four-core Moments cap changes only its target function and object; some identical-code controls still exceed their timing floors. A recorded delta therefore needs both code and timing evidence before assignment interpretation.
 
-\subsection{Checking Buffer Allocation and Copies}
-We recheck allocation for large MaxAbs with a heavy readout, BERT-Tiny attention at 16 and 128 tokens, and ResNet-18 batch one. For each case we read the buffer-assignment total and preallocated temporary bytes. We independently compare the latter with the executable's reported temporary size and inspect the top-level scheduled HLO for explicit copies. Across \Native, \Scoped, and \PassOff, each case keeps the same total and temporary bytes, and each entry computation has zero explicit copy instructions. Table~\ref{tab:allocation} reports the audited footprint. These checks rule out a change in the recorded totals or entry-level explicit copies as the explanation for these examples. Runtime memory traffic, placement within the allocations, and copies inside a kernel are outside this check.
+\textbf{Allocation totals do not explain the audited slowdowns.}
+Four requests preserve total bytes, temporary bytes and zero explicit entry copies across modes (Table~\ref{tab:runtime}). Global mode changes runtime worker-region counts, whereas scoped counts stay close to native. This narrows the explanation without claiming unchanged memory traffic or internal copies.
 
-\begin{table}[t]
-\caption{Static allocation in four audited requests. Each row is unchanged across the three compilation modes. The total includes weights and inputs. Units are bytes.}
-\label{tab:allocation}
-\centering
-\begin{tabular}{lrr}
+\begin{table*}[t]
+\caption{Intel static allocation and runtime checks. Allocation totals and entry-copy counts match across all modes. Worker starts are medians of 20 calls and include work outside the target.}
+\label{tab:runtime}
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Request & Total & Temporary\\
+Request & Total bytes & Temporary bytes & Entry copies & Native starts & Scoped starts & Global starts\\
 \midrule
-MaxAbs, large and heavy & 25,376,812 & 6,488,064\\
-BERT attention, 16 & 17,939,596 & 426,048\\
-BERT attention, 128 & 21,169,280 & 3,407,936\\
-ResNet-18, batch one & 51,403,436 & 4,014,096\\
+MaxAbs large, heavy & 25,376,812 & 6,488,064 & 0 & 4 & 4 & 1\\
+BERT attention 16 & 17,939,596 & 426,048 & 0 & 14 & 14 & 7\\
+BERT attention 128 & 21,169,280 & 3,407,936 & 0 & 68 & 67 & 27\\
+ResNet-18 & 51,403,436 & 4,014,096 & 0 & 1199.5 & 1200 & 1188.5\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-\subsection{Runtime checks on kernel order}
-We inspect the saved Intel schedules for large MaxAbs, BERT attention at 16 and 128 tokens, and ResNet-18. The scheduled entry instruction sequence is identical across the three variants for each request. We separately collect 20 synchronized runtime traces per variant. Table~\ref{tab:dispatch} counts worker-region starts recorded by the runtime threadpool listener. The counts include library and scheduler activity. For example, ResNet convolution work remains parallel across the three variants, and the counts do not isolate the selected fusion's task dispatch. HLO operation spans show multiple start sequences across calls even in the code-identical 16-token control. The schedule audit establishes equality of the static instruction list, while the runtime trace describes actual variation in execution order.
-
-\begin{table}[t]
-\caption{Median threadpool region starts per instrumented request. These events include worker activity beyond the capped fusion.}
-\label{tab:dispatch}
-\centering
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Request & Native & Scoped & PassOff\\
-\midrule
-MaxAbs, large and heavy & 4 & 4 & 1\\
-BERT attention, 16 & 14 & 14 & 7\\
-BERT attention, 128 & 68 & 67 & 27\\
-ResNet-18, batch one & 1199.5 & 1200 & 1188.5\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Do Individual Effects Add?}
-We use a four-cell design to test whether the time cost of serializing fusion \(A\) changes when fusion \(B\) is already serial. Three cases have exactly two natively partitioned entry fusions. For medium and large Moments with a heavy readout, one fusion computes the auxiliary reduction and the other computes the independent main output. Large MaxAbs with a light readout has two partitioned fusions on the same dependency chain, the auxiliary producer and the window reduction. We compare native, each fusion capped separately, and both serial. In these three cases whole-pass disabling produces exactly the intended two-serial task annotations.
-
-We measure 48 shuffled rounds in each of nine fresh processes per case on two Intel four-core allocations and one AMD four-core allocation. For each process, we use the median of each lane to calculate \(T_{AB}-T_A-T_B+T_{\mathrm{native}}\). The floor is the maximum absolute median of the three ways to form the same contrast from four native lanes. We require the effect to exceed its floor in both Intel cohorts, with at least seven of nine process differences in the same direction per cohort. We then apply the same criterion to the AMD follow-up.
+\textbf{Joint code composition does not establish additive latency.}
+Nine two-fusion audits match the composition of individual function changes, but no interaction passes the timing criterion on both Intel masks. AMD effects also differ in magnitude and, for MaxAbs, sign. Independent caps locate work; joint changes require their own timing (Appendix~\ref{app:interactions}).
 
 \begin{table}[t]
-\caption{Timing interactions and empirical floors in microseconds, with same-sign processes out of nine. The first two rows are Moments.}
-\label{tab:interaction}
-\centering
+\caption{Joint-cap interaction \(T_{AB}-T_A-T_B+T_N\), in microseconds. Cells show interaction/floor and same-sign processes out of nine. A result must exceed the floor in both Intel cohorts with at least seven same-sign processes; none does.}
+\label{tab:interaction-main}
+\centering\small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Case & Intel A & Intel B & AMD\\
 \midrule
-Medium & $-18.6/3.3$ (7) & $-9.0/6.0$ (6) & $-2.2/0.5$ (8)\\
-Large & $-10.1/6.7$ (6) & $-15.5/10.5$ (6) & $-4.8/2.3$ (7)\\
+Moments medium & $-18.6/3.3$ (7) & $-9.0/6.0$ (6) & $-2.2/0.5$ (8)\\
+Moments large & $-10.1/6.7$ (6) & $-15.5/10.5$ (6) & $-4.8/2.3$ (7)\\
 MaxAbs & $69.1/69.7$ (7) & $50.8/24.7$ (7) & $-2.1/28.5$ (5)\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-All nine code audits passed. The optimized function and object bytes for both-serial compilation match the per-kernel composition of the two individually capped executables. Medium Moments meets the timing criterion on the first core set and MaxAbs meets it on the second. None meets it in both Intel sets (Table~\ref{tab:interaction}). On AMD, both Moments interactions meet the within-cohort criterion, with smaller magnitudes than the Intel medians. MaxAbs stays within the AMD floor. We therefore use the individual measurements to locate work and the jointly changed executable to measure the combined cost. The timing experiment leaves additivity unresolved, while the matching bytes establish the scope of the code changes.
-
-\section{Complete Model Requests}
-\subsection{Scoped Timing and Code Changes}
-The three-way comparison uses six BERT settings and batch-one ResNet-18. All three variants match the reference predictions within tolerance and match the backend diagnostic counts exactly. On the Intel host we use two sets of four physical cores. Each set has five fresh processes per configuration, with 12 warm-up and 64 measured rounds.
+\FloatBarrier
+\subsection{Complete requests preserve the global--local distinction}
+\textbf{Global assignment loss dominates the auxiliary cap.}
+BERT attention at 128 tokens has residual cost of 855--1,120\us{} across hosts and repeats, while scoped differences are 11--79\us{} (Table~\ref{tab:models}). ResNet residuals are 1.29--1.61 ms and the AMD scoped effect is below its floor. A unique auxiliary target does not make the global contrast attributable to it.
 
 \begin{table*}[t]
-\caption{Complete requests on two Intel core sets. Differences and empirical floors are in microseconds. Entries are paired process medians. Task counts refer to native assignment on the selected reduction.}
+\caption{Complete requests: paired differences and floors in microseconds. Residual is Global minus Scoped. The already-serial 16-token target is a code-identical control, not missing data. All seven Intel configurations appear in Appendix~\ref{app:models-full}.}
 \label{tab:models}
-\centering
-\begin{tabular}{lrrrrrrr}
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
 \toprule
-&&\multicolumn{3}{c}{Core set A}&\multicolumn{3}{c}{Core set B}\\
-\cmidrule(lr){3-5}\cmidrule(lr){6-8}
-Request & Tasks & Scoped $-$ Native & PassOff $-$ Scoped & Floor &
-Scoped $-$ Native & PassOff $-$ Scoped & Floor\\
+Host/cohort & Request & Target tasks & Scoped minus Native & Residual & Floor\\
 \midrule
-BERT FFN, 16 & 1 & 9.7 & 55.2 & 6.7 & 18.0 & 52.1 & 4.4\\
-BERT FFN, 64 & 2 & 30.3 & 254.6 & 22.6 & 16.7 & 262.3 & 8.2\\
-BERT FFN, 128 & 2 & 26.9 & 1144.2 & 23.2 & 31.8 & 1156.1 & 17.7\\
-BERT attn., 16 & 1 & 10.3 & 43.7 & 11.9 & -0.8 & 51.9 & 12.6\\
-BERT attn., 64 & 2 & 13.6 & 255.5 & 11.8 & 8.2 & 248.8 & 28.4\\
-BERT attn., 128 & 2 & 79.0 & 1119.8 & 12.7 & 54.9 & 1080.6 & 21.3\\
-ResNet-18, b1 & 2 & 118.2 & 1611.5 & 59.7 & 46.2 & 1521.2 & 35.0\\
-\bottomrule
+\input{paper/cc2027_main_models.tex}
 \end{tabular}
 \end{table*}
 
-The driver selects a unique target in all seven configurations in each of the two cohorts. In five configurations the target has two tasks, and the scoped cap changes only its audited LLVM function and object. In the two 16-token configurations the target already has one task and the scoped code is identical. One of these identical-code pairs still exceeds its descriptive latency floor in both cohorts. Table~\ref{tab:models} gives the raw contrasts. The whole-pass minus scoped contrast exceeds the floor in every measured cell, with corresponding changes to other optimized functions. For ResNet-18 this additional slowdown is 1.52--1.61 ms. As a fraction of the corresponding native median, the additional slowdown ranges from 7.0\% to 32.6\% across the table. In ResNet-18, eight primary-only and three shared optimized functions change in addition to the selected reduction. In BERT attention at 128 tokens, one primary-only and sixteen shared functions change. These counts are the same in both cohorts. The classification describes which outputs can reach those instructions in the native graph. It does not apportion their latency. In earlier AMD model audits, the scoped cap also changed just the selected LLVM function and object in BERT at 64 and 128 tokens and in ResNet at batch one.
-
-Across the two Intel cohorts, medians of the native probe compilation range from 157 to 249 ms, HLO parsing and target selection take 5--13 ms, and building the scoped candidate takes 163--246 ms. The selection timer starts after retrieving HLO text. These measurements explain the main costs of constructing the counterfactual. Artifact capture and validation are offline and outside the request timing loop.
-
-\subsection{Complete-request transfer to AMD}
-We repeat the same three-way timing and code audit on a four-core AMD allocation for BERT attention at 16 and 128 tokens and ResNet-18. Target assignment and the sets of changed functions match Intel for all three. In the 16-token control the cap leaves the code unchanged and the 2.11\us{} median difference lies below the 2.62\us{} alias floor. For the 128-token request and ResNet-18, the residual whole-pass differences are 855 and 1,291\us{}. The scoped differences are 11 and 22\us{}. The latter falls below the 24\us{} floor. The larger whole-pass difference therefore survives the processor change, while resolving the smaller scoped contrast depends on the request and cohort.
-
-\subsection{When Automatic Selection Abstains}
-Selection succeeds on the seven BERT-Tiny and ResNet-18 configurations above. To check its behavior on models with multiple tapped sites, we apply it to archived batch-one HLO for SqueezeNet 1.1 and MobileNetV2. Each model returns logits and eight activation count maps. The counts fall into two groups with matching shapes. Each model has two eligible entry reduction fusions on both CPUs. Both fusions receive four tasks in each of these native compilations. The selector reports both and declines to apply a cap automatically. By comparison, the two ResNet counts yield one eligible fusion. The output count alone cannot determine how many independently controllable kernels the compiler emits.
-
-Compiled controls for a shared reduction, two independent auxiliary reductions, and a pointwise auxiliary result also trigger refusal. The shared and pointwise cases have zero candidates and the independent reductions have two. These controls check distinct reasons for refusal. In an ambiguous model, a developer can select one of the reported entry fusions by name and run the same audit and scoped timing procedure. In a shared reduction, an explicit cap would change an instruction that also contributes to the primary result. Its request latency would answer a different question.
-
-\section{Finding the Next Fusion to Investigate}
-\label{sec:budget}
-
-\subsection{Coverage under different output graphs}
-We compile 12 constructed graphs, using two sizes for each of six output structures. One auxiliary MaxAbs and one auxiliary sum of squares each produce a unique candidate at both sizes. Two independent auxiliary reductions produce two candidates at both sizes. A shared reduction, a pointwise auxiliary output, and an array-only primary output produce no candidates at either size. The compiled results agree on both CPUs. Together with the four model graphs in this cohort, the selector returns one candidate for six graphs, several for four, and none for six. These counts describe the fixed coverage panel. Six additional controls probe tuple projections on both CPUs. A variadic reduction returns a sum and a sum of squares. When both projections are auxiliary, the selector accepts the one tuple-valued fusion. When either projection contributes to the primary result, the selector refuses. Wrapping that primary result in a nested tuple preserves the refusal. At both sizes each graph still contains one tuple-valued fusion and two explicit projections. The check therefore exercises the compiled projection paths.
-
-\subsection{Compiling at most one or three candidates}
-Given a slow request, a developer can use native profiling or HLO to make a list of suspects. We ask which list finds the serial cap that produces the largest reproducible slowdown. On each CPU we run four complete requests: BERT attention at 128 tokens, ResNet-18, SqueezeNet 1.1, and MobileNetV2. The native programs have 37, 13, 20, and 41 partitioned entry fusions, respectively. For each request, we independently cap every partitioned entry fusion, compile the whole-pass and independent-native controls, and run five fresh processes with 10 warm-up and 36 measured rounds. We shuffle executables within each round and validate their outputs.
-
-We call a positive slowdown resolved if the cap changes the generated function, at least four of five differences are positive, and the median paired difference exceeds the largest absolute median paired difference among four native lanes. Some caps change an annotation while preserving all optimized function and object bytes. They still consume a build and cannot qualify for the reference. We found 19, 1, 7, and 18 such caps, respectively, on both hosts. This reference ranks measured single decisions on native backgrounds. It does not predict joint interventions.
-
-We compare four ways to decide what to cap within a fixed budget: automatic selection from the auxiliary slice, descending assigned task count, descending array output bytes, and descending native CPU profile span duration. Static ties follow HLO order. We collected the profiler ranking in separate four-core sessions on both CPUs, with 20 synchronized native requests per model. We mapped event names to all eligible fusions. The score of a prefix is the largest resolved slowdown it contains divided by the largest in the full sweep. A refusal examines zero candidates. A cohort with no resolved positive candidate cannot be scored.
-
-\begin{table*}[t]
-\caption{Fraction of the largest resolved single-cap slowdown found in the first one or three trials. The auxiliary selector abstains when it lacks a unique, natively partitioned auxiliary candidate. Recovery is undefined if the full candidate sweep yields no resolved positive cap. The final column gives the strongest cap effect in milliseconds, not the inclusive time of the kernel.}
-\label{tab:budget}
-\centering
-\begin{tabular}{@{}llrrrrr@{}}
-\toprule
-Host & Request & Auxiliary 1 / 3 & Tasks 1 / 3 & Bytes 1 / 3 & Profile 1 / 3 & Best (ms)\\
-\midrule
-AMD & BERT attention 128 & .04 / .04 & .61 / .61 & .61 / .61 & 0 / 1 & .50\\
-    & ResNet-18 & 0 / 0 & 0 / 1 & 0 / 1 & 1 / 1 & 1.28\\
-    & SqueezeNet 1.1 & \emph{Abstains} & .02 / .30 & .02 / 1 & 1 / 1 & 1.45\\
-    & MobileNetV2 & \emph{Abstains} & 0 / 0 & 1 / 1 & 1 / 1 & .68\\
-\midrule
-Intel & BERT attention 128 & .12 / .12 & .68 / .68 & .68 / .68 & 1 / 1 & .64\\
-      & ResNet-18 & .13 / .13 & 0 / 1 & 0 / 1 & 1 / 1 & 1.46\\
-      & SqueezeNet 1.1 & \emph{Abstains} & 0 / .33 & 0 / 1 & 1 / 1 & 1.29\\
-      & MobileNetV2 & \emph{Abstains} & \multicolumn{4}{c@{}}{\emph{No resolved cap (alias floor 2.06 ms)}}\\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\subsection{What the profiler and cap each establish}
-The profiler ranks the most sensitive fusion first for all three resolved Intel requests and three of four AMD requests (Table~\ref{tab:budget}). On AMD BERT, the hottest fusion yields no resolved slowdown, but the top three include the strongest cap. These results make a profile a useful prioritization baseline while the scoped build checks the consequence of changing assignment. Both CPUs identify a window reduction as the strongest candidate in BERT, ResNet-18, and SqueezeNet. The cap measures how much request latency changes when that same compiled fusion loses parallel assignment. For example, Intel ResNet-18 slows by 1.81 ms with the pass off, by 1.46 ms when capping the top window reduction, and by about 0.19 ms when capping the automatically selected auxiliary reduction. The profile and the cap support different decisions: which fusion to inspect first and whether preserving its assignment matters at the request boundary. The profile places MobileNetV2's \texttt{transpose\_copy\_fusion} first on Intel. Only the AMD sweep resolves an effect for that request. On Intel the independent native rebuild changes the median by 3.24 ms despite matching code, exceeding the 2.06 ms alias floor. A slowdown within this cohort cannot be ranked reliably by our rule.
-
-Median cumulative compilation time for all single caps ranges from 1.34 to 15.36 seconds on AMD and from 2.22 to 25.27 seconds on Intel. The profiler capture and export ranges from 0.11 to 0.65 seconds on AMD and from 0.19 to 2.41 seconds on Intel, including setup and excluding the native build. A profiler-guided cap can save much of the full sweep in these resolved cases. Our auxiliary selector gives a cheaper route when the question concerns a particular observation. This comparison does not establish how often a profile hotspot will also be the most assignment-sensitive fusion outside our cohort.
-
-\subsection{Transfer across request shapes and architectures}
-We repeat the cap sweep with 64-token BERT-Tiny, for both feed-forward and attention outputs, and with batch-four SqueezeNet and MobileNetV2. On both hosts we add ShuffleNetV2 for channel shuffles and RegNetX-400MF for grouped bottlenecks. We retain the five-process protocol, code check, and one- and three-build budgets.
-
-
-
-For the 64-token BERT requests, task count and output size find the largest effect in one build on both hosts. The Intel profiler takes up to three builds. For batch-four SqueezeNet, the largest effect comes from capping a window reduction and costs 4.77 ms on AMD and 6.73 ms on Intel. Both hosts rank the ShuffleNetV2 classifier weight transpose first by native profile and output size. Capping it adds 1.86 ms on AMD and 2.06 ms on Intel. It stays first in every leave-one-process-out check. RegNetX-400MF gives a different result. Whole-pass disabling adds 0.37--0.89 ms. The largest single caps among 50 candidates add 0.16--0.22 ms. The best three-build prefix recovers 25\% on AMD and finds no resolved candidate on Intel.
-
-Batch-four MobileNetV2 shows why the full sweep also needs a repeat. Its largest first-sweep contrast is 10.17 ms on AMD and 3.20 ms on Intel, against alias floors of 9.11 and 2.15 ms. The Intel profiler ranks its first-sweep winner 23rd. Fresh five-process runs retest the leading fusions and the ranked prefixes. We use a different four-core mask on AMD and the same mask on Intel. Neither cohort resolves any retested cap. Each host's previous winner now adds 0.41 and 2.67 ms, respectively, below the corresponding 0.99 and 3.54 ms floors. We retain the first-sweep rankings as cohort observations.
-
-\subsection{Differential Profiling within a Build Budget}
-\label{sec:diff-profile}
-Start with the natively partitioned entry fusions and collect 20 synchronized calls per executable. Let \(m_f(E)\) be the median recorded inclusive span of fusion \(f\) in executable \(E\). The differential rank orders fusions observed in both profiles by descending \(m_f(\PassOff)-m_f(\Native)\). Ties use native span and then the task-count ordering. Fusions missing a span in either profile follow the paired candidates in descending native span. This rule can be computed before any scoped timing. A global span change may include effects from other fusions, so the diagnostic compiles and audits each candidate cap before drawing a conclusion about the request.
-
-We froze the comparison and four-request panel before reading its timings. It includes BERT FFN at 128 tokens, SqueezeNet at batch two, and ordinary logits-only MobileNetV2 and RegNetX. Both CPUs completed the four requests, yielding 300 candidate/host pairs. Three comparison builds permit three native-profile caps or one whole-pass build and two differential-profile caps. All eight full sweeps contain a resolved positive effect.
+\textbf{Output count does not determine control granularity.}
+Seven BERT/ResNet configurations each have one eligible target, while SqueezeNet and MobileNetV2 each expose two and trigger abstention. All shared-path and tuple controls follow the declared refusal rule. Automatic selection thus has a restricted contract; general diagnosis uses explicit candidates or profiling (Appendix~\ref{app:protocol}).
 
 \begin{table}[t]
-\caption{Three-build diagnosis. Recovery is the mean fraction of the strongest resolved single-cap effect. Hits counts exact winners. Cost is the median measured build and profile capture/export time.}
-\label{tab:screen}
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\columnwidth}{@{}llYYY@{}}
+\caption{Selector boundary controls on both CPUs. Each pattern uses two sizes, which yield the same candidate count. Abstain means the graph has zero or multiple eligible fusions, so no automatic intervention is made. All 18 controls agree across hosts.}
+\label{tab:selectors}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}Xrrl@{}}
 \toprule
-Panel & Ordering & Recov. & Hits & Cost (s)\\
+Pattern & Graphs & Candidates & Result\\
 \midrule
-Earlier 12 & Native profile & \CCSecondValue{68.7\%} & 8 & 1.44\\
-\CCHighlight
- & Differential & \textbf{90.6\%} & 10 & 1.95\\
-Fresh 8 & Native profile & \CCSecondValue{62.5\%} & 5 & 1.43\\
-\CCHighlight
- & Differential & \textbf{86.0\%} & 6 & 1.83\\
+\input{paper/cc2027_main_selectors.tex}
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\subsection{Differential ranking helps selectively}
+\label{sec:diff-profile}
+\textbf{A global profile change reveals candidates outside the native prefix.}
+At three builds, mean recovery rises from 62.5\% to 86.0\% in the eight frozen cohorts (Table~\ref{tab:rankings}). Gains occur on RegNetX: zero native recovery versus 100\%/88\% differential recovery on AMD/Intel. The other six tie, including an Intel MobileNetV2 failure. This supports selective prioritization, not uniformly better ranking.
+
+\begin{table*}[t]
+\caption{Three-build recovery (\%) in frozen and later cohorts. Caps are eligible fusions; Best and Floor are ms. Native profiling tests three caps; differential uses one Global build and two caps. A no-reference row completed its sweep but has no positive, code-changing cap above its floor, so recovery is undefined. Later rows are separate from the frozen panel.}
+\label{tab:rankings}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllrrrrrrr@{}}
+\toprule
+Panel & Host & Request & Caps & Floor & Best & Tasks & Bytes & Native & Diff.\\
+\midrule
+\input{paper/cc2027_main_rankings.tex}
+\end{tabular}
+\end{table*}
+
+\textbf{The global build must earn back its budget.}
+At two builds differential recovery is 61.0\%, slightly below native's 62.5\%; at five it is 86.0\% versus 75.0\% (Table~\ref{tab:budgets}). Uniform random selection has 19.2\% expected three-build recovery. Code filtering improves the two-build score but needs an audit, binding any cost claim to the measured workflow.
+
+\begin{table*}[t]
+\caption{Budget sensitivity on eight frozen cohorts. Triples give mean recovery (\%), exact winners out of eight, and median build-plus-profile seconds. The filter uses a separate global LLVM audit excluded from these costs. Full workflow costs, including verification, appear in Table~\ref{tab:walltime}.}
+\label{tab:budgets}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lYYYYYYYYY@{}}
+\toprule
+& \multicolumn{3}{c}{Two builds} & \multicolumn{3}{c}{Three builds} & \multicolumn{3}{c}{Five builds}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & Recovery & Hits & Cost & Recovery & Hits & Cost & Recovery & Hits & Cost\\
+\midrule
+\input{paper/cc2027_supp_budgets.tex}
+\end{tabularx}
+\end{table*}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{paper/cc_figures/screen-tradeoff.pdf}
+\caption{Recovery versus measured build-plus-profile cost at two, three and five builds (point labels). Left: eight frozen cohorts; right: twelve retrospectively scored cohorts, including noisy MobileNetV2 first sweeps. Points are cohort means and cost medians, not confidence intervals. Appendix~\ref{app:ranking} retains earlier results and repeats.}
+\label{fig:budget-cost}
+\end{figure*}
+
+\textbf{Transfer exposes ties as well as gains.}
+Both profiles find the strongest cap on all SqueezeNet and ShuffleNet logits-only cohorts and tie on both EfficientNet hosts (85.7\% Intel recovery). Neither resolves a cap in the repeated Intel MobileNetV2 counts cohort. These architectures broaden scoped diagnosis coverage but do not broaden the observed ranking advantage (Appendix~\ref{app:ranking}).
+
+\textbf{The aggregate ranking advantage survives stricter sign checks, with a smaller denominator.}
+Requiring all five process differences to be positive leaves six scoreable cohorts and yields 83.3\% native versus 100\% differential recovery (Table~\ref{tab:sensitivity}). Leave-one-process-out resampling gives 62.5\% versus 91.2\% over 40 correlated recalculations. This checks sensitivity of the same eight cohorts; it supplies no additional independent replication.
+
+\begin{table}[t]
+\caption{Descriptive threshold sensitivity at three builds. Scoreable counts reference cohorts with a resolved positive cap. Recovery is mean percent over that denominator. The 40 leave-one-out calculations reuse the same eight cohorts and are not independent trials; each requires three positive differences among four retained processes. Primary results retain the 4/5 rule.}
+\label{tab:sensitivity}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}Xrrr@{}}
+\toprule
+Positive signs & Scoreable & Native & Diff.\\
+\midrule
+\input{paper/cc2027_main_sensitivity.tex}
+\end{tabularx}
+\end{table}
+
+\subsection{Recommendations do not require a reference sweep}
+\textbf{Saved prefixes can produce resolved effects without exhaustive timings.}
+Both new BERT profiles select a window cap with a 0.494/0.629 ms effect on AMD/Intel. Only the differential Intel MobileNetV2 prefix yields a resolved effect: 2.447 ms against a 1.499 ms floor (Table~\ref{tab:confirmation}). This validates a useful prefix, not an unmeasured global winner.
+
+\begin{table}[t]
+\caption{Independent confirmation. Prefixes are saved before timing. Columns show their strongest resolved cap in ms. Unresolved means all tested caps fail the timing-and-code criterion.}
+\label{tab:confirmation}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}lXrrr@{}}
+\toprule
+Host & Request & Floor & Native & Diff.\\
+\midrule
+AMD & BERT FFN 128 & 0.001 & 0.494 & 0.494\\
+Intel & BERT FFN 128 & 0.027 & 0.629 & 0.629\\
+AMD & MobileNetV2 logits & 0.287 & 1.318 & 1.318\\
+Intel & MobileNetV2 logits & 1.499 & \emph{Unresolved} & 2.447\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-For logits-only RegNetX, the native-profile prefix finds no resolved cap on either CPU. Differential profiling recovers 100\% of the strongest effect on AMD and 88\% on Intel. Both methods miss the full-sweep MobileNetV2 logits winner on Intel. A code-filter ablation removes fusions whose optimized functions stay unchanged under the global toggle. It leaves recovery unchanged while avoiding two code-identical caps in the fresh panel and five in the earlier panel. The earlier results are retrospective and include the noisy MobileNetV2 batch-four sweeps. Measured costs exclude repeated execution, artifact dumps, and analysis. The supplement reports the static baselines and two- and five-build budgets.
+\textbf{Fewer verifications can offset the second profile.}
+The complete differential workflow is 8--12\% faster at median on four measured host/request pairs (Table~\ref{tab:walltime}). It includes loading, compilation, profiling, auditing and five timed processes. Intel RegNetX yields a cap in one of three differential trials and none of three native trials; elapsed time measures completed diagnosis, not guaranteed attribution.
 
-The ordering choice depends on the budget. At two builds, the global toggle leaves room for only one differential cap. Mean recovery is 61.0\% versus 62.5\% for two native-profile caps. At three builds, differential profiling improves two cohorts and ties the other six. At five builds, it still recovers 86.0\%, while native profiling reaches 75.0\%. Native profiling at five builds matches the six exact hits achieved by the three-build differential prefix. The median measured cost is 2.10 s versus 1.83 s for those two settings.
+\begin{table}[t]
+\caption{Complete diagnostic time: three trials per method. Cells give median seconds and trials returning a resolved cap. Zero means all trials finished without a resolved cap.}
+\label{tab:walltime}
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}lXrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Native} & \multicolumn{2}{c}{Differential}\\
+Host & Request & Sec. & Res. & Sec. & Res.\\
+\midrule
+\input{paper/cc2027_supp_walltime.tex}
+\end{tabularx}
+\end{table}
 
-We also collect new profiles without access to scoped timings, save the proposed prefixes, and measure their union in five fresh processes per cohort. Both methods find the BERT window reduction on AMD and Intel, at 0.49--0.63 ms, and a MobileNetV2 transpose on AMD, at 1.32 ms. On Intel MobileNetV2, only the differential prefix proposes a resolved cap in this confirmation. It adds 2.45 ms against a 1.50 ms floor. The confirmation measures the union of the proposed caps, so it estimates the cost of the recommended decisions on the new core masks.
+\begin{table*}[t]
+\caption{Median wall-time phases in seconds across three diagnostic trials. Profile includes fixture setup, compilation and trace analysis; Verify includes five independent timing processes. Totals are medians of sums, so phase medians need not add exactly.}
+\label{tab:phases}
+\centering\small
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+Host & Request & Method & Profile and rank & Scope audit & Verify & Summarize & Total\\
+\midrule
+\input{paper/cc2027_main_phases.tex}
+\end{tabular}
+\end{table*}
 
-A follow-up tests ordinary logits-only SqueezeNet and ShuffleNetV2 at batch one on both hosts. Both profiles find the strongest cap in all four cohorts. The SqueezeNet window reduction costs 1.34--1.49 ms and the ShuffleNetV2 transpose costs 1.91--2.04 ms. We also repeat the MobileNetV2 logits-and-counts sweep on new four-core masks. Both profiles recover 56.1\% on AMD. On Intel, no cap meets the timing criterion against a 1.37 ms alias floor. A separate EfficientNet-B0 logits sweep tests 58 fusions per host. At three builds, both profiles recover the top effect on AMD (0.50 ms) and 85.7\% on Intel. The supplement reports all eight follow-up cohorts.
+\begin{figure}[t]
+\FigurePlaceholder{1.2in}{full diagnosis phase costs}
+\caption{Planned stacked-cost view of Table~\ref{tab:phases}. Native profiling uses one trace and three scoped candidates; differential uses two traces and two candidates. The dominant phase includes fresh-process recompilation and paired validation, so fewer candidates can offset the additional profile. The resolved-trial counts remain in Table~\ref{tab:walltime}.}
+\label{fig:phases}
+\end{figure}
 
-We time the full diagnostic in three independent trials per method on RegNetX and SqueezeNet logits on each host. The clock includes profile capture, ranking, a code audit, five timing processes with output checks, and summarization. Median elapsed time is 8--12\% lower with differential profiling across the four host/request pairs with one fewer cap to verify. All SqueezeNet trials resolve a cap. Both methods resolve a RegNetX cap in all AMD trials. On Intel RegNetX the native prefix resolves none in three trials and the differential prefix resolves one.
+\section{From Diagnosis to a Validated Source Change}
+\label{sec:deployment}
+\textbf{The diagnosed transpose yields a repeatable ShuffleNet improvement.}
+Prepacking removes the two-task classifier transpose. With counts, savings are 0.827/1.882 ms on AMD/Intel; logits-only savings are 0.873/1.711 ms (Table~\ref{tab:deployment}). All four cohorts have five positive differences and pass output checks. The original diagnosis therefore leads to a measured whole-request improvement.
 
-On seven fixed graphs compiled on the same Intel cores, stock JAX 0.4.38 emits no partitioned entry kernels. In stock 0.9.0.1 the candidate sets and native assignments change, as detailed in the supplement. We evaluate cap timings with the patched 0.9.0.1 build.
+\begin{table*}[t]
+\caption{Weight prepacking across two interfaces and two architectures. Savings are paired Native minus Packed; positive favors Packed. The target transpose disappears in every cohort. Unresolved means savings fail the timing criterion, not missing data. Percentages divide paired savings by the native median.}
+\label{tab:deployment}
+\centering\small
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+Host & Request & Native ms & Saving ms & Floor ms & Saving \% & Pack once ms & Outcome\\
+\midrule
+\input{paper/cc2027_main_layout.tex}
+\end{tabular}
+\end{table*}
 
-\section{From Diagnosis to Deployment}
-ShuffleNetV2's most sensitive fusion transposes a resident classifier weight during each request. We move the transpose to model loading and pass the contiguous weight directly into the classifier. The identified two-task transpose disappears from HLO on both hosts. Logits match the reference within tolerance and all four count maps match exactly. Paired median request savings are 0.83 ms on AMD and 1.88 ms on Intel. All five processes per host show positive savings. One-time packing costs 4.00 and 9.02 ms, respectively. At these medians the packing cost alone pays back in five requests on either host.
+\begin{figure}[t]
+\FigurePlaceholder{1.3in}{deployment savings and noise floors}
+\caption{Planned process-level plot of Table~\ref{tab:deployment}. Five paired savings per cohort and the alias floor will show ShuffleNet transfer from counts to logits, alongside unresolved EfficientNet contrasts. The negative Intel EfficientNet median is retained.}
+\label{fig:deployment}
+\end{figure}
 
-A frozen rule that uses output shape and core allowance to choose caps misses its five-percent improvement gate on held-out ConvNeXt-Tiny and MobileNetV3-Small blocks. With one build and 1,000 warm calls charged, its cost exceeds the strongest comparator by 0.27--0.90\% on AMD and 0.32\% on Intel.
+\textbf{The same kernel removal need not transfer to another architecture.}
+EfficientNet also loses its classifier transpose, but savings of \(+0.416/-0.595\) ms on AMD/Intel are smaller in magnitude than 0.455/1.740 ms floors. These completed negative controls prevent treating a serial-cap slowdown as a prediction of a rewrite's benefit.
 
-\section{Related Work}
-AutoNumerics-Zero reports overhead from an XLA fusion triggering the CPU parallel dispatcher~\cite{autonumericszero}. TapirXLA represents parallelism in the lower-level IR~\cite{tapirxla}. We retain the task assigner and intervene on one fusion. Halide exposes scheduling and locality decisions~\cite{halide}. XTAT explores configurations across passes~\cite{xtat}, and LLVM OptBisect disables transformations after a chosen point~\cite{llvmoptbisect}. Our local intervention tests a single assignment within its original module. Compiler-aware profilers map generated operations back to sources~\cite{deepcontext,kperfir}. We build a controlled alternative to measure the effect of a recommendation. Work on shared computations and materialization informs our reduction probes~\cite{systemml,weld}.
+\textbf{Packing overhead needs repeated use.}
+ShuffleNet packing costs 4.00/9.02 ms with counts and 4.56/8.08 ms for logits-only; median savings amortize packing alone in five or six calls. Compilation is a separate cost. The earlier shape-based cap policy also misses its five-percent gate on both hosts (Appendix~\ref{app:deployment}), separating useful diagnosis from universal optimization.
 
-\section{Scope and Conclusion}
-The default selector covers static XLA CPU modules with separate output slices and one eligible entry reduction. It abstains on shared or ambiguous reductions, and the explicit override accepts other entry fusions. We evaluate timing on one patched XLA release and use an earlier release to check how eligibility and task counts change. The cap supports only counts at or below the native assignment. Shared-host variation can exceed the timing floor, which motivates the code audit and fresh-process repeats.
+\section{Limitations and Related Work}
+Timing noise can exceed a small assignment effect. Aliases characterize local variation, not all shared-host interference. We test interventions on one patched release and cap only at or below the native proposal. A source rewrite can change additional code and requires independent timing.
 
-A developer can use a differential profile to screen a request, then check the task annotations and cap the likely fusions separately. This procedure traces most of the whole-pass slowdown in MaxAbs to an upstream window reduction even though the final reduction is already serial. Profiling orders candidates, and the scoped experiments measure the consequences of changing their assignment.
+AutoNumerics-Zero reports XLA CPU dispatcher overhead~\cite{autonumericszero}; TapirXLA represents parallelism in lower-level IR~\cite{tapirxla}. Halide separates algorithms and schedules~\cite{halide}; XTAT searches configurations~\cite{xtat}; OptBisect disables transformations after a selected point~\cite{llvmoptbisect}. Our intervention changes one assignment inside its original module. Compiler-aware profilers map generated operations to sources~\cite{deepcontext,kperfir}; we verify recommendation effects. Shared computation and materialization motivate auxiliary-output probes~\cite{systemml,weld}.
+
+\section{Conclusion}
+Scoped assignment distinguishes a suspect fusion from a global pass contrast. Two-CPU evidence supports local diagnosis and a validated source improvement, while ties, unresolved effects and failed transfer define the measured limits of differential ranking and optimization.
 
 \section*{Artifact}
-The anonymous archive contains timings, HLO snapshots, optimized LLVM and object files for the reduction, four-cell, and complete-request cohorts. Its scripts reconstruct the contrasts, verify code scope and report the additional vision selector results. Model input digests identify the fixed reference fixtures. The separate supplementary PDF provides the protocol, per-cohort results, and replay commands.
+Anonymous archives contain HLO, code artifacts, timing samples, profiles and replay commands. The appendix gives complete configurations and detailed outcomes, including negative cases.
 
 \section*{AI Use}
-OpenAI Codex assisted with implementing the experiment and artifact verification scripts, executing experiments, and preparing the manuscript. The scripts and raw results support the reported measurements.
+OpenAI Codex assisted with implementing and running experiments, verifying artifacts and preparing the manuscript. Saved records support reported measurements.
 
 \clearpage
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{paper/references}
+\clearpage
+\appendix
+\section{Protocol and Configuration Inventory}
+\label{app:protocol}
+The benchmark unit is one computation, input shape and output contract. Repetition on another host, affinity mask or process does not create another configuration. The model suite has seven architectures and 19 configurations (Table~\ref{app:inventory}). Controlled reductions provide 12 configurations, and the selection controls provide 18 graphs.
+
+\begin{table*}[t]
+\caption{The 19 complete model configurations. Each request uses resident pretrained weights. BERT uses four token sequences. The diagnostic source change is an intervention on these requests rather than an additional model configuration.}
+\label{app:inventory}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lXr@{}}
+\toprule
+Model & Shapes and returned outputs & Count\\
+\midrule
+BERT-Tiny & 16/64/128 tokens, hidden state with feed-forward counts or attention counts & 6\\
+ResNet-18 & Batch one, logits and two count maps & 1\\
+SqueezeNet 1.1 & Batches one/two/four, logits and eight count maps; batch one, logits only & 4\\
+MobileNetV2 & Batches one/four, logits and eight count maps; batch one, logits only & 3\\
+ShuffleNetV2 x0.5 & Batch one, logits and four count maps or logits only & 2\\
+RegNetX-400MF & Batch one, logits and four count maps or logits only & 2\\
+EfficientNet-B0 & Batch one, logits only & 1\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Effective timing protocols. Each process executes all lanes in shuffled order within each round. Profile calls are measured separately from uninstrumented latency. The full wall-time experiment uses three trials per method and host/request, each containing a five-process verification.}
+\label{app:protocol-table}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Experiment & Allowed cores & Fresh processes & Warm-up rounds & Measured rounds\\
+\midrule
+Original controlled reductions & 1 or 4 & 5 & 8 & 32\\
+Core-scaling replication & 2, 4 or 8 & 5 & 8 & 32\\
+Complete BERT/ResNet request panel & 4 & 5 & 12 & 64\\
+Full candidate sweeps and confirmation & 4 & 5 & 10 & 36\\
+Partial task caps & 8 & 5 & 10 & 48\\
+Two-fusion interaction & 4 & 9 & 12 & 48\\
+Classifier-layout changes & 4 & 5 & 10 & 36\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Synthetic construction.}
+A seeded affine transform precedes Moments or MaxAbs. Auxiliary shapes are \(4\times160\), \(288\times160\), and \(1536\times1024\). Primary inputs use \(4\times128\) or \(1536\times1024\). The main pointwise output does not depend on the auxiliary reduction; this holds auxiliary work fixed while changing collateral work. NumPy FP64 reference values use absolute tolerance \(2\cdot10^{-4}\) and relative tolerance \(3\cdot10^{-5}\).
+
+\paragraph{Model provenance.}
+Preprocessed model inputs and parameter fixtures are pinned by SHA-256. Counts are integer sums of positive channels at predetermined sites. Model logits use \(3\cdot10^{-4}\) tolerance against source-framework results. EfficientNet-B0 uses TorchVision IMAGENET1K\_V1 and the same fixed source image as the SqueezeNet fixture; every compared lane checks its exported logits. The classifier-layout experiment also checks counts exactly where present.
+
+\paragraph{Calibration.}
+For each process, each executable's median is computed first. Lane medians are differenced within a process and summarized across processes. The original reduction panel uses the interpolated 95th percentile of the six absolute median differences among four native lanes. Candidate sweeps and partial-cap tests use their maximum; a resolved positive cap also requires changed optimized code and at least four of five positive process differences. A separately rebuilt native lane tests build/load variation beyond same-executable aliases. The interaction panel uses a separate four-lane interaction floor.
+
+\section{Complete Controlled and Model Contrasts}
+\label{app:controlled}\label{app:models-full}
+\begin{table*}[t]
+\caption{All 12 controlled workloads at four cores, on each CPU. Scoped and Global are relative to Native. Values are paired process medians in microseconds. Floors are the original panel's native-alias calibration.}
+\label{app:reduction-table}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lllYYYYYY@{}}
+\toprule
+& & & \multicolumn{3}{c}{AMD} & \multicolumn{3}{c}{Intel}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Family & Shape & Readout & Scoped & Global & Floor & Scoped & Global & Floor\\
+\midrule
+\input{paper/cc2027_panel_rows.tex}
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\caption{All seven original complete-request configurations on two Intel core masks. Differences and floors are microseconds. The 16-token scoped target is already serial, so these lanes serve as code-identical controls despite some timing differences.}
+\label{app:full-model-table}
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+&&\multicolumn{3}{c}{Core set A}&\multicolumn{3}{c}{Core set B}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Request & Tasks & Scoped--Native & Global--Scoped & Floor & Scoped--Native & Global--Scoped & Floor\\
+\midrule
+BERT FFN, 16 & 1 & 9.7 & 55.2 & 6.7 & 18.0 & 52.1 & 4.4\\
+BERT FFN, 64 & 2 & 30.3 & 254.6 & 22.6 & 16.7 & 262.3 & 8.2\\
+BERT FFN, 128 & 2 & 26.9 & 1144.2 & 23.2 & 31.8 & 1156.1 & 17.7\\
+BERT attention, 16 & 1 & 10.3 & 43.7 & 11.9 & -0.8 & 51.9 & 12.6\\
+BERT attention, 64 & 2 & 13.6 & 255.5 & 11.8 & 8.2 & 248.8 & 28.4\\
+BERT attention, 128 & 2 & 79.0 & 1119.8 & 12.7 & 54.9 & 1080.6 & 21.3\\
+ResNet-18 & 2 & 118.2 & 1611.5 & 59.7 & 46.2 & 1521.2 & 35.0\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Identical-code controls remain essential.}
+At one core, the reduction panel emits no parallel entry annotations and all compared functions and objects match. Three AMD contrasts nonetheless exceed their original alias floors. In the model panel, one 16-token code-identical pair also exceeds its floor in both Intel repeats. These observations remain timing false signals and are not used to claim a scheduling effect.
+
+\paragraph{Fixed-affinity partial caps.}
+The main partial-cap experiment contains 12 host/workload pairs, 60 timed processes and 12 separate audits. All 30 ceilings that reduce native task counts change only the selected LLVM function and object. The other 18 ceilings keep both assignment and code. Twenty-two changed-count contrasts resolve as slowdowns. A cap above the native proposal tests identity, not greater-than-native parallelism.
+
+\section{Code-Scope and Compiler-Version Checks}
+\label{app:code}
+\begin{table*}[t]
+\caption{Native selection on the same Intel mask across stock releases. Eligible is the number of exclusive auxiliary reduction fusions. Tasks lists their native counts. None means zero eligible fusions; it is not a missing compilation. Partitioned counts all parallel entry kernels. Intervention timing uses patched 0.9.0.1 only.}
+\label{app:versions}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{0.4.38} & \multicolumn{3}{c}{0.9.0.1}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Request & Eligible & Tasks & Partitioned & Eligible & Tasks & Partitioned\\
+\midrule
+\input{paper/cc2027_supp_versions.tex}
+\end{tabularx}
+\end{table*}
+
+\paragraph{Before and after assignment.}
+The 48 synthetic and 14 model pre-assignment comparisons match byte for byte. Scoped changes then affect the selected assignment while leaving other entry annotations intact. Post-compilation checks independently compare optimized functions and object hashes. EfficientNet emits identically named GEMV helpers in different LLVM modules; matching uses module-plus-symbol identity to avoid conflating those definitions.
+
+\paragraph{Runtime scope.}
+The four instrumented requests preserve their static entry instruction sequence across modes. Their observed execution start orders can vary even when the scoped code is identical. Worker-region starts include library and scheduler activity; their counts are not per-fusion task counts. Buffer totals and explicit entry copies describe the static plan, not measured DRAM traffic.
+
+\paragraph{Dependency boundaries.}
+An auxiliary-only tuple-valued variadic reduction is accepted at both tested sizes. When one projection contributes to the primary result, the fusion is shared and is rejected; wrapping the primary output in a nested tuple preserves that refusal. Both sizes retain one tuple-valued fusion with two explicit projections, so the controls exercise the compiled projection paths.
+
+\section{Original Ranking and Transfer Panels}
+\label{app:ranking}
+\begin{table*}[t]
+\caption{Initial four-model ranking panel. Entries are fractions of the strongest resolved full-sweep effect found with one/three caps. An auxiliary abstention means there is no unique eligible partitioned reduction. Intel MobileNetV2 completed all caps, but no positive effect passed its reference criterion; recovery is therefore undefined.}
+\label{app:initial-budget}
+\centering\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Host & Request & Auxiliary & Tasks & Bytes & Profile & Best ms\\
+\midrule
+AMD & BERT attention 128 & .04/.04 & .61/.61 & .61/.61 & 0/1 & .50\\
+ & ResNet-18 & 0/0 & 0/1 & 0/1 & 1/1 & 1.28\\
+ & SqueezeNet & Abstain & .02/.30 & .02/1 & 1/1 & 1.45\\
+ & MobileNetV2 & Abstain & 0/0 & 1/1 & 1/1 & .68\\
+Intel & BERT attention 128 & .12/.12 & .68/.68 & .68/.68 & 1/1 & .64\\
+ & ResNet-18 & .13/.13 & 0/1 & 0/1 & 1/1 & 1.46\\
+ & SqueezeNet & Abstain & 0/.33 & 0/1 & 1/1 & 1.29\\
+ & MobileNetV2 & Abstain & \multicolumn{4}{c}{No resolved reference; floor 2.06 ms}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+
+\begin{table*}[t]
+\caption{Shape and architecture transfer from the earlier panel. Fractions use one/three caps; Best is ms. Abstention means no unique eligible partitioned auxiliary reduction. MobileNetV2 batch-four first-sweep rankings are retained, although the independent retests do not resolve their winners.}
+\label{app:transfer-table}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}llYYYYYY@{}}
+\toprule
+Host & Request & Candidates & Auxiliary & Tasks & Bytes & Profile & Best ms\\
+\midrule
+\input{paper/cc2027_transfer_rows.tex}
+\end{tabularx}
+\end{table*}
+
+\paragraph{A winner need not replicate.}
+Batch-four MobileNetV2's largest first-sweep contrast is 10.17 ms on AMD and 3.20 ms on Intel, against floors of 9.11 and 2.15 ms. Independent retests measure 0.41 and 2.67 ms, below new floors of 0.99 and 3.54 ms. No tested follow-up cap resolves. Retrospective ranking scores describe those original cohorts, not stable winners.
+
+\paragraph{Random selection reference.}
+Sort the full sweep's resolved slowdowns together with a zero for each unresolved cap. At budget \(b\), the \((i+1)\)-th sorted value is the maximum in \(C(i,b-1)\) of the \(C(n,b)\) possible subsets. This exactly computes uniform selection without replacement. The eight frozen cohorts give expected mean recovery of 13.3\%, 19.2\%, and 29.7\% at budgets two, three, and five. No timing simulation is used.
+
+\begin{table*}[t]
+\caption{Per-cohort sensitivity on the frozen panel, using the same candidate prefixes. Values are recovery percentages. No reference means no cap passes the all-five-positive rule, so a recovery denominator does not exist. Leave-one-out columns give the range over five dependent recalculations per cohort.}
+\label{app:sensitivity}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Primary 4/5} & \multicolumn{2}{c}{Strict 5/5} & \multicolumn{2}{c}{Leave-one-out range}\\
+Cohort & Native & Diff. & Native & Diff. & Native & Diff.\\
+\midrule
+\input{paper/cc2027_app_sensitivity.tex}
+\end{tabularx}
+\end{table*}
+
+\section{Replication, Interaction and Deployment Details}
+\label{app:interactions}\label{app:deployment}
+\begin{table*}[t]
+\caption{Independent complete-diagnosis trials, in seconds. Each trial includes a new profile, a saved prefix, a code audit, and five timed verification processes. Resolved counts trials with any positive cap above their own floor and with a code change.}
+\label{app:walltime-trials}
+\centering\small
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+Host & Request & Method & Trial 1 & Trial 2 & Trial 3 & Resolved out of 3\\
+\midrule
+\input{paper/cc2027_main_walltime_trials.tex}
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{All paired process savings from source-level prepacking, in ms. Each column is one independent process; the final column is the independently rebuilt native contrast. Negative savings favor the original request. EfficientNet's medians do not exceed their respective floors despite removal of the target transpose.}
+\label{app:layout-processes}
+\centering\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Host & Request & P0 & P1 & P2 & P3 & P4 & Native rebuild\\
+\midrule
+\input{paper/cc2027_main_layout_processes.tex}
+\end{tabular}
+\end{table*}
+
+\paragraph{Interaction criterion.}
+For each process, compute \(T_{AB}-T_A-T_B+T_N\) from four separately compiled lanes. The floor is the maximum absolute median of the three corresponding contrasts among four native lanes. A result must exceed its floor on both Intel masks with at least seven of nine same-sign processes in each. None of the three tested interactions meets that joint criterion. AMD confirms that magnitudes and signs can change. We do not claim additivity or nonadditivity from a single passing cohort.
+
+\paragraph{Source-change protocol.}
+Classifier weights are converted to a contiguous transposed layout once on the host and then passed as resident parameters. All compared lanes use their own compiled program. The original ShuffleNet request preserves four count maps; pure logits requests omit those outputs. Logits match the fixed source output within tolerance, and count maps match exactly. Five-process medians, compiler outputs and one-time packing costs are retained.
+
+\paragraph{Cap-policy negative result.}
+A separate frozen rule chooses paired-predicate caps from output shape and core allowance. Held-out ConvNeXt-Tiny and MobileNetV3-Small blocks use two batch sizes and one/four cores. Charging one build plus 1,000 warm calls, its cost exceeds the best simple comparator by 0.90\%, 0.27\%, and 0.33\% across three AMD sessions and 0.32\% on Intel. It misses the five-percent gate. A retrospective best-cap choice saves about 0.9\% on the original AMD four-core holdout without charging selection.
+
+\paragraph{Artifact replay.}
+Every experiment archive provides an anonymous source snapshot, expected JSON and exact replay command. Replays reconstruct candidate lists, code changes and timing contrasts from the recorded inputs. Classification and layout replays check five complete process records per cohort. The complete-diagnosis archive also verifies saved prefixes against the profile before recomputing each trial. Hardware timing itself is not recreated by the offline replay.
+
 \end{document}
