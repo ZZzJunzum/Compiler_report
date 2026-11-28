@@ -35,8 +35,11 @@ def replication_rows():
         "mobilenetv2": "MobileNetV2, logits and counts",
         "squeezenet11-logits": "SqueezeNet, logits only",
         "shufflenetv2-x05-logits": "ShuffleNetV2, logits only",
+        "efficientnet-b0-logits": "EfficientNet-B0, logits only",
     }
     data = load("screen-replication")
+    for host, requests in load("screen-efficientnet").items():
+        data[host].update(requests)
     for case, label in labels.items():
         for host, requests in data.items():
             result = requests[case]

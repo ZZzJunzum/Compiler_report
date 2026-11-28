@@ -27,7 +27,7 @@
 The benchmark uses distinct workloads for attribution, selection, and candidate ranking. A workload specifies the input shape, computation, and returned outputs. A cohort is one workload on one host and core allocation. Repeating a workload across cores or hosts adds evidence for the same workload. The model fixtures use fixed inputs and resident pretrained weights.
 
 \begin{evidencetable}
-\caption{The 18 complete model configurations. Counts are numbers of distinct request interfaces and shapes. BERT uses four token sequences per request.}
+\caption{The 19 complete model configurations. Counts are numbers of distinct request interfaces and shapes. BERT uses four token sequences per request.}
 \begin{tabularx}{\linewidth}{@{}lXr@{}}
 \toprule
 Model & Settings and returned outputs & Count\\
@@ -38,6 +38,7 @@ SqueezeNet 1.1 & Batches one, two, and four with logits and eight count maps, pl
 MobileNetV2 & Batches one and four with logits and eight count maps, plus batch one with logits only & 3\\
 ShuffleNetV2 x0.5 & Batch one, with logits and four count maps or logits only & 2\\
 RegNetX-400MF & Batch one, logits and four count maps, plus logits only & 2\\
+EfficientNet-B0 & Batch one, logits only & 1\\
 \bottomrule
 \end{tabularx}
 \end{evidencetable}
@@ -214,7 +215,7 @@ On both hosts the BERT prefixes share the cap for \texttt{wrapped\_reduce-window
 
 \clearpage
 \section{Replication and offline replay}
-The follow-up uses a new four-core mask per host. We repeat the MobileNetV2 batch-one auxiliary request and test two new logits-only interfaces on fixed fixtures. Each row uses 20 profiled calls per executable, a full cap sweep, and five fresh timing processes.
+The follow-up uses a new four-core mask per host. We repeat the MobileNetV2 batch-one auxiliary request and test three additional logits-only interfaces on fixed fixtures. Each row uses 20 profiled calls per executable, a full cap sweep, and five fresh timing processes.
 \begin{evidencetable}
 \caption{Follow-up with a three-build budget. Floor, signed independent native rebuild difference, and strongest resolved slowdown are in milliseconds. Recovery is percent of the same cohort's full-sweep reference. A sweep with no resolved positive cap has undefined recovery.}
 \begin{tabularx}{\linewidth}{@{}Xlrrrrrr@{}}

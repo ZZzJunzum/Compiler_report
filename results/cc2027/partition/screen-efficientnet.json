@@ -1,0 +1,430 @@
+{
+  "amd": {
+    "efficientnet-b0-logits": {
+      "eligible": 58,
+      "paired_profile_spans": 58,
+      "passes_filter": 36,
+      "local_changes": 36,
+      "code_changes_excluded_by_filter": [],
+      "resolved_excluded_by_filter": [],
+      "floor_ns": 213461.0,
+      "native_repeat_ns": -65835.0,
+      "resolved": {
+        "transpose_copy_fusion": 495740.5,
+        "divide_multiply_fusion.44": 329348.5,
+        "divide_multiply_fusion.41": 223445.0,
+        "broadcast_multiply_fusion.13": 239491.5,
+        "divide_multiply_fusion.28": 280981.0
+      },
+      "strongest_ns": 495740.5,
+      "methods": {
+        "tasks": {
+          "2": {
+            "tested": [
+              "multiply_bitcast_fusion",
+              "transpose_copy_fusion"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 1265455303,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 1
+          },
+          "3": {
+            "tested": [
+              "multiply_bitcast_fusion",
+              "transpose_copy_fusion",
+              "transpose_copy_fusion.36"
+            ],
+            "extra_builds": 3,
+            "cost_ns": 1899250832,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 2
+          },
+          "5": {
+            "tested": [
+              "multiply_bitcast_fusion",
+              "transpose_copy_fusion",
+              "transpose_copy_fusion.36",
+              "transpose_copy_fusion.32",
+              "transpose_copy_fusion.31"
+            ],
+            "extra_builds": 5,
+            "cost_ns": 3154609401,
+            "recovered": 1.0,
+            "same_code": 1,
+            "unresolved": 4
+          }
+        },
+        "output-bytes": {
+          "2": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 1266559521,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "3": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44",
+              "divide_multiply_fusion.41"
+            ],
+            "extra_builds": 3,
+            "cost_ns": 1887758035,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "5": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44",
+              "divide_multiply_fusion.41",
+              "divide_multiply_fusion.40",
+              "broadcast_multiply_fusion.13"
+            ],
+            "extra_builds": 5,
+            "cost_ns": 3150583195,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 1
+          }
+        },
+        "native-profile": {
+          "2": {
+            "tested": [
+              "transpose_copy_fusion",
+              "transpose_copy_fusion.2"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 2154323703,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 1
+          },
+          "3": {
+            "tested": [
+              "transpose_copy_fusion",
+              "transpose_copy_fusion.2",
+              "divide_multiply_fusion.44"
+            ],
+            "extra_builds": 3,
+            "cost_ns": 2775496740,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 1
+          },
+          "5": {
+            "tested": [
+              "transpose_copy_fusion",
+              "transpose_copy_fusion.2",
+              "divide_multiply_fusion.44",
+              "transpose_copy_fusion.17",
+              "transpose_copy_fusion.7"
+            ],
+            "extra_builds": 5,
+            "cost_ns": 4040456807,
+            "recovered": 1.0,
+            "same_code": 1,
+            "unresolved": 3
+          }
+        },
+        "differential": {
+          "2": {
+            "tested": [
+              "transpose_copy_fusion"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 3038703960,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "3": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44"
+            ],
+            "extra_builds": 3,
+            "cost_ns": 3673831270,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "5": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44",
+              "multiply_bitcast_fusion",
+              "transpose_copy_fusion.1"
+            ],
+            "extra_builds": 5,
+            "cost_ns": 4919665704,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 2
+          }
+        },
+        "differential-filtered": {
+          "2": {
+            "tested": [
+              "transpose_copy_fusion"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 3038703960,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "3": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44"
+            ],
+            "extra_builds": 3,
+            "cost_ns": 3673831270,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "5": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44",
+              "multiply_bitcast_fusion",
+              "transpose_copy_fusion.1"
+            ],
+            "extra_builds": 5,
+            "cost_ns": 4919665704,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 2
+          }
+        }
+      }
+    }
+  },
+  "intel": {
+    "efficientnet-b0-logits": {
+      "eligible": 58,
+      "paired_profile_spans": 58,
+      "passes_filter": 36,
+      "local_changes": 36,
+      "code_changes_excluded_by_filter": [],
+      "resolved_excluded_by_filter": [],
+      "floor_ns": 542853.0,
+      "native_repeat_ns": 437816.5,
+      "resolved": {
+        "transpose_copy_fusion.22": 848535.0,
+        "transpose_copy_fusion.17": 620653.5,
+        "transpose_copy_fusion.2": 918659.5,
+        "broadcast_multiply_fusion.15": 1309700.5,
+        "divide_multiply_fusion.44": 1419611.5,
+        "divide_multiply_fusion.43": 835077.0,
+        "broadcast_multiply_fusion.12": 655743.0,
+        "multiply_bitcast_fusion.12": 1065908.5,
+        "divide_multiply_fusion.29": 594892.5,
+        "divide_multiply_fusion.20": 1657087.5,
+        "multiply_bitcast_fusion.7": 1059203.0
+      },
+      "strongest_ns": 1657087.5,
+      "methods": {
+        "tasks": {
+          "2": {
+            "tested": [
+              "multiply_bitcast_fusion",
+              "transpose_copy_fusion"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 2129591184,
+            "recovered": 0.0,
+            "same_code": 0,
+            "unresolved": 2
+          },
+          "3": {
+            "tested": [
+              "multiply_bitcast_fusion",
+              "transpose_copy_fusion",
+              "transpose_copy_fusion.36"
+            ],
+            "extra_builds": 3,
+            "cost_ns": 3188090670,
+            "recovered": 0.0,
+            "same_code": 0,
+            "unresolved": 3
+          },
+          "5": {
+            "tested": [
+              "multiply_bitcast_fusion",
+              "transpose_copy_fusion",
+              "transpose_copy_fusion.36",
+              "transpose_copy_fusion.32",
+              "transpose_copy_fusion.31"
+            ],
+            "extra_builds": 5,
+            "cost_ns": 5380162245,
+            "recovered": 0.0,
+            "same_code": 1,
+            "unresolved": 5
+          }
+        },
+        "output-bytes": {
+          "2": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 2101129721,
+            "recovered": 0.8566907299705054,
+            "same_code": 0,
+            "unresolved": 1
+          },
+          "3": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44",
+              "divide_multiply_fusion.41"
+            ],
+            "extra_builds": 3,
+            "cost_ns": 3178273746,
+            "recovered": 0.8566907299705054,
+            "same_code": 0,
+            "unresolved": 2
+          },
+          "5": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44",
+              "divide_multiply_fusion.41",
+              "divide_multiply_fusion.40",
+              "broadcast_multiply_fusion.13"
+            ],
+            "extra_builds": 5,
+            "cost_ns": 5313722566,
+            "recovered": 0.8566907299705054,
+            "same_code": 0,
+            "unresolved": 4
+          }
+        },
+        "native-profile": {
+          "2": {
+            "tested": [
+              "transpose_copy_fusion",
+              "transpose_copy_fusion.2"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 4002187493,
+            "recovered": 0.5543820106059577,
+            "same_code": 0,
+            "unresolved": 1
+          },
+          "3": {
+            "tested": [
+              "transpose_copy_fusion",
+              "transpose_copy_fusion.2",
+              "divide_multiply_fusion.44"
+            ],
+            "extra_builds": 3,
+            "cost_ns": 5037687040,
+            "recovered": 0.8566907299705054,
+            "same_code": 0,
+            "unresolved": 1
+          },
+          "5": {
+            "tested": [
+              "transpose_copy_fusion",
+              "transpose_copy_fusion.2",
+              "divide_multiply_fusion.44",
+              "transpose_copy_fusion.21",
+              "transpose_copy_fusion.6"
+            ],
+            "extra_builds": 5,
+            "cost_ns": 7147539975,
+            "recovered": 0.8566907299705054,
+            "same_code": 1,
+            "unresolved": 3
+          }
+        },
+        "differential": {
+          "2": {
+            "tested": [
+              "transpose_copy_fusion"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 5878223945,
+            "recovered": 0.0,
+            "same_code": 0,
+            "unresolved": 1
+          },
+          "3": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44"
+            ],
+            "extra_builds": 3,
+            "cost_ns": 6938212051,
+            "recovered": 0.8566907299705054,
+            "same_code": 0,
+            "unresolved": 1
+          },
+          "5": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44",
+              "transpose_copy_fusion.1",
+              "transpose_copy_fusion.2"
+            ],
+            "extra_builds": 5,
+            "cost_ns": 9017754542,
+            "recovered": 0.8566907299705054,
+            "same_code": 0,
+            "unresolved": 2
+          }
+        },
+        "differential-filtered": {
+          "2": {
+            "tested": [
+              "transpose_copy_fusion"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 5878223945,
+            "recovered": 0.0,
+            "same_code": 0,
+            "unresolved": 1
+          },
+          "3": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44"
+            ],
+            "extra_builds": 3,
+            "cost_ns": 6938212051,
+            "recovered": 0.8566907299705054,
+            "same_code": 0,
+            "unresolved": 1
+          },
+          "5": {
+            "tested": [
+              "transpose_copy_fusion",
+              "divide_multiply_fusion.44",
+              "transpose_copy_fusion.1",
+              "transpose_copy_fusion.2"
+            ],
+            "extra_builds": 5,
+            "cost_ns": 9017754542,
+            "recovered": 0.8566907299705054,
+            "same_code": 0,
+            "unresolved": 2
+          }
+        }
+      }
+    }
+  }
+}
