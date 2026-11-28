@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import random
 import re
+from collections import Counter
 from itertools import combinations
 from statistics import median
 from time import perf_counter_ns
@@ -138,13 +139,18 @@ def rankings(hlo):
 
 def audit(out, lanes):
     baseline = artifact_sets(out / "compiler" / "native")
-    opt, hashes = functions(baseline), signatures(baseline)
+    opt, hashes = functions(baseline, module_scoped=True), signatures(baseline)
     result = {}
     for lane in lanes:
         if lane == "native":
             continue
         files = artifact_sets(out / "compiler" / lane)
-        changed_functions = sorted(changes(opt, functions(files)))
+        lane_opt = functions(files, module_scoped=True)
+        name_counts = Counter(symbol for _, symbol in opt.keys() | lane_opt.keys())
+        changed_functions = sorted(
+            symbol if name_counts[symbol] == 1 else f"{module}/{symbol}"
+            for module, symbol in changes(opt, lane_opt)
+        )
         delta = changes(hashes, signatures(files))
         changed_objects = sorted(name for name in delta if name.endswith(".o"))
         if lane == "native-repeat":

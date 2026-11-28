@@ -28,12 +28,14 @@ def signatures(files):
     return {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()}
 
 
-def functions(files):
+def functions(files, *, module_scoped=False):
     definitions = {}
     for name, path in files.items():
         if name.endswith("ir-with-opt.ll"):
             for match in FUNCTION.finditer(path.read_text(encoding="utf8")):
                 identity = match["name"].strip('"')
+                if module_scoped:
+                    identity = (name, identity)
                 if identity in definitions:
                     raise ValueError(f"Duplicate optimized LLVM function {identity}")
                 definitions[identity] = hashlib.sha256(match[0].encode("utf8")).hexdigest()
