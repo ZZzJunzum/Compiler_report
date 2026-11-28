@@ -9,7 +9,7 @@ STAGES = ((1, 1, 3), (2, 2, 3), (2, 2, 5), (3, 2, 3),
           (3, 1, 5), (4, 2, 5), (1, 1, 3))
 
 
-def forward(image, params):
+def forward(image, params, *, packed_classifier=False):
     import jax
     import jax.numpy as jnp
 
@@ -38,7 +38,8 @@ def forward(image, params):
             if stride == 1 and value.shape == residual.shape:
                 value += residual
     value = jnp.mean(normalized(value, "features.8"), axis=(1, 2))
-    return (value @ params["classifier.1.weight"].T + params["classifier.1.bias"],)
+    weight = params["classifier.1.weight"]
+    return (value @ (weight if packed_classifier else weight.T) + params["classifier.1.bias"],)
 
 
 def request(assets):

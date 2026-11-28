@@ -13,6 +13,7 @@ from fusionscope.hlo import Module
 from fusionscope.cc2027.vision_requests import program, request
 
 CASE = "shufflenetv2-x05"
+CASES = (CASE, "shufflenetv2-x05-logits", "efficientnet-b0-logits")
 LANES = ("native", "native-repeat", "packed")
 PROCESSES = 5
 
@@ -22,25 +23,45 @@ def classifier_transposes(text):
     entry = module.comps[module.entry]
     kernels = structure(text)
     return {op.name: partition_count(kernels[op.name]) for op in entry
-            if op.kind == "fusion" and "transpose" in op.name and "fc_weight" in op.operands}
+            if op.kind == "fusion" and "transpose" in op.name and any(key in op.operands for key in ("fc_weight", "classifier_1_weight"))}
 
 
-def run(assets, folder, process):
+def run(assets, folder, process, case=CASE):
     import jax
     import numpy as np
 
     jax.config.update("jax_enable_compilation_cache", False)
-    provenance, inputs, default, expected = request(CASE, assets)
+    if case == "efficientnet-b0-logits":
+        from functools import partial
+
+        from fusionscope.cc2027.efficientnet_request import forward, request as efficientnet_request
+
+        provenance, inputs, default, expected = efficientnet_request(assets)
+        packed = partial(forward, packed_classifier=True)
+        weight_key = "classifier.1.weight"
+    else:
+        provenance, inputs, default, expected = request(CASE, assets)
+        packed = program(CASE, packed_classifier=True)
+        weight_key = "fc.weight"
+        if case.endswith("-logits"):
+            original, packed_model = default, packed
+
+            def default(*args):
+                return original(*args)[:1]
+
+            def packed(*args):
+                return packed_model(*args)[:1]
+
+            expected = expected[:1]
     image, params = inputs
     rng = random.Random(72198 + process)
     ordered = list(LANES)
     rng.shuffle(ordered)
     pack_start = perf_counter_ns()
-    weight = jax.device_put(np.ascontiguousarray(np.asarray(jax.device_get(params["fc.weight"])).T))
+    weight = jax.device_put(np.ascontiguousarray(np.asarray(jax.device_get(params[weight_key])).T))
     weight.block_until_ready()
     pack_ns = perf_counter_ns() - pack_start
-    packed_inputs = (image, {**params, "fc.weight": weight})
-    packed = program(CASE, packed_classifier=True)
+    packed_inputs = (image, {**params, weight_key: weight})
     executables, builds, errors = {}, {}, {}
     folder.mkdir(parents=True)
     for lane in ordered:
@@ -100,9 +121,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--assets", type=Path)
+    parser.add_argument("--case", choices=CASES, default=CASE)
     parser.add_argument("--process", type=int, choices=range(PROCESSES))
     args = parser.parse_args()
     if args.process is None:
         print(json.dumps(report(args.root), indent=2, allow_nan=False))
     else:
-        run(args.assets, args.root / f"p{args.process}", args.process)
+        run(args.assets, args.root / f"p{args.process}", args.process, args.case)
