@@ -13,7 +13,7 @@ from fusionscope.cc2027.public_report import report
 
 def public_evidence(archive, path, name, root):
     data = path.read_bytes()
-    if path.suffix in ('.hlo', '.mlir', '.json'):
+    if path.suffix in ('.hlo', '.mlir', '.json', '.txt', '.ll'):
         data = data.replace(str(root.parents[1]).encode(), b'workspace')
         data = HLO_PREFIX.sub(b'"fusionscope/', data)
     if IDENTIFIERS.search(data):
@@ -62,9 +62,10 @@ def package(root, upstream, output):
                         target.symlink_to(source.resolve())
             write_session(archive, mirror, '.', eligible)
         archive.writestr('expected.json', json.dumps(expected,indent=2,allow_nan=False)+'\n')
-        archive.writestr('README.md', '''# Public NPBench diagnosis panel
+        presets = sorted({name.rsplit('-', 1)[1] for name in expected})
+        archive.writestr('README.md', f'''# Public NPBench diagnosis panel
 The upstream source revision and licenses are included. This is a declared
-16-workload S-preset subset, not the full NPBench benchmark.
+{len(expected)}-workload {','.join(presets)}-preset subset, not the full NPBench benchmark.
 
     python -m fusionscope.cc2027.public_report . > actual.json
     cmp expected.json actual.json

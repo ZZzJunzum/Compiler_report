@@ -30,3 +30,17 @@ Report eligible/total workloads and all no-reference outcomes. Keep the
 public panel distinct from the earlier model panels; compare all four
 rankings at a three-build budget. Record original NumPy agreement before
 considering the timing evidence.
+
+## Completed evidence, 2026-11-29
+
+Both hosts validate all 16 unchanged S-preset kernels against NumPy. Each
+exposes 22 candidates in ten workloads. GoFast fails the native-repeat LLVM
+and object audit on both hosts. Nine other workload sweeps per host complete
+with 21 candidate interventions each and five timing processes per workload.
+The two archives replay locally to byte-identical expected JSON, stored in
+results/cc2027/partition/public-npbench-small.json. The six no-target cases
+per host stay in coverage denominators. AMD 2mm and covariance complete but
+have no resolved positive reference, leaving seven AMD and nine Intel
+scoreable cohorts. Native and differential both achieve 100% three-build
+recovery; at two builds they achieve 100% versus 85.7% (AMD) and 100% versus
+79.3% (Intel). These results provide no additional differential-ranking win.

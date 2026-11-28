@@ -1,0 +1,318 @@
+{
+  "npbench-go_fast-S": [
+    {
+      "process": 0,
+      "comparisons": [
+        {
+          "against_build0": 1,
+          "functions": [
+            "call_computation_kernel_module.ir-with-opt.ll/call_kernel"
+          ],
+          "objects": [
+            "obj-file.call_computation_kernel_module.o"
+          ],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 2,
+          "functions": [
+            "call_computation_kernel_module.ir-with-opt.ll/call_kernel"
+          ],
+          "objects": [
+            "obj-file.call_computation_kernel_module.o"
+          ],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 3,
+          "functions": [
+            "call_computation_kernel_module.ir-with-opt.ll/call_kernel"
+          ],
+          "objects": [
+            "obj-file.call_computation_kernel_module.o"
+          ],
+          "other_artifacts": []
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "comparisons": [
+        {
+          "against_build0": 1,
+          "functions": [
+            "call_computation_kernel_module.ir-with-opt.ll/call_kernel"
+          ],
+          "objects": [
+            "obj-file.call_computation_kernel_module.o"
+          ],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 2,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 3,
+          "functions": [
+            "call_computation_kernel_module.ir-with-opt.ll/call_kernel"
+          ],
+          "objects": [
+            "obj-file.call_computation_kernel_module.o"
+          ],
+          "other_artifacts": []
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "comparisons": [
+        {
+          "against_build0": 1,
+          "functions": [
+            "call_computation_kernel_module.ir-with-opt.ll/call_kernel"
+          ],
+          "objects": [
+            "obj-file.call_computation_kernel_module.o"
+          ],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 2,
+          "functions": [
+            "call_computation_kernel_module.ir-with-opt.ll/call_kernel"
+          ],
+          "objects": [
+            "obj-file.call_computation_kernel_module.o"
+          ],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 3,
+          "functions": [
+            "call_computation_kernel_module.ir-with-opt.ll/call_kernel"
+          ],
+          "objects": [
+            "obj-file.call_computation_kernel_module.o"
+          ],
+          "other_artifacts": []
+        }
+      ]
+    }
+  ],
+  "npbench-jacobi_2d-S": [
+    {
+      "process": 0,
+      "comparisons": [
+        {
+          "against_build0": 1,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 2,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 3,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "comparisons": [
+        {
+          "against_build0": 1,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 2,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 3,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "comparisons": [
+        {
+          "against_build0": 1,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 2,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 3,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        }
+      ]
+    }
+  ],
+  "npbench-softmax-S": [
+    {
+      "process": 0,
+      "comparisons": [
+        {
+          "against_build0": 1,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 2,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 3,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "comparisons": [
+        {
+          "against_build0": 1,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 2,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 3,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "comparisons": [
+        {
+          "against_build0": 1,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 2,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 3,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        }
+      ]
+    }
+  ],
+  "npbench-covariance-S": [
+    {
+      "process": 0,
+      "comparisons": [
+        {
+          "against_build0": 1,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 2,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 3,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "comparisons": [
+        {
+          "against_build0": 1,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 2,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 3,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "comparisons": [
+        {
+          "against_build0": 1,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 2,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        },
+        {
+          "against_build0": 3,
+          "functions": [],
+          "objects": [],
+          "other_artifacts": []
+        }
+      ]
+    }
+  ]
+}

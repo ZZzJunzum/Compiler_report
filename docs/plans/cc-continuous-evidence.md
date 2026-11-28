@@ -11,19 +11,27 @@ reported panels. Acceptance cannot be guaranteed.
 5. Conduct a fresh adversarial review and identify the next material gap.
 
 ## Current queue
-- IN PROGRESS — CC-PART-16: external NPBench S-preset panel, 16 workloads on two
-  hosts. All 32 native compilations and NumPy comparisons passed. Ten workloads
-  per host have eligible entry fusions (22 candidates per host); six per host do
-  not. Complete all 20 applicable full sweeps before claiming coverage.
-- IN PROGRESS — repair float placement and reduce placeholders to teaser and
-  benchmark construction; add public workload counts as a distinct inventory.
-- NEXT — inspect public-panel no-target cases: distinguish library calls,
-  serial fusions, and nested control flow. Scope language must reflect the
-  entry-fusion restriction.
-- NEXT — examine whether differential ranking adds information when task-count
-  and output-byte baselines already select the winner; quantify ties and failure.
-- NEXT — sensitivity to workload size using upstream presets, selected before
-  timings rather than based on favorable outcomes.
+- COMPLETE — CC-PART-16: all 32 S-preset native compilations/reference checks
+  passed. Each host has 10 eligible workloads / 22 candidates. GoFast fails
+  native-repeat scope stability on both hosts, with the failed evidence kept.
+  The remaining 18 host/workload sweeps cover 42 candidate/host pairs and 90
+  timing processes. Both anonymous archives replay locally byte for byte.
+- PARTIAL — CC-PART-17: all four Intel M configurations completed (17 cap
+  audits, 20 timing processes), archived and replayed. School SSH is still
+  unresponsive, so AMD completion remains unverified.
+- PARTIAL — CC-PART-18: Intel 48 native builds completed and replayed. GoFast
+  changes in 8/9 baseline comparisons; all three controls are stable (0/27).
+  School replication awaits reconnection.
+- PARTIAL — CC-PART-19: Intel's full 37-entry follow-up is now complete and
+  replayed. 36 validate; 25 have no entry target; ten complete sweeps cover
+  29 caps and 50 timing processes; Stockham FFT fails native-repeat scope.
+  ADI remains outside timing due to strict numerical validation. A seeded
+  MLP rerun replaced the preserved invalid, input-varying comparison.
+  All eleven applicable cases now have a verified measured or scope-failure
+  outcome. School replication remains pending access.
+- COMPLETE THIS CYCLE — Main and appendix public evidence tables, two
+  figure placeholders, compact main results and full appendix matrices.
+  Main text is ten pages; references and the expanded appendix follow.
 - NEXT — independent compiler-version intervention replication. The current
   stock-version graph study is not a cross-version causal timing experiment.
 - NEXT — compare original and packed layout across more request lifetimes and
@@ -45,3 +53,62 @@ and call them unmodified benchmark results.
 - The source fix is standard weight prepacking; contribution must be diagnosis
   and verified attribution, not novelty of the packing operation.
 - More experiments do not substitute for a clear intervention contract.
+
+## Reviewer audit after CC-PART-16
+- "Did you choose favorable public kernels?" The initial 16 are explicitly a
+  subset. CC-PART-19 freezes the remaining 37 native-JAX entries without timing
+  selection; correct/eligible/failure denominators remain separate.
+- "Does differential ranking improve across external benchmarks?" Not in S:
+  native and differential both recover 100% at three builds in the 16 scoreable
+  cohorts; at two builds native is stronger. This qualifies the paper's claim.
+- "Are most rankings trivial?" Four of nine measured algorithms have one
+  candidate; six have at most two. Do not use their ties to claim ranking power.
+- "Does compilation itself move code?" GoFast fails two native-repeat audits.
+  CC-PART-18 separates repeat variability from a scheduling intervention.
+- "Do effects persist with larger upstream presets?" CC-PART-17 is in progress;
+  the four M configurations are scale follow-ups, not four new algorithms.
+- "Is a second suite actually independent?" NPBench's PolyBench subset is not.
+  Prioritize the complete native-JAX inventory before adding a translated suite.
+
+## Reviewer audit after scale and stability follow-ups
+- Larger sizes still do not establish general differential superiority:
+  Intel M has four more ties. Keep this negative result in the main text.
+- Native-rebuild variation is reproducible in GoFast but not in three
+  controls. The scope audit is an acceptance condition, not an optimization.
+- The full 53-entry census currently has only one host. Complete AMD when
+  access is restored. Its coverage results are not 53 diagnosed workloads.
+- ADI is not ready for timing: input/reference stability and numerical
+  sensitivity need diagnosis without tolerance relaxation.
+- Full sweep queue contains expensive original S workloads (azimint and
+  Stockham); let them complete, do not reduce sizes or rounds retrospectively.
+
+## Reviewer audit after the complete Intel public follow-up
+- Coverage is now an enumerated 53-workload native-JAX census on Intel,
+  not a claim about every NPBench backend. 52 pass correctness; 21 expose
+  candidate fusions; 31 valid entries have no such target. ADI has no accepted
+  applicability/timing result. AMD only has the original 16-entry panel.
+- The new ten valid sweeps produce three scoreable positive references and
+  seven unresolved ones. Both profiles recover 100% at three builds in all
+  three. Broader ranking superiority remains unsupported.
+- Stockham FFT adds another native-repeat code instability case. Before
+  extending the intervention to nested computations, quantify repeat
+  stability and preserve the strict per-compilation contract.
+- MLP's upstream unseeded input was caught by cross-process digests; all
+  invalid first comparisons were retained and the entire cohort rerun with
+  a declared initializer seed. Do not present a repaired adapter as untouched
+  evaluation metadata even though the kernels are unmodified.
+- ADI's strict elementwise mismatch coexists with 1.47e-13 normwise error;
+  extended-precision NumPy also differs elementwise. This is a numerical
+  sensitivity boundary, not established compiler incorrectness.
+- Next material experiment remains a second patched XLA release. The pinned
+  old stock release is useful structural evidence but no causal replication.
+  Retrieved JAX 0.4.38 pins XLA 20a482597b7dd3067b26ca382b88084ee5a21cf7.
+  Company has clang 14; a compatible project-local toolchain is required.
+- Source-rewrite evidence still covers one fixed request input per model.
+  Test multiple input instances and request lifetimes before broad deployment
+  claims. Preserve EfficientNet's unresolved result and all noisy controls.
+
+- Additional reviewer gap: the public harness specializes scalar preset
+  constants, including the scalar-only Mandelbrot requests. This policy is
+  now explicit. Test dynamic physical/region parameters separately before
+  making any frontend-general performance claim.

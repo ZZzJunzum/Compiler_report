@@ -1,0 +1,92 @@
+{
+  "provenance": {
+    "file": "NPBench/adi/S",
+    "sha256": "77ea4afa2935dcf69d683a31984e3ab8328f346f43e0af29e6822450a540c9f1",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/adi.json": "b09d72eaacab62b0136b0fc133a882f0e7da1683cc21876d9036d2a2fef5c890",
+      "npbench/benchmarks/polybench/adi/adi.py": "6baf9094d26bc901bbb39355fe1ea491f16e6c32bdb04da4aa6b42290a3253ff",
+      "npbench/benchmarks/polybench/adi/adi_numpy.py": "76519e7a3df280f611899d6e17ef825f4978596860a9ab194ad95b1af9a0d5e1",
+      "npbench/benchmarks/polybench/adi/adi_jax.py": "d2f4a1cfa9a166606614876f5708a375cd5c2896f768678f2f14824ee89b44f3"
+    },
+    "preset": "S",
+    "parameters": {
+      "TSTEPS": 5,
+      "N": 100
+    },
+    "inputs": {
+      "u": {
+        "shape": [
+          100,
+          100
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "reference_output_indices": null,
+    "initializer_legacy_seed": null
+  },
+  "jax": "0.9.0.1",
+  "numpy": "2.3.5",
+  "longdouble_storage_bits": 128,
+  "longdouble_fraction_bits": 63,
+  "comparisons": {
+    "jax_vs_numpy64": {
+      "max_abs": 6832.0,
+      "relative_l2": 1.4682585618678084e-13,
+      "max_rel": 0.025913867091117482,
+      "worst_index": [
+        56,
+        8
+      ],
+      "values": [
+        -4.3527941953338376e+16,
+        -4.352794195334521e+16
+      ],
+      "failed_cells": 340
+    },
+    "numpy64_repeat": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "max_rel": 0.0,
+      "worst_index": [
+        0,
+        0
+      ],
+      "values": [
+        1.0,
+        1.0
+      ],
+      "failed_cells": 0
+    },
+    "numpy64_vs_extended": {
+      "max_abs": 5241.3203125,
+      "relative_l2": 1.0356413704625029e-13,
+      "max_rel": 0.042597112308251125,
+      "worst_index": [
+        56,
+        9
+      ],
+      "values": [
+        -4.431353275580371e+16,
+        -4.431353275579847e+16
+      ],
+      "failed_cells": 387
+    },
+    "jax_vs_extended": {
+      "max_abs": 1933.453125,
+      "relative_l2": 4.7522121734654397e-14,
+      "max_rel": 0.048908038492114975,
+      "worst_index": [
+        1,
+        90
+      ],
+      "values": [
+        -4.4289773784720504e+16,
+        -4.428977378472244e+16
+      ],
+      "failed_cells": 164
+    }
+  }
+}

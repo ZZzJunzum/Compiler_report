@@ -11,11 +11,12 @@ paragraph, state the finding, support it with the measurements that matter,
 and explain its implication. Detailed matrices and protocols appear in
 numbered appendix sections with explicit references from the main text.
 
-The current main text contains five labeled figure placeholders: teaser,
-benchmark construction, MaxAbs dependency view, diagnostic phase costs, and
-deployment savings. Their captions specify the intended evidence. They are
-not rendered research figures. The existing task-cap and cost/recovery plots
-remain in use.
+The current main text contains two labeled figure placeholders: teaser and
+benchmark construction. The task-cap plot remains in the main text; the
+cost/recovery plot is in the appendix. Public effects, coverage and all-budget
+results come from the replayed NPBench archives, through cc2027_public_rows.py.
+Full diagnostic phase timings move to the appendix to avoid duplicating the
+main full-workflow summary and accumulating floats after the conclusion.
 
 The integrated document is a working draft. The venue-facing submission
 package must be checked against the conference's then-current page and
@@ -28,3 +29,25 @@ New evidence:
   gains on both hosts; the latter does not resolve a benefit on either host.
 - CC-PART-15: sign-threshold and process-omission checks reuse the eight frozen
   cohorts. They are explicitly descriptive reanalysis, not added experiments.
+- CC-PART-16: 16 public S-preset workloads, including six no-target algorithms
+  and two host-specific GoFast audit rejections. All counts include these
+  outcomes; no numerical entry substitutes for a missing applicable run.
+- CC-PART-17: four M-preset Intel cohorts (17 scoped caps), with all four
+  native/differential three-build ties preserved. AMD remains unverified.
+- CC-PART-18: 48 Intel native builds. GoFast varies in 8/9 local comparisons;
+  Jacobi-2D, softmax and covariance are stable in all 27 comparisons.
+- CC-PART-19: all 37 remaining native-JAX S entries inventoried on Intel.
+  36 validate, 11 expose candidates, 25 have no target and ADI fails reference
+  validation. Ten full diagnosis sweeps are now complete, and Stockham FFT is rejected by
+  the native-repeat audit. Three new cohorts resolve effects; seven do not.
+
+Layout notes: reduced main-table widths to keep evidence near its discussion;
+complete allocation and budget/cost tables remain in the appendix. Automatic
+last-page balancing is disabled because the appended float queue caused an
+overfull final text box. The main and appendix retain the same acmart class.
+
+Public evidence totals for this iteration: 28 complete S-preset host/workload
+sweeps with 71 scoped candidates, plus four Intel M sweeps with 17 candidates.
+The timing processes total 160. These are measurements of the public workloads,
+not 160 workloads. The complete Intel census spans 53 algorithms/presets at S;
+its four M configurations add sizes rather than algorithms.

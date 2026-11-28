@@ -1,0 +1,4859 @@
+{
+  "amd": {
+    "npbench-softmax-S": {
+      "parameters": {
+        "N": 16,
+        "H": 16,
+        "SM": 128
+      },
+      "source_hashes": {
+        "bench_info/softmax.json": "8e94629941538dd86c2613c1a1983012256409ca27b52ab2aa3661e6c78deec2",
+        "npbench/benchmarks/deep_learning/softmax/softmax.py": "f8fe9b94f4fd3bc076b50099b57489488845d6b3e1090292a4134923a6ef765c",
+        "npbench/benchmarks/deep_learning/softmax/softmax_numpy.py": "2b0fc3307f2dfa5a30e334c99519e92974d8092307bc53befb2a9bfacb07163f",
+        "npbench/benchmarks/deep_learning/softmax/softmax_jax.py": "c6dee6d453e8988302153a5a6a446a637e75e45c0c63932b11667af2bc915c35"
+      },
+      "sha256": "09be078d0107a51b608eeedf5c6ed02452aab51a4d6e5ad77dd9cb0476ffec84",
+      "inputs": {
+        "x": {
+          "shape": [
+            16,
+            16,
+            128,
+            128
+          ],
+          "dtype": "float32"
+        }
+      },
+      "max_abs_error": [
+        4.6566128730773926e-09
+      ],
+      "eligible": 6,
+      "entry_operations": {
+        "parameter": 1,
+        "constant": 2,
+        "fusion": 6
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 6,
+        "paired_profile_spans": 6,
+        "passes_filter": 6,
+        "local_changes": 6,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 39285.0,
+        "native_repeat_ns": 17935.0,
+        "resolved": {
+          "wrapped_reduce-window": 7854137.5,
+          "subtract_exponential_fusion": 215349.5,
+          "wrapped_reduce-window.1": 274545.0,
+          "broadcast_divide_fusion": 160505.0
+        },
+        "strongest_ns": 7854137.5,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "wrapped_reduce-window",
+                "wrapped_reduce"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 77961934,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "wrapped_reduce-window",
+                "wrapped_reduce",
+                "subtract_exponential_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 117396387,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "wrapped_reduce-window",
+                "wrapped_reduce",
+                "subtract_exponential_fusion",
+                "wrapped_reduce-window.1",
+                "wrapped_reduce.1"
+              ],
+              "extra_builds": 5,
+              "cost_ns": 196174282,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 2
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "subtract_exponential_fusion",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 76551713,
+              "recovered": 0.02741860579853612,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "subtract_exponential_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 118142740,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "subtract_exponential_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window",
+                "wrapped_reduce-window.1",
+                "wrapped_reduce"
+              ],
+              "extra_builds": 5,
+              "cost_ns": 195213953,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 272063923,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion",
+                "wrapped_reduce-window.1"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 310661244,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion",
+                "wrapped_reduce-window.1",
+                "broadcast_divide_fusion",
+                "wrapped_reduce"
+              ],
+              "extra_builds": 5,
+              "cost_ns": 387259439,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 622082160,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 661650683,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion",
+                "wrapped_reduce-window.1",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 5,
+              "cost_ns": 741128371,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 622082160,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 661650683,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion",
+                "wrapped_reduce-window.1",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 5,
+              "cost_ns": 741128371,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-compute-S": {
+      "parameters": {
+        "M": 2000,
+        "N": 2000
+      },
+      "source_hashes": {
+        "bench_info/compute.json": "931e07717ba887433c2e7dc25bfa32dec011b6bf3971b05effc00888b43ddc4e",
+        "npbench/benchmarks/compute/compute.py": "942ce85091f4268d7da5d98efe4a4b5bdde05151c35477b5e041f838f7ea8102",
+        "npbench/benchmarks/compute/compute_numpy.py": "8b80b7de32a6dd548a580bdf4a6139f31166d33dea4d48d4497518f6c1a0c04b",
+        "npbench/benchmarks/compute/compute_jax.py": "592a6dd5197f3a1e763675b4fb8aa04ad204723e9c6c394d33e545b7c98b433b"
+      },
+      "sha256": "5d2d834368afb721f208869fe581fa02433f6b92c49b0346f3bf1ea77e5729fe",
+      "inputs": {
+        "array_1": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "int64"
+        },
+        "array_2": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "int64"
+        },
+        "a": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "b": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "c": {
+          "shape": [],
+          "dtype": "int64"
+        }
+      },
+      "max_abs_error": [
+        0.0
+      ],
+      "eligible": 1,
+      "entry_operations": {
+        "parameter": 5,
+        "fusion": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 1,
+        "paired_profile_spans": 1,
+        "passes_filter": 1,
+        "local_changes": 1,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 50110.0,
+        "native_repeat_ns": 6180.0,
+        "resolved": {
+          "broadcast_add_fusion": 2340584.0
+        },
+        "strongest_ns": 2340584.0,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 22254886,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 22254886,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 22254886,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 22254886,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 22254886,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 22254886,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 63542482,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 63542482,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 63542482,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 125542103,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 125542103,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 125542103,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 125542103,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 125542103,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 125542103,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-arc_distance-S": {
+      "parameters": {
+        "N": 100000
+      },
+      "source_hashes": {
+        "bench_info/arc_distance.json": "84d6b03b9feaf96f14a937175d51657e2a15dcf531856627bdbefebb8e636784",
+        "npbench/benchmarks/pythran/arc_distance/arc_distance.py": "5401a6e410029e7c3027d54dec7b68d4c9219443c9278fcf8c750f0dbc919930",
+        "npbench/benchmarks/pythran/arc_distance/arc_distance_numpy.py": "bfac51a2b9f57f335194b85469d6cfeb5778b1d46e448cf648b041befbeaf7bc",
+        "npbench/benchmarks/pythran/arc_distance/arc_distance_jax.py": "d528a78fc885c00e0cb15ce52a4d9161c1cddc4e652871025499aeb34fc027df"
+      },
+      "sha256": "9d817e565d4e4a8c4eac72d5f927a2ff8b2fab083dd445be715ef88bc954d991",
+      "inputs": {
+        "theta_1": {
+          "shape": [
+            100000
+          ],
+          "dtype": "float64"
+        },
+        "phi_1": {
+          "shape": [
+            100000
+          ],
+          "dtype": "float64"
+        },
+        "theta_2": {
+          "shape": [
+            100000
+          ],
+          "dtype": "float64"
+        },
+        "phi_2": {
+          "shape": [
+            100000
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        4.440892098500626e-16
+      ],
+      "eligible": 1,
+      "entry_operations": {
+        "parameter": 4,
+        "fusion": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 1,
+        "paired_profile_spans": 1,
+        "passes_filter": 1,
+        "local_changes": 1,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 9309.5,
+        "native_repeat_ns": 20524.5,
+        "resolved": {
+          "broadcast_multiply_fusion": 1705017.5
+        },
+        "strongest_ns": 1705017.5,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 21408385,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 21408385,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 21408385,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 21408385,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 21408385,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 21408385,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 64042374,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 64042374,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 64042374,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 161756601,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 161756601,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 161756601,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 161756601,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 161756601,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 161756601,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-go_fast-S": {
+      "parameters": {
+        "N": 2000
+      },
+      "source_hashes": {
+        "bench_info/go_fast.json": "0af22c52068b61f64ad3bad079897c16b0ceb2f848028f04772742b9f1918ac4",
+        "npbench/benchmarks/go_fast/go_fast.py": "789ca966685f06b3994cec933c417feffcf2c765604fb66f77584f67f7fed306",
+        "npbench/benchmarks/go_fast/go_fast_numpy.py": "d569eb607620164e0adb8db21fbb214f5f356708b01b869de00d2202743f240a",
+        "npbench/benchmarks/go_fast/go_fast_jax.py": "3a7e7e61e155a2415e624d3e659158dcc986cc89e62d9e51f1acb159659fc2d1"
+      },
+      "sha256": "2bc637276bcb2503cbe7e65998e15c0b16e8ac7860df0ebae338bdb6455b9ad4",
+      "inputs": {
+        "a": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        0.0
+      ],
+      "eligible": 1,
+      "entry_operations": {
+        "parameter": 1,
+        "constant": 2,
+        "copy": 2,
+        "tuple": 1,
+        "call": 1,
+        "get-tuple-element": 1,
+        "fusion": 1
+      },
+      "status": "scope_audit_failed",
+      "reason": "Unexpected code differences for native-repeat"
+    },
+    "npbench-atax-S": {
+      "parameters": {
+        "M": 4000,
+        "N": 5000
+      },
+      "source_hashes": {
+        "bench_info/atax.json": "8bdf434664ca06d7de3feab516c15e02838c96f7682f50465ecbc4103cef48f8",
+        "npbench/benchmarks/polybench/atax/atax.py": "7d729c6fe6a290137ca6b9c8b1c5a550da2d64507282298c0af9e0ab775e22d1",
+        "npbench/benchmarks/polybench/atax/atax_numpy.py": "86de5ab9d73e98519c9bb6ac8ef4abdf8c12faaf5c170e3bc5cfa99c89179af6",
+        "npbench/benchmarks/polybench/atax/atax_jax.py": "408582aba1f4891dac5240ed419ac2d0212386869e479ef69aba6b362146f6d9"
+      },
+      "sha256": "6ed6911d49f1fe4dc2b8e17e793761fcb83b6e0d68511a12163a7353e5d9187c",
+      "inputs": {
+        "A": {
+          "shape": [
+            4000,
+            5000
+          ],
+          "dtype": "float64"
+        },
+        "x": {
+          "shape": [
+            5000
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        3.2014213502407074e-09
+      ],
+      "eligible": 0,
+      "entry_operations": {
+        "parameter": 2,
+        "dot": 2
+      },
+      "status": "no_partitioned_entry_fusion"
+    },
+    "npbench-bicg-S": {
+      "parameters": {
+        "M": 4000,
+        "N": 5000
+      },
+      "source_hashes": {
+        "bench_info/bicg.json": "92068a00dd868b4d660df39cf63753ce93f4c1d62c5c2ef78aa9e3a599339d09",
+        "npbench/benchmarks/polybench/bicg/bicg.py": "862e02f72a886db216a37a379eb8817d3604ff2f18e3146c9c90f9bafd15ee4a",
+        "npbench/benchmarks/polybench/bicg/bicg_numpy.py": "b133016963a4adc3378f4c513038410b1a02efb81579287c1bb348efdba1f114",
+        "npbench/benchmarks/polybench/bicg/bicg_jax.py": "2cc6c84b80ab174045b783f3b94a1845d428bac83bd0c5295c9065fbe8ff66c7"
+      },
+      "sha256": "6f26411d9256f01c4d51969e301fd776dbaa3d2e2c540fc3f3d8f6f0d3941573",
+      "inputs": {
+        "A": {
+          "shape": [
+            5000,
+            4000
+          ],
+          "dtype": "float64"
+        },
+        "p": {
+          "shape": [
+            4000
+          ],
+          "dtype": "float64"
+        },
+        "r": {
+          "shape": [
+            5000
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        8.86757334228605e-12,
+        1.1368683772161603e-12
+      ],
+      "eligible": 0,
+      "entry_operations": {
+        "parameter": 3,
+        "dot": 2,
+        "tuple": 1
+      },
+      "status": "no_partitioned_entry_fusion"
+    },
+    "npbench-mvt-S": {
+      "parameters": {
+        "N": 5500
+      },
+      "source_hashes": {
+        "bench_info/mvt.json": "a20076c3a6209d4efee26378b4d5a66a0f5754a2d3e1b477713f0158847e938e",
+        "npbench/benchmarks/polybench/mvt/mvt.py": "dfc24073ff83be723a5c061bc07307bfe249e72edb342d67ee144f5b4e134e7b",
+        "npbench/benchmarks/polybench/mvt/mvt_numpy.py": "4ea36f704556af0f0b1d7e83f26036927fc3bfb0c731c7ec3e02bad22a8c2aa6",
+        "npbench/benchmarks/polybench/mvt/mvt_jax.py": "3a8f219d7aa228685340d49e4970360576d7012e4431417744d88e5da8a51648"
+      },
+      "sha256": "9eab16de6f84498338b682dbc70af00f30e283e372c8044d8a3a2f72c98c5fc6",
+      "inputs": {
+        "x1": {
+          "shape": [
+            5500
+          ],
+          "dtype": "float64"
+        },
+        "x2": {
+          "shape": [
+            5500
+          ],
+          "dtype": "float64"
+        },
+        "y_1": {
+          "shape": [
+            5500
+          ],
+          "dtype": "float64"
+        },
+        "y_2": {
+          "shape": [
+            5500
+          ],
+          "dtype": "float64"
+        },
+        "A": {
+          "shape": [
+            5500,
+            5500
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        2.5011104298755527e-12,
+        1.2278178473934531e-11
+      ],
+      "eligible": 0,
+      "entry_operations": {
+        "parameter": 5,
+        "fusion": 2,
+        "tuple": 1
+      },
+      "status": "no_partitioned_entry_fusion"
+    },
+    "npbench-gesummv-S": {
+      "parameters": {
+        "N": 2000
+      },
+      "source_hashes": {
+        "bench_info/gesummv.json": "17540bebd0bf660d87afd8fd9210eb2bba7dc9cf600d6a9efddb161ed120b08a",
+        "npbench/benchmarks/polybench/gesummv/gesummv.py": "fe8191af91b752a25f45dc202e3a391a326cbc0d6431cefaa3797c24d7d8ee2b",
+        "npbench/benchmarks/polybench/gesummv/gesummv_numpy.py": "eb76bac4f4923742f403cd01e0f6691e9471d9568d46bf8ad0fe18aeea9036a3",
+        "npbench/benchmarks/polybench/gesummv/gesummv_jax.py": "a62db61a27fc2d0f5df5f1376ce293b997e44db21d22dc695c3df54632b624a1"
+      },
+      "sha256": "da02f4abc5af3e119f89cc4361ef18e574615dc7259c31264082adc50764e02b",
+      "inputs": {
+        "alpha": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "beta": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "A": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "float64"
+        },
+        "B": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "float64"
+        },
+        "x": {
+          "shape": [
+            2000
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        9.094947017729282e-13
+      ],
+      "eligible": 1,
+      "entry_operations": {
+        "parameter": 5,
+        "fusion": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 1,
+        "paired_profile_spans": 1,
+        "passes_filter": 1,
+        "local_changes": 1,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 5030.0,
+        "native_repeat_ns": -3890.5,
+        "resolved": {
+          "add_dot_fusion": 169025.0
+        },
+        "strongest_ns": 169025.0,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 15038452,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 15038452,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 15038452,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 15038452,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 15038452,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 15038452,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 38474465,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 38474465,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 38474465,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 78398882,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 78398882,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 78398882,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 78398882,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 78398882,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 78398882,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-gemm-S": {
+      "parameters": {
+        "NI": 1000,
+        "NJ": 1100,
+        "NK": 1200
+      },
+      "source_hashes": {
+        "bench_info/gemm.json": "d99953f9b78ab7d5cfa5edfae1609b9987155bba52bc61fb0b67aebde6f12ea9",
+        "npbench/benchmarks/polybench/gemm/gemm.py": "e16528696adbbd53f890ffba5688f0e250e009e82760aae5edf0db6a918b6f91",
+        "npbench/benchmarks/polybench/gemm/gemm_numpy.py": "b08f7f0a1d8295d534cfaa9eb933fb7a0f8162ae147aacfc025869eb5e578e85",
+        "npbench/benchmarks/polybench/gemm/gemm_jax.py": "7519374b6eaa9f6e4499e064f4f57f0a81656a3b4df762ad55570048ec7c604c"
+      },
+      "sha256": "4081af3fe854104a7c96c097e32c52281c05bd9b04d9afa542072592ba74d706",
+      "inputs": {
+        "alpha": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "beta": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "C": {
+          "shape": [
+            1000,
+            1100
+          ],
+          "dtype": "float64"
+        },
+        "A": {
+          "shape": [
+            1000,
+            1200
+          ],
+          "dtype": "float64"
+        },
+        "B": {
+          "shape": [
+            1200,
+            1100
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        8.526512829121202e-13
+      ],
+      "eligible": 2,
+      "entry_operations": {
+        "parameter": 5,
+        "fusion": 2,
+        "dot": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 2,
+        "paired_profile_spans": 2,
+        "passes_filter": 2,
+        "local_changes": 2,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 18665.0,
+        "native_repeat_ns": 3815.0,
+        "resolved": {
+          "multiply_add_fusion": 48525.0
+        },
+        "strongest_ns": 48525.0,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 47059046,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 47059046,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 47059046,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 47059046,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 47059046,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 47059046,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 318245052,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 318245052,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 318245052,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 582601240,
+              "recovered": 0.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 605727503,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 605727503,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 582601240,
+              "recovered": 0.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 605727503,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 605727503,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          }
+        }
+      }
+    },
+    "npbench-k2mm-S": {
+      "parameters": {
+        "NI": 800,
+        "NJ": 850,
+        "NK": 900,
+        "NL": 950
+      },
+      "source_hashes": {
+        "bench_info/k2mm.json": "394c19ab1d7eabc6bd902edf96f4596617f21151014241e4c1bafb82035e04ff",
+        "npbench/benchmarks/polybench/k2mm/k2mm.py": "ad7e38d7c50f71e00f8118d1653dce1d420185f58ed3ef10914e45687d7ac841",
+        "npbench/benchmarks/polybench/k2mm/k2mm_numpy.py": "451eeb4eb5d2313c826b7548e4b4ac4a9510834bca6b688fa6f486900b0e874e",
+        "npbench/benchmarks/polybench/k2mm/k2mm_jax.py": "eace6eb64cf3c6222d2bb604d63707f8761a4ce091d288e507c55a655e9b0409"
+      },
+      "sha256": "c99b5458de7c891165c58d91b716f391a0f45e89cb56b5e4aef7abf4b5c1edbd",
+      "inputs": {
+        "alpha": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "beta": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "A": {
+          "shape": [
+            800,
+            900
+          ],
+          "dtype": "float64"
+        },
+        "B": {
+          "shape": [
+            900,
+            850
+          ],
+          "dtype": "float64"
+        },
+        "C": {
+          "shape": [
+            850,
+            950
+          ],
+          "dtype": "float64"
+        },
+        "D": {
+          "shape": [
+            800,
+            950
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        1.7462298274040222e-10
+      ],
+      "eligible": 2,
+      "entry_operations": {
+        "parameter": 6,
+        "fusion": 2,
+        "dot": 2
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 2,
+        "paired_profile_spans": 2,
+        "passes_filter": 2,
+        "local_changes": 2,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 33160.0,
+        "native_repeat_ns": -6425.0,
+        "resolved": {},
+        "strongest_ns": null,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 48747996,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 48747996,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 48747996,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 48747996,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            },
+            "3": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 48747996,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            },
+            "5": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 48747996,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 317590682,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            },
+            "3": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 317590682,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            },
+            "5": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 317590682,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 584259708,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 608096410,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 608096410,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 584259708,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 608096410,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 608096410,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            }
+          }
+        }
+      }
+    },
+    "npbench-k3mm-S": {
+      "parameters": {
+        "NI": 800,
+        "NJ": 850,
+        "NK": 900,
+        "NL": 950,
+        "NM": 1000
+      },
+      "source_hashes": {
+        "bench_info/k3mm.json": "8daa9f7ab960c889020a1a8c9bf71dffbdcf9a1c202a1633f246888e618e6e4a",
+        "npbench/benchmarks/polybench/k3mm/k3mm.py": "b4747551823e1bbe560b24f3aa21946362270ffa921020d1e623fb46f8655aae",
+        "npbench/benchmarks/polybench/k3mm/k3mm_numpy.py": "2651db356f8bead633c2f00723c051b3defbc14b419aad1b92087bcdde2c65d7",
+        "npbench/benchmarks/polybench/k3mm/k3mm_jax.py": "a9081ca0d909c96aeb7bfaf3927634f47f62a66308e774239f6fb28a4507ec17"
+      },
+      "sha256": "508e28b7cd492b69da7cf45b2762e55b532e6d2322b05e2dc0f98eca1d736d1c",
+      "inputs": {
+        "A": {
+          "shape": [
+            800,
+            900
+          ],
+          "dtype": "float64"
+        },
+        "B": {
+          "shape": [
+            900,
+            850
+          ],
+          "dtype": "float64"
+        },
+        "C": {
+          "shape": [
+            850,
+            1000
+          ],
+          "dtype": "float64"
+        },
+        "D": {
+          "shape": [
+            1000,
+            950
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        1.1641532182693481e-10
+      ],
+      "eligible": 0,
+      "entry_operations": {
+        "parameter": 4,
+        "dot": 3
+      },
+      "status": "no_partitioned_entry_fusion"
+    },
+    "npbench-doitgen-S": {
+      "parameters": {
+        "NR": 60,
+        "NQ": 60,
+        "NP": 128
+      },
+      "source_hashes": {
+        "bench_info/doitgen.json": "5032a80992e9bad0d98a227cb4ec7c3c80ef241fbdb1e836161d700226e794ae",
+        "npbench/benchmarks/polybench/doitgen/doitgen.py": "849d6b15465188f8933a9f8c33ce192c9bd5ab19fba9e3c4aee0f362246424ed",
+        "npbench/benchmarks/polybench/doitgen/doitgen_numpy.py": "f0f8c8c5f0011b3869ae25a9f6abecda22e12e42add0abd478834a9ad167cff1",
+        "npbench/benchmarks/polybench/doitgen/doitgen_jax.py": "e0b9fc5cf7387720ad1ae9d1b457843dd28534c37cc325f07cc211115135794c"
+      },
+      "sha256": "d6427d3893f7c3088e6a9eb4baa6883c3b4b9edfc88bbf1005df0022ea0955a0",
+      "inputs": {
+        "A": {
+          "shape": [
+            60,
+            60,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "C4": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        0.0
+      ],
+      "eligible": 0,
+      "entry_operations": {
+        "parameter": 2,
+        "bitcast": 2,
+        "dot": 1
+      },
+      "status": "no_partitioned_entry_fusion"
+    },
+    "npbench-hdiff-S": {
+      "parameters": {
+        "I": 64,
+        "J": 64,
+        "K": 60
+      },
+      "source_hashes": {
+        "bench_info/hdiff.json": "eebb6c357275577a0975b66942ac1a8e9dbfbcbaabe077291861b2a6ed618733",
+        "npbench/benchmarks/weather_stencils/hdiff/hdiff.py": "b19c2bb9dbae0258838cc0b17edbdc1ab6b1e25304b95e7cee69e67f900b7c34",
+        "npbench/benchmarks/weather_stencils/hdiff/hdiff_numpy.py": "dea44c9c2f4790dbfe05e06b26a360cc592b857b70b6eda8b6a01edf32eefa13",
+        "npbench/benchmarks/weather_stencils/hdiff/hdiff_jax.py": "6c1520f688d3afa57b05e5ffe0f17f6eb814caa81221c6c81e96b524b5b030ee"
+      },
+      "sha256": "407b6ef373b0162968e35dd9bb6ffb0abece61425cac358febb20f18d6794f3d",
+      "inputs": {
+        "in_field": {
+          "shape": [
+            68,
+            68,
+            60
+          ],
+          "dtype": "float64"
+        },
+        "out_field": {
+          "shape": [
+            64,
+            64,
+            60
+          ],
+          "dtype": "float64"
+        },
+        "coeff": {
+          "shape": [
+            64,
+            64,
+            60
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        8.881784197001252e-16
+      ],
+      "eligible": 1,
+      "entry_operations": {
+        "parameter": 3,
+        "fusion": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 1,
+        "paired_profile_spans": 1,
+        "passes_filter": 1,
+        "local_changes": 1,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 270.0,
+        "native_repeat_ns": 230.0,
+        "resolved": {
+          "multiply_subtract_fusion": 93210.0
+        },
+        "strongest_ns": 93210.0,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 34725926,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 34725926,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 34725926,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 34725926,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 34725926,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 34725926,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 44959728,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 44959728,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 44959728,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 90293006,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 90293006,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 90293006,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 90293006,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 90293006,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 90293006,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-covariance-S": {
+      "parameters": {
+        "M": 500,
+        "N": 600
+      },
+      "source_hashes": {
+        "bench_info/covariance.json": "66fb5abb6839f5fd11eebcf33e721022a79d91b8f19044100b6f4c187b07c5c9",
+        "npbench/benchmarks/polybench/covariance/covariance.py": "79fec83e44b225b6d17add6d5099e338321a34665dd209338ef9fe2f580e8ba8",
+        "npbench/benchmarks/polybench/covariance/covariance_numpy.py": "c8c45db5ff13194fc165e6d6feeb1c63a22c66c3ea30fd145c1cf2f0631d8e9e",
+        "npbench/benchmarks/polybench/covariance/covariance_jax.py": "762a0e30f4f3eb7ec0ecb7f0e0f52b22ae026cb2d1aa742306c1f44a4645dbf4"
+      },
+      "sha256": "bad42280d8d9676bcd0f63eebc6890ea1a4f9a569195c24c81a783ec01f6d8be",
+      "inputs": {
+        "float_n": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "data": {
+          "shape": [
+            600,
+            500
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        6.184563972055912e-11
+      ],
+      "eligible": 3,
+      "entry_operations": {
+        "parameter": 2,
+        "constant": 1,
+        "fusion": 4,
+        "dot": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 3,
+        "paired_profile_spans": 3,
+        "passes_filter": 3,
+        "local_changes": 3,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 9475.5,
+        "native_repeat_ns": -12731.0,
+        "resolved": {},
+        "strongest_ns": null,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "wrapped_reduce-window",
+                "broadcast_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 66045421,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            },
+            "3": {
+              "tested": [
+                "wrapped_reduce-window",
+                "broadcast_subtract_fusion",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 103930089,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 3
+            },
+            "5": {
+              "tested": [
+                "wrapped_reduce-window",
+                "broadcast_subtract_fusion",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 103930089,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 3
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "broadcast_subtract_fusion",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 72845203,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            },
+            "3": {
+              "tested": [
+                "broadcast_subtract_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 103930089,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 3
+            },
+            "5": {
+              "tested": [
+                "broadcast_subtract_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 103930089,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 3
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "broadcast_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 122802931,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            },
+            "3": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "broadcast_subtract_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 153887817,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 3
+            },
+            "5": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "broadcast_subtract_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 153887817,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 3
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 163388818,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "broadcast_subtract_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 199470364,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            },
+            "5": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "broadcast_subtract_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 4,
+              "cost_ns": 230895111,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 3
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 163388818,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "broadcast_subtract_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 199470364,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 2
+            },
+            "5": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "broadcast_subtract_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 4,
+              "cost_ns": 230895111,
+              "recovered": null,
+              "same_code": 0,
+              "unresolved": 3
+            }
+          }
+        }
+      }
+    },
+    "npbench-correlation-S": {
+      "parameters": {
+        "M": 500,
+        "N": 600
+      },
+      "source_hashes": {
+        "bench_info/correlation.json": "50694a2d49dd926d84fc13ad90c75735863fc57602838bd9151958a1b2aa53b1",
+        "npbench/benchmarks/polybench/correlation/correlation.py": "76be91ace692a58e511a826fed8f5d048477ca658c6958a959dfdf0d102c5184",
+        "npbench/benchmarks/polybench/correlation/correlation_numpy.py": "557d1e1abb356e5f933857f10ad8c3b56fd8f5090057505bef62b126dcccc818",
+        "npbench/benchmarks/polybench/correlation/correlation_jax.py": "27ac73129bcc528ee5b50c2fa0aef4724f56221e3fb6eaa4337b47b2374d3404"
+      },
+      "sha256": "787e5019fecd6f20a25b8b33ab5cabe9a06095421ee9e3da96cb8ea3f7dc5ba3",
+      "inputs": {
+        "float_n": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "data": {
+          "shape": [
+            600,
+            500
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        2.220446049250313e-15
+      ],
+      "eligible": 4,
+      "entry_operations": {
+        "parameter": 2,
+        "constant": 1,
+        "fusion": 7,
+        "dot": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 4,
+        "paired_profile_spans": 4,
+        "passes_filter": 3,
+        "local_changes": 3,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 9461.0,
+        "native_repeat_ns": 1184.5,
+        "resolved": {
+          "wrapped_reduce-window": 12950.0,
+          "subtract_multiply_fusion": 20669.5,
+          "broadcast_divide_fusion": 50990.0
+        },
+        "strongest_ns": 50990.0,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 89707777,
+              "recovered": 0.40536379682290646,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_multiply_fusion",
+                "wrapped_reduce-window.1"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 138211817,
+              "recovered": 0.40536379682290646,
+              "same_code": 1,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_multiply_fusion",
+                "wrapped_reduce-window.1",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 4,
+              "cost_ns": 182903748,
+              "recovered": 1.0,
+              "same_code": 1,
+              "unresolved": 1
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "subtract_multiply_fusion",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 94664959,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "subtract_multiply_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 137674238,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "subtract_multiply_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window",
+                "wrapped_reduce-window.1"
+              ],
+              "extra_builds": 4,
+              "cost_ns": 182903748,
+              "recovered": 1.0,
+              "same_code": 1,
+              "unresolved": 1
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 141026987,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window",
+                "subtract_multiply_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 190081508,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window",
+                "subtract_multiply_fusion",
+                "wrapped_reduce-window.1"
+              ],
+              "extra_builds": 4,
+              "cost_ns": 235311018,
+              "recovered": 1.0,
+              "same_code": 1,
+              "unresolved": 1
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 190989548,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "subtract_multiply_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 238029307,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "subtract_multiply_fusion",
+                "wrapped_reduce-window.1",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 5,
+              "cost_ns": 326268096,
+              "recovered": 1.0,
+              "same_code": 1,
+              "unresolved": 1
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 190989548,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "subtract_multiply_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 238029307,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "subtract_multiply_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 4,
+              "cost_ns": 281038586,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-jacobi_2d-S": {
+      "parameters": {
+        "TSTEPS": 50,
+        "N": 150
+      },
+      "source_hashes": {
+        "bench_info/jacobi_2d.json": "c59e9c76f5a686f945acd13f29a2d5e4895e57a78e2572a607a349baf93a23c5",
+        "npbench/benchmarks/polybench/jacobi_2d/jacobi_2d.py": "8987b6ca7f5bfdda1c9c243cd19f2c77c2dbfbd7598234f4cc5b5bcb4226b9c8",
+        "npbench/benchmarks/polybench/jacobi_2d/jacobi_2d_numpy.py": "ebf59eeab5ec013d4fec19be2ec880a48fac019117fee0bb62b8d85e40a582bf",
+        "npbench/benchmarks/polybench/jacobi_2d/jacobi_2d_jax.py": "a4b2064451462a0183aa1a1b2169b4d0e47519e14f3a6cf755a04258f94e2104"
+      },
+      "sha256": "584f1967945d709fb04ccc0b162355b97bdd595953abcb8b4a0d1034fc8d09ae",
+      "inputs": {
+        "A": {
+          "shape": [
+            150,
+            150
+          ],
+          "dtype": "float64"
+        },
+        "B": {
+          "shape": [
+            150,
+            150
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        0.0,
+        0.0
+      ],
+      "eligible": 0,
+      "entry_operations": {
+        "parameter": 2,
+        "constant": 1,
+        "copy": 3,
+        "tuple": 2,
+        "while": 1,
+        "get-tuple-element": 2
+      },
+      "status": "no_partitioned_entry_fusion"
+    }
+  },
+  "intel": {
+    "npbench-softmax-S": {
+      "parameters": {
+        "N": 16,
+        "H": 16,
+        "SM": 128
+      },
+      "source_hashes": {
+        "bench_info/softmax.json": "8e94629941538dd86c2613c1a1983012256409ca27b52ab2aa3661e6c78deec2",
+        "npbench/benchmarks/deep_learning/softmax/softmax.py": "f8fe9b94f4fd3bc076b50099b57489488845d6b3e1090292a4134923a6ef765c",
+        "npbench/benchmarks/deep_learning/softmax/softmax_numpy.py": "2b0fc3307f2dfa5a30e334c99519e92974d8092307bc53befb2a9bfacb07163f",
+        "npbench/benchmarks/deep_learning/softmax/softmax_jax.py": "c6dee6d453e8988302153a5a6a446a637e75e45c0c63932b11667af2bc915c35"
+      },
+      "sha256": "09be078d0107a51b608eeedf5c6ed02452aab51a4d6e5ad77dd9cb0476ffec84",
+      "inputs": {
+        "x": {
+          "shape": [
+            16,
+            16,
+            128,
+            128
+          ],
+          "dtype": "float32"
+        }
+      },
+      "max_abs_error": [
+        4.6566128730773926e-09
+      ],
+      "eligible": 6,
+      "entry_operations": {
+        "parameter": 1,
+        "constant": 2,
+        "fusion": 6
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 6,
+        "paired_profile_spans": 6,
+        "passes_filter": 6,
+        "local_changes": 6,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 107315.0,
+        "native_repeat_ns": 88419.0,
+        "resolved": {
+          "wrapped_reduce-window": 10304358.0,
+          "subtract_exponential_fusion": 1012816.0,
+          "wrapped_reduce-window.1": 741785.5,
+          "broadcast_divide_fusion": 370285.5
+        },
+        "strongest_ns": 10304358.0,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "wrapped_reduce-window",
+                "wrapped_reduce"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 120031692,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "wrapped_reduce-window",
+                "wrapped_reduce",
+                "subtract_exponential_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 182987226,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "wrapped_reduce-window",
+                "wrapped_reduce",
+                "subtract_exponential_fusion",
+                "wrapped_reduce-window.1",
+                "wrapped_reduce.1"
+              ],
+              "extra_builds": 5,
+              "cost_ns": 302017476,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 2
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "subtract_exponential_fusion",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 121686660,
+              "recovered": 0.09829006329166746,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "subtract_exponential_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 181809253,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "subtract_exponential_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window",
+                "wrapped_reduce-window.1",
+                "wrapped_reduce"
+              ],
+              "extra_builds": 5,
+              "cost_ns": 304201712,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 536814886,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion",
+                "wrapped_reduce-window.1"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 596338537,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion",
+                "wrapped_reduce-window.1",
+                "broadcast_divide_fusion",
+                "wrapped_reduce"
+              ],
+              "extra_builds": 5,
+              "cost_ns": 718467556,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 1285317792,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 1347829674,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion",
+                "wrapped_reduce-window.1",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 5,
+              "cost_ns": 1472798276,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 1285317792,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 1347829674,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_exponential_fusion",
+                "wrapped_reduce-window.1",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 5,
+              "cost_ns": 1472798276,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-compute-S": {
+      "parameters": {
+        "M": 2000,
+        "N": 2000
+      },
+      "source_hashes": {
+        "bench_info/compute.json": "931e07717ba887433c2e7dc25bfa32dec011b6bf3971b05effc00888b43ddc4e",
+        "npbench/benchmarks/compute/compute.py": "942ce85091f4268d7da5d98efe4a4b5bdde05151c35477b5e041f838f7ea8102",
+        "npbench/benchmarks/compute/compute_numpy.py": "8b80b7de32a6dd548a580bdf4a6139f31166d33dea4d48d4497518f6c1a0c04b",
+        "npbench/benchmarks/compute/compute_jax.py": "592a6dd5197f3a1e763675b4fb8aa04ad204723e9c6c394d33e545b7c98b433b"
+      },
+      "sha256": "5d2d834368afb721f208869fe581fa02433f6b92c49b0346f3bf1ea77e5729fe",
+      "inputs": {
+        "array_1": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "int64"
+        },
+        "array_2": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "int64"
+        },
+        "a": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "b": {
+          "shape": [],
+          "dtype": "int64"
+        },
+        "c": {
+          "shape": [],
+          "dtype": "int64"
+        }
+      },
+      "max_abs_error": [
+        0.0
+      ],
+      "eligible": 1,
+      "entry_operations": {
+        "parameter": 5,
+        "fusion": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 1,
+        "paired_profile_spans": 1,
+        "passes_filter": 1,
+        "local_changes": 1,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 213907.0,
+        "native_repeat_ns": -17046.5,
+        "resolved": {
+          "broadcast_add_fusion": 5276284.0
+        },
+        "strongest_ns": 5276284.0,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 35883290,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 35883290,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 35883290,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 35883290,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 35883290,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 35883290,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 184918609,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 184918609,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 184918609,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 461413235,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 461413235,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 461413235,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 461413235,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 461413235,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 461413235,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-arc_distance-S": {
+      "parameters": {
+        "N": 100000
+      },
+      "source_hashes": {
+        "bench_info/arc_distance.json": "84d6b03b9feaf96f14a937175d51657e2a15dcf531856627bdbefebb8e636784",
+        "npbench/benchmarks/pythran/arc_distance/arc_distance.py": "5401a6e410029e7c3027d54dec7b68d4c9219443c9278fcf8c750f0dbc919930",
+        "npbench/benchmarks/pythran/arc_distance/arc_distance_numpy.py": "bfac51a2b9f57f335194b85469d6cfeb5778b1d46e448cf648b041befbeaf7bc",
+        "npbench/benchmarks/pythran/arc_distance/arc_distance_jax.py": "d528a78fc885c00e0cb15ce52a4d9161c1cddc4e652871025499aeb34fc027df"
+      },
+      "sha256": "9d817e565d4e4a8c4eac72d5f927a2ff8b2fab083dd445be715ef88bc954d991",
+      "inputs": {
+        "theta_1": {
+          "shape": [
+            100000
+          ],
+          "dtype": "float64"
+        },
+        "phi_1": {
+          "shape": [
+            100000
+          ],
+          "dtype": "float64"
+        },
+        "theta_2": {
+          "shape": [
+            100000
+          ],
+          "dtype": "float64"
+        },
+        "phi_2": {
+          "shape": [
+            100000
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        4.440892098500626e-16
+      ],
+      "eligible": 1,
+      "entry_operations": {
+        "parameter": 4,
+        "fusion": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 1,
+        "paired_profile_spans": 1,
+        "passes_filter": 1,
+        "local_changes": 1,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 23239.5,
+        "native_repeat_ns": 23180.0,
+        "resolved": {
+          "broadcast_multiply_fusion": 1499474.0
+        },
+        "strongest_ns": 1499474.0,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 39518464,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 39518464,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 39518464,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 39518464,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 39518464,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 39518464,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 99978206,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 99978206,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 99978206,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 237117890,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 237117890,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 237117890,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 237117890,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 237117890,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 237117890,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-go_fast-S": {
+      "parameters": {
+        "N": 2000
+      },
+      "source_hashes": {
+        "bench_info/go_fast.json": "0af22c52068b61f64ad3bad079897c16b0ceb2f848028f04772742b9f1918ac4",
+        "npbench/benchmarks/go_fast/go_fast.py": "789ca966685f06b3994cec933c417feffcf2c765604fb66f77584f67f7fed306",
+        "npbench/benchmarks/go_fast/go_fast_numpy.py": "d569eb607620164e0adb8db21fbb214f5f356708b01b869de00d2202743f240a",
+        "npbench/benchmarks/go_fast/go_fast_jax.py": "3a7e7e61e155a2415e624d3e659158dcc986cc89e62d9e51f1acb159659fc2d1"
+      },
+      "sha256": "2bc637276bcb2503cbe7e65998e15c0b16e8ac7860df0ebae338bdb6455b9ad4",
+      "inputs": {
+        "a": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        0.0
+      ],
+      "eligible": 1,
+      "entry_operations": {
+        "parameter": 1,
+        "constant": 2,
+        "copy": 2,
+        "tuple": 1,
+        "call": 1,
+        "get-tuple-element": 1,
+        "fusion": 1
+      },
+      "status": "scope_audit_failed",
+      "reason": "Unexpected code differences for native-repeat"
+    },
+    "npbench-atax-S": {
+      "parameters": {
+        "M": 4000,
+        "N": 5000
+      },
+      "source_hashes": {
+        "bench_info/atax.json": "8bdf434664ca06d7de3feab516c15e02838c96f7682f50465ecbc4103cef48f8",
+        "npbench/benchmarks/polybench/atax/atax.py": "7d729c6fe6a290137ca6b9c8b1c5a550da2d64507282298c0af9e0ab775e22d1",
+        "npbench/benchmarks/polybench/atax/atax_numpy.py": "86de5ab9d73e98519c9bb6ac8ef4abdf8c12faaf5c170e3bc5cfa99c89179af6",
+        "npbench/benchmarks/polybench/atax/atax_jax.py": "408582aba1f4891dac5240ed419ac2d0212386869e479ef69aba6b362146f6d9"
+      },
+      "sha256": "6ed6911d49f1fe4dc2b8e17e793761fcb83b6e0d68511a12163a7353e5d9187c",
+      "inputs": {
+        "A": {
+          "shape": [
+            4000,
+            5000
+          ],
+          "dtype": "float64"
+        },
+        "x": {
+          "shape": [
+            5000
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        3.2014213502407074e-09
+      ],
+      "eligible": 0,
+      "entry_operations": {
+        "parameter": 2,
+        "dot": 2
+      },
+      "status": "no_partitioned_entry_fusion"
+    },
+    "npbench-bicg-S": {
+      "parameters": {
+        "M": 4000,
+        "N": 5000
+      },
+      "source_hashes": {
+        "bench_info/bicg.json": "92068a00dd868b4d660df39cf63753ce93f4c1d62c5c2ef78aa9e3a599339d09",
+        "npbench/benchmarks/polybench/bicg/bicg.py": "862e02f72a886db216a37a379eb8817d3604ff2f18e3146c9c90f9bafd15ee4a",
+        "npbench/benchmarks/polybench/bicg/bicg_numpy.py": "b133016963a4adc3378f4c513038410b1a02efb81579287c1bb348efdba1f114",
+        "npbench/benchmarks/polybench/bicg/bicg_jax.py": "2cc6c84b80ab174045b783f3b94a1845d428bac83bd0c5295c9065fbe8ff66c7"
+      },
+      "sha256": "6f26411d9256f01c4d51969e301fd776dbaa3d2e2c540fc3f3d8f6f0d3941573",
+      "inputs": {
+        "A": {
+          "shape": [
+            5000,
+            4000
+          ],
+          "dtype": "float64"
+        },
+        "p": {
+          "shape": [
+            4000
+          ],
+          "dtype": "float64"
+        },
+        "r": {
+          "shape": [
+            5000
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        8.86757334228605e-12,
+        1.1368683772161603e-12
+      ],
+      "eligible": 0,
+      "entry_operations": {
+        "parameter": 3,
+        "dot": 2,
+        "tuple": 1
+      },
+      "status": "no_partitioned_entry_fusion"
+    },
+    "npbench-mvt-S": {
+      "parameters": {
+        "N": 5500
+      },
+      "source_hashes": {
+        "bench_info/mvt.json": "a20076c3a6209d4efee26378b4d5a66a0f5754a2d3e1b477713f0158847e938e",
+        "npbench/benchmarks/polybench/mvt/mvt.py": "dfc24073ff83be723a5c061bc07307bfe249e72edb342d67ee144f5b4e134e7b",
+        "npbench/benchmarks/polybench/mvt/mvt_numpy.py": "4ea36f704556af0f0b1d7e83f26036927fc3bfb0c731c7ec3e02bad22a8c2aa6",
+        "npbench/benchmarks/polybench/mvt/mvt_jax.py": "3a8f219d7aa228685340d49e4970360576d7012e4431417744d88e5da8a51648"
+      },
+      "sha256": "9eab16de6f84498338b682dbc70af00f30e283e372c8044d8a3a2f72c98c5fc6",
+      "inputs": {
+        "x1": {
+          "shape": [
+            5500
+          ],
+          "dtype": "float64"
+        },
+        "x2": {
+          "shape": [
+            5500
+          ],
+          "dtype": "float64"
+        },
+        "y_1": {
+          "shape": [
+            5500
+          ],
+          "dtype": "float64"
+        },
+        "y_2": {
+          "shape": [
+            5500
+          ],
+          "dtype": "float64"
+        },
+        "A": {
+          "shape": [
+            5500,
+            5500
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        2.5011104298755527e-12,
+        1.2278178473934531e-11
+      ],
+      "eligible": 0,
+      "entry_operations": {
+        "parameter": 5,
+        "fusion": 2,
+        "tuple": 1
+      },
+      "status": "no_partitioned_entry_fusion"
+    },
+    "npbench-gesummv-S": {
+      "parameters": {
+        "N": 2000
+      },
+      "source_hashes": {
+        "bench_info/gesummv.json": "17540bebd0bf660d87afd8fd9210eb2bba7dc9cf600d6a9efddb161ed120b08a",
+        "npbench/benchmarks/polybench/gesummv/gesummv.py": "fe8191af91b752a25f45dc202e3a391a326cbc0d6431cefaa3797c24d7d8ee2b",
+        "npbench/benchmarks/polybench/gesummv/gesummv_numpy.py": "eb76bac4f4923742f403cd01e0f6691e9471d9568d46bf8ad0fe18aeea9036a3",
+        "npbench/benchmarks/polybench/gesummv/gesummv_jax.py": "a62db61a27fc2d0f5df5f1376ce293b997e44db21d22dc695c3df54632b624a1"
+      },
+      "sha256": "da02f4abc5af3e119f89cc4361ef18e574615dc7259c31264082adc50764e02b",
+      "inputs": {
+        "alpha": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "beta": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "A": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "float64"
+        },
+        "B": {
+          "shape": [
+            2000,
+            2000
+          ],
+          "dtype": "float64"
+        },
+        "x": {
+          "shape": [
+            2000
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        9.094947017729282e-13
+      ],
+      "eligible": 1,
+      "entry_operations": {
+        "parameter": 5,
+        "fusion": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 1,
+        "paired_profile_spans": 1,
+        "passes_filter": 1,
+        "local_changes": 1,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 8114.5,
+        "native_repeat_ns": 1137.0,
+        "resolved": {
+          "add_dot_fusion": 1350217.0
+        },
+        "strongest_ns": 1350217.0,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 26010732,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 26010732,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 26010732,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 26010732,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 26010732,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 26010732,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 66412356,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 66412356,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 66412356,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 165689237,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 165689237,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 165689237,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 165689237,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 165689237,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "add_dot_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 165689237,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-gemm-S": {
+      "parameters": {
+        "NI": 1000,
+        "NJ": 1100,
+        "NK": 1200
+      },
+      "source_hashes": {
+        "bench_info/gemm.json": "d99953f9b78ab7d5cfa5edfae1609b9987155bba52bc61fb0b67aebde6f12ea9",
+        "npbench/benchmarks/polybench/gemm/gemm.py": "e16528696adbbd53f890ffba5688f0e250e009e82760aae5edf0db6a918b6f91",
+        "npbench/benchmarks/polybench/gemm/gemm_numpy.py": "b08f7f0a1d8295d534cfaa9eb933fb7a0f8162ae147aacfc025869eb5e578e85",
+        "npbench/benchmarks/polybench/gemm/gemm_jax.py": "7519374b6eaa9f6e4499e064f4f57f0a81656a3b4df762ad55570048ec7c604c"
+      },
+      "sha256": "4081af3fe854104a7c96c097e32c52281c05bd9b04d9afa542072592ba74d706",
+      "inputs": {
+        "alpha": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "beta": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "C": {
+          "shape": [
+            1000,
+            1100
+          ],
+          "dtype": "float64"
+        },
+        "A": {
+          "shape": [
+            1000,
+            1200
+          ],
+          "dtype": "float64"
+        },
+        "B": {
+          "shape": [
+            1200,
+            1100
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        8.526512829121202e-13
+      ],
+      "eligible": 2,
+      "entry_operations": {
+        "parameter": 5,
+        "fusion": 2,
+        "dot": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 2,
+        "paired_profile_spans": 2,
+        "passes_filter": 2,
+        "local_changes": 2,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 75143.0,
+        "native_repeat_ns": -138092.5,
+        "resolved": {
+          "broadcast_multiply_fusion": 1878679.0
+        },
+        "strongest_ns": 1878679.0,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 76188361,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 76188361,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 76188361,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 76188361,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 76188361,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 76188361,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 616322501,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 616322501,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 616322501,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 1212611519,
+              "recovered": 0.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 1251503097,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 1251503097,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 1212611519,
+              "recovered": 0.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "3": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 1251503097,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 1251503097,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 1
+            }
+          }
+        }
+      }
+    },
+    "npbench-k2mm-S": {
+      "parameters": {
+        "NI": 800,
+        "NJ": 850,
+        "NK": 900,
+        "NL": 950
+      },
+      "source_hashes": {
+        "bench_info/k2mm.json": "394c19ab1d7eabc6bd902edf96f4596617f21151014241e4c1bafb82035e04ff",
+        "npbench/benchmarks/polybench/k2mm/k2mm.py": "ad7e38d7c50f71e00f8118d1653dce1d420185f58ed3ef10914e45687d7ac841",
+        "npbench/benchmarks/polybench/k2mm/k2mm_numpy.py": "451eeb4eb5d2313c826b7548e4b4ac4a9510834bca6b688fa6f486900b0e874e",
+        "npbench/benchmarks/polybench/k2mm/k2mm_jax.py": "eace6eb64cf3c6222d2bb604d63707f8761a4ce091d288e507c55a655e9b0409"
+      },
+      "sha256": "c99b5458de7c891165c58d91b716f391a0f45e89cb56b5e4aef7abf4b5c1edbd",
+      "inputs": {
+        "alpha": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "beta": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "A": {
+          "shape": [
+            800,
+            900
+          ],
+          "dtype": "float64"
+        },
+        "B": {
+          "shape": [
+            900,
+            850
+          ],
+          "dtype": "float64"
+        },
+        "C": {
+          "shape": [
+            850,
+            950
+          ],
+          "dtype": "float64"
+        },
+        "D": {
+          "shape": [
+            800,
+            950
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        1.7462298274040222e-10
+      ],
+      "eligible": 2,
+      "entry_operations": {
+        "parameter": 6,
+        "fusion": 2,
+        "dot": 2
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 2,
+        "paired_profile_spans": 2,
+        "passes_filter": 2,
+        "local_changes": 2,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 105350.0,
+        "native_repeat_ns": 43305.0,
+        "resolved": {
+          "broadcast_multiply_fusion": 856781.5,
+          "multiply_add_fusion": 118842.5
+        },
+        "strongest_ns": 856781.5,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 77782738,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 77782738,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 77782738,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 77782738,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 77782738,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 77782738,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 617005963,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 617005963,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_multiply_fusion",
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 617005963,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 1169399510,
+              "recovered": 0.13870806033977157,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 1208358496,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 1208358496,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "multiply_add_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 1169399510,
+              "recovered": 0.13870806033977157,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 1208358496,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "multiply_add_fusion",
+                "broadcast_multiply_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 1208358496,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-k3mm-S": {
+      "parameters": {
+        "NI": 800,
+        "NJ": 850,
+        "NK": 900,
+        "NL": 950,
+        "NM": 1000
+      },
+      "source_hashes": {
+        "bench_info/k3mm.json": "8daa9f7ab960c889020a1a8c9bf71dffbdcf9a1c202a1633f246888e618e6e4a",
+        "npbench/benchmarks/polybench/k3mm/k3mm.py": "b4747551823e1bbe560b24f3aa21946362270ffa921020d1e623fb46f8655aae",
+        "npbench/benchmarks/polybench/k3mm/k3mm_numpy.py": "2651db356f8bead633c2f00723c051b3defbc14b419aad1b92087bcdde2c65d7",
+        "npbench/benchmarks/polybench/k3mm/k3mm_jax.py": "a9081ca0d909c96aeb7bfaf3927634f47f62a66308e774239f6fb28a4507ec17"
+      },
+      "sha256": "508e28b7cd492b69da7cf45b2762e55b532e6d2322b05e2dc0f98eca1d736d1c",
+      "inputs": {
+        "A": {
+          "shape": [
+            800,
+            900
+          ],
+          "dtype": "float64"
+        },
+        "B": {
+          "shape": [
+            900,
+            850
+          ],
+          "dtype": "float64"
+        },
+        "C": {
+          "shape": [
+            850,
+            1000
+          ],
+          "dtype": "float64"
+        },
+        "D": {
+          "shape": [
+            1000,
+            950
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        1.1641532182693481e-10
+      ],
+      "eligible": 0,
+      "entry_operations": {
+        "parameter": 4,
+        "dot": 3
+      },
+      "status": "no_partitioned_entry_fusion"
+    },
+    "npbench-doitgen-S": {
+      "parameters": {
+        "NR": 60,
+        "NQ": 60,
+        "NP": 128
+      },
+      "source_hashes": {
+        "bench_info/doitgen.json": "5032a80992e9bad0d98a227cb4ec7c3c80ef241fbdb1e836161d700226e794ae",
+        "npbench/benchmarks/polybench/doitgen/doitgen.py": "849d6b15465188f8933a9f8c33ce192c9bd5ab19fba9e3c4aee0f362246424ed",
+        "npbench/benchmarks/polybench/doitgen/doitgen_numpy.py": "f0f8c8c5f0011b3869ae25a9f6abecda22e12e42add0abd478834a9ad167cff1",
+        "npbench/benchmarks/polybench/doitgen/doitgen_jax.py": "e0b9fc5cf7387720ad1ae9d1b457843dd28534c37cc325f07cc211115135794c"
+      },
+      "sha256": "d6427d3893f7c3088e6a9eb4baa6883c3b4b9edfc88bbf1005df0022ea0955a0",
+      "inputs": {
+        "A": {
+          "shape": [
+            60,
+            60,
+            128
+          ],
+          "dtype": "float64"
+        },
+        "C4": {
+          "shape": [
+            128,
+            128
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        0.0
+      ],
+      "eligible": 0,
+      "entry_operations": {
+        "parameter": 2,
+        "bitcast": 2,
+        "dot": 1
+      },
+      "status": "no_partitioned_entry_fusion"
+    },
+    "npbench-hdiff-S": {
+      "parameters": {
+        "I": 64,
+        "J": 64,
+        "K": 60
+      },
+      "source_hashes": {
+        "bench_info/hdiff.json": "eebb6c357275577a0975b66942ac1a8e9dbfbcbaabe077291861b2a6ed618733",
+        "npbench/benchmarks/weather_stencils/hdiff/hdiff.py": "b19c2bb9dbae0258838cc0b17edbdc1ab6b1e25304b95e7cee69e67f900b7c34",
+        "npbench/benchmarks/weather_stencils/hdiff/hdiff_numpy.py": "dea44c9c2f4790dbfe05e06b26a360cc592b857b70b6eda8b6a01edf32eefa13",
+        "npbench/benchmarks/weather_stencils/hdiff/hdiff_jax.py": "6c1520f688d3afa57b05e5ffe0f17f6eb814caa81221c6c81e96b524b5b030ee"
+      },
+      "sha256": "407b6ef373b0162968e35dd9bb6ffb0abece61425cac358febb20f18d6794f3d",
+      "inputs": {
+        "in_field": {
+          "shape": [
+            68,
+            68,
+            60
+          ],
+          "dtype": "float64"
+        },
+        "out_field": {
+          "shape": [
+            64,
+            64,
+            60
+          ],
+          "dtype": "float64"
+        },
+        "coeff": {
+          "shape": [
+            64,
+            64,
+            60
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        8.881784197001252e-16
+      ],
+      "eligible": 1,
+      "entry_operations": {
+        "parameter": 3,
+        "fusion": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 1,
+        "paired_profile_spans": 1,
+        "passes_filter": 1,
+        "local_changes": 1,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 3708.0,
+        "native_repeat_ns": 148.0,
+        "resolved": {
+          "multiply_subtract_fusion": 172306.0
+        },
+        "strongest_ns": 172306.0,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 62302577,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 62302577,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 62302577,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 62302577,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 62302577,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 62302577,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 82136690,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 82136690,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 1,
+              "cost_ns": 82136690,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 158631963,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 158631963,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 158631963,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 158631963,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 158631963,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "multiply_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 158631963,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-covariance-S": {
+      "parameters": {
+        "M": 500,
+        "N": 600
+      },
+      "source_hashes": {
+        "bench_info/covariance.json": "66fb5abb6839f5fd11eebcf33e721022a79d91b8f19044100b6f4c187b07c5c9",
+        "npbench/benchmarks/polybench/covariance/covariance.py": "79fec83e44b225b6d17add6d5099e338321a34665dd209338ef9fe2f580e8ba8",
+        "npbench/benchmarks/polybench/covariance/covariance_numpy.py": "c8c45db5ff13194fc165e6d6feeb1c63a22c66c3ea30fd145c1cf2f0631d8e9e",
+        "npbench/benchmarks/polybench/covariance/covariance_jax.py": "762a0e30f4f3eb7ec0ecb7f0e0f52b22ae026cb2d1aa742306c1f44a4645dbf4"
+      },
+      "sha256": "bad42280d8d9676bcd0f63eebc6890ea1a4f9a569195c24c81a783ec01f6d8be",
+      "inputs": {
+        "float_n": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "data": {
+          "shape": [
+            600,
+            500
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        6.184563972055912e-11
+      ],
+      "eligible": 3,
+      "entry_operations": {
+        "parameter": 2,
+        "constant": 1,
+        "fusion": 4,
+        "dot": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 3,
+        "paired_profile_spans": 3,
+        "passes_filter": 3,
+        "local_changes": 3,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 50006.5,
+        "native_repeat_ns": 57720.5,
+        "resolved": {
+          "wrapped_reduce-window": 93652.5,
+          "broadcast_subtract_fusion": 90766.5,
+          "broadcast_divide_fusion": 128030.5
+        },
+        "strongest_ns": 128030.5,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "wrapped_reduce-window",
+                "broadcast_subtract_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 105999879,
+              "recovered": 0.7314858568856639,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "wrapped_reduce-window",
+                "broadcast_subtract_fusion",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 164148584,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "wrapped_reduce-window",
+                "broadcast_subtract_fusion",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 164148584,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "broadcast_subtract_fusion",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 116546293,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_subtract_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 164148584,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_subtract_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 164148584,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "broadcast_subtract_fusion",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 219389598,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_subtract_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 266991889,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_subtract_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 266991889,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 312226690,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 359574979,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window",
+                "broadcast_subtract_fusion"
+              ],
+              "extra_builds": 4,
+              "cost_ns": 419111737,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 312226690,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 359574979,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window",
+                "broadcast_subtract_fusion"
+              ],
+              "extra_builds": 4,
+              "cost_ns": 419111737,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-correlation-S": {
+      "parameters": {
+        "M": 500,
+        "N": 600
+      },
+      "source_hashes": {
+        "bench_info/correlation.json": "50694a2d49dd926d84fc13ad90c75735863fc57602838bd9151958a1b2aa53b1",
+        "npbench/benchmarks/polybench/correlation/correlation.py": "76be91ace692a58e511a826fed8f5d048477ca658c6958a959dfdf0d102c5184",
+        "npbench/benchmarks/polybench/correlation/correlation_numpy.py": "557d1e1abb356e5f933857f10ad8c3b56fd8f5090057505bef62b126dcccc818",
+        "npbench/benchmarks/polybench/correlation/correlation_jax.py": "27ac73129bcc528ee5b50c2fa0aef4724f56221e3fb6eaa4337b47b2374d3404"
+      },
+      "sha256": "787e5019fecd6f20a25b8b33ab5cabe9a06095421ee9e3da96cb8ea3f7dc5ba3",
+      "inputs": {
+        "float_n": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "data": {
+          "shape": [
+            600,
+            500
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        2.220446049250313e-15
+      ],
+      "eligible": 4,
+      "entry_operations": {
+        "parameter": 2,
+        "constant": 1,
+        "fusion": 7,
+        "dot": 1
+      },
+      "status": "measured",
+      "diagnosis": {
+        "eligible": 4,
+        "paired_profile_spans": 4,
+        "passes_filter": 3,
+        "local_changes": 3,
+        "code_changes_excluded_by_filter": [],
+        "resolved_excluded_by_filter": [],
+        "floor_ns": 21522.5,
+        "native_repeat_ns": 6750.5,
+        "resolved": {
+          "wrapped_reduce-window": 130642.0,
+          "subtract_multiply_fusion": 86473.5,
+          "broadcast_divide_fusion": 232662.5
+        },
+        "strongest_ns": 232662.5,
+        "methods": {
+          "tasks": {
+            "2": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_multiply_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 146647512,
+              "recovered": 0.5615086230054264,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_multiply_fusion",
+                "wrapped_reduce-window.1"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 233008197,
+              "recovered": 0.5615086230054264,
+              "same_code": 1,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "wrapped_reduce-window",
+                "subtract_multiply_fusion",
+                "wrapped_reduce-window.1",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 4,
+              "cost_ns": 314546575,
+              "recovered": 1.0,
+              "same_code": 1,
+              "unresolved": 1
+            }
+          },
+          "output-bytes": {
+            "2": {
+              "tested": [
+                "subtract_multiply_fusion",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 160480953,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "subtract_multiply_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 235703661,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "subtract_multiply_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window",
+                "wrapped_reduce-window.1"
+              ],
+              "extra_builds": 4,
+              "cost_ns": 314546575,
+              "recovered": 1.0,
+              "same_code": 1,
+              "unresolved": 1
+            }
+          },
+          "native-profile": {
+            "2": {
+              "tested": [
+                "subtract_multiply_fusion",
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 260839443,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "subtract_multiply_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window.1"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 339682357,
+              "recovered": 1.0,
+              "same_code": 1,
+              "unresolved": 1
+            },
+            "5": {
+              "tested": [
+                "subtract_multiply_fusion",
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window.1",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 4,
+              "cost_ns": 414905065,
+              "recovered": 1.0,
+              "same_code": 1,
+              "unresolved": 1
+            }
+          },
+          "differential": {
+            "2": {
+              "tested": [
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 353914509,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 422352753,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window",
+                "wrapped_reduce-window.1",
+                "subtract_multiply_fusion"
+              ],
+              "extra_builds": 5,
+              "cost_ns": 585337881,
+              "recovered": 1.0,
+              "same_code": 1,
+              "unresolved": 1
+            }
+          },
+          "differential-filtered": {
+            "2": {
+              "tested": [
+                "broadcast_divide_fusion"
+              ],
+              "extra_builds": 2,
+              "cost_ns": 353914509,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "3": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window"
+              ],
+              "extra_builds": 3,
+              "cost_ns": 422352753,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            },
+            "5": {
+              "tested": [
+                "broadcast_divide_fusion",
+                "wrapped_reduce-window",
+                "subtract_multiply_fusion"
+              ],
+              "extra_builds": 4,
+              "cost_ns": 501543628,
+              "recovered": 1.0,
+              "same_code": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      }
+    },
+    "npbench-jacobi_2d-S": {
+      "parameters": {
+        "TSTEPS": 50,
+        "N": 150
+      },
+      "source_hashes": {
+        "bench_info/jacobi_2d.json": "c59e9c76f5a686f945acd13f29a2d5e4895e57a78e2572a607a349baf93a23c5",
+        "npbench/benchmarks/polybench/jacobi_2d/jacobi_2d.py": "8987b6ca7f5bfdda1c9c243cd19f2c77c2dbfbd7598234f4cc5b5bcb4226b9c8",
+        "npbench/benchmarks/polybench/jacobi_2d/jacobi_2d_numpy.py": "ebf59eeab5ec013d4fec19be2ec880a48fac019117fee0bb62b8d85e40a582bf",
+        "npbench/benchmarks/polybench/jacobi_2d/jacobi_2d_jax.py": "a4b2064451462a0183aa1a1b2169b4d0e47519e14f3a6cf755a04258f94e2104"
+      },
+      "sha256": "584f1967945d709fb04ccc0b162355b97bdd595953abcb8b4a0d1034fc8d09ae",
+      "inputs": {
+        "A": {
+          "shape": [
+            150,
+            150
+          ],
+          "dtype": "float64"
+        },
+        "B": {
+          "shape": [
+            150,
+            150
+          ],
+          "dtype": "float64"
+        }
+      },
+      "max_abs_error": [
+        0.0,
+        0.0
+      ],
+      "eligible": 0,
+      "entry_operations": {
+        "parameter": 2,
+        "constant": 1,
+        "copy": 3,
+        "tuple": 2,
+        "while": 1,
+        "get-tuple-element": 2
+      },
+      "status": "no_partitioned_entry_fusion"
+    }
+  }
+}

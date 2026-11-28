@@ -25,7 +25,12 @@ def main():
     for host, source in (("AMD", "amd-model-spotcheck"), ("Intel A", "company-model"),
                          ("Intel B", "company-model-repeat")):
         data = load(source)
-        for case, label in cases.items():
+        selected = cases if host == 'AMD' else {
+            'bert-ffn-s16': 'BERT FFN 16', 'bert-ffn-s64': 'BERT FFN 64',
+            'bert-ffn-s128': 'BERT FFN 128', 'bert-attention-s16': 'BERT attention 16',
+            'bert-attention-s64': 'BERT attention 64', 'bert-attention-s128': 'BERT attention 128',
+            'resnet18-b1': 'ResNet-18'}
+        for case, label in selected.items():
             r = data[case]
             values = [r["effects_ns"]["target-off_minus_native"], r["effects_ns"]["pass-off_minus_target-off"], r["floor_ns"]]
             rows.append(" & ".join((host, label, str(r["tasks"]), *(f"{x/1e3:.1f}" for x in values))))
@@ -70,6 +75,16 @@ def main():
     write("layout", rows)
 
     rows = []
+    for case, label in (("shufflenetv2-x05", "ShuffleNet + counts"),
+                        ("shufflenetv2-x05-logits", "ShuffleNet logits"),
+                        ("efficientnet-b0-logits", "EfficientNet logits")):
+        for host in ("amd", "intel"):
+            r = load("classifier-layout")[host] if case == "shufflenetv2-x05" else data[host][case]
+            rows.append(" & ".join(("AMD" if host == "amd" else "Intel", label,
+                f'{median(r["paired_savings_ns"])/1e6:.3f}', f'{r["alias_floor_ns"]/1e6:.3f}')))
+    write("layout_compact", rows)
+
+    rows = []
     for host, cases in load("diagnosis-walltime").items():
         for case, methods in cases.items():
             for method, trials in methods.items():
@@ -80,6 +95,17 @@ def main():
                 rows.append(" & ".join((host.upper() if host == "amd" else "Intel", label,
                     "Native" if method == "native" else "Differential", *(f"{v:.2f}" for v in values))))
     write("phases", rows)
+
+    rows = []
+    for host, cases in load("diagnosis-walltime").items():
+        for case, methods in cases.items():
+            values = []
+            for stage in ("profile_and_rank", "scope_audit", "repeat_and_validate"):
+                values.append('/'.join(f'{median(t["phases_ns"][stage] for t in methods[m])/1e9:.2f}'
+                                       for m in ("native", "differential")))
+            rows.append(' & '.join(("AMD" if host == "amd" else "Intel",
+                         "RegNetX" if "regnet" in case else "SqueezeNet", *values)))
+    write("phases_compact", rows)
 
     rows = []
     coverage = load("diagnostic-budget-amd")["coverage"]

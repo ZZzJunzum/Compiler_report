@@ -1,0 +1,1831 @@
+{
+  "npbench-adi-S": {
+    "file": "NPBench/adi/S",
+    "sha256": "77ea4afa2935dcf69d683a31984e3ab8328f346f43e0af29e6822450a540c9f1",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/adi.json": "b09d72eaacab62b0136b0fc133a882f0e7da1683cc21876d9036d2a2fef5c890",
+      "npbench/benchmarks/polybench/adi/adi.py": "6baf9094d26bc901bbb39355fe1ea491f16e6c32bdb04da4aa6b42290a3253ff",
+      "npbench/benchmarks/polybench/adi/adi_numpy.py": "76519e7a3df280f611899d6e17ef825f4978596860a9ab194ad95b1af9a0d5e1",
+      "npbench/benchmarks/polybench/adi/adi_jax.py": "d2f4a1cfa9a166606614876f5708a375cd5c2896f768678f2f14824ee89b44f3"
+    },
+    "preset": "S",
+    "parameters": {
+      "TSTEPS": 5,
+      "N": 100
+    },
+    "inputs": {
+      "u": {
+        "shape": [
+          100,
+          100
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "reference_output_indices": null,
+    "case": "npbench-adi-S",
+    "status": "failed",
+    "exception_type": "AssertionError",
+    "reason": "\nNot equal to tolerance rtol=0.0003, atol=0.0003\n\nMismatched elements: 340 / 10000 (3.4%)\nMax absolute difference among violations: 21.04644823\nMax relative difference among violations: 0.02591387\n ACTUAL: array([[ 1.000000e+00,  9.900000e-01,  9.800000e-01, ...,  3.000000e-02,\n         2.000000e-02,  1.000000e-02],\n       [ 1.000000e+00, -1.037764e+16, -1.901713e+16, ..., -1.900733e+16,...\n DESIRED: array([[ 1.000000e+00,  9.900000e-01,  9.800000e-01, ...,  3.000000e-02,\n         2.000000e-02,  1.000000e-02],\n       [ 1.000000e+00, -1.037764e+16, -1.901713e+16, ..., -1.900733e+16,..."
+  },
+  "npbench-azimint_hist-S": {
+    "file": "NPBench/azimint_hist/S",
+    "sha256": "3094b50a9359cb5a5a38fd5d27af77c22167652d6f40a1d51062a6c1d5b34065",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/azimint_hist.json": "e0acb2c3f68ffacc0551de4e2541def097ad0b13c7398e2b743ae9f2ec513658",
+      "npbench/benchmarks/azimint_hist/azimint_hist.py": "8b583b614ab689bfcb1a8c41111e83b5aee357b931a0f152f9be02d9965f1c3f",
+      "npbench/benchmarks/azimint_hist/azimint_hist_numpy.py": "682b3658fa7fc81ab3546c8b6f671cfdaffca2ede3216878658eef143660a22d",
+      "npbench/benchmarks/azimint_hist/azimint_hist_jax.py": "2dc9141bf84b3e52cc2ab502025fcc2e739990d2c2445d41abcde1797b5de41d"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 400000,
+      "npt": 1000
+    },
+    "inputs": {
+      "data": {
+        "shape": [
+          400000
+        ],
+        "dtype": "float64"
+      },
+      "radius": {
+        "shape": [
+          400000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [
+      "xor_select_fusion",
+      "wrapped_reduce-window",
+      "wrapped_reduce-window.3",
+      "wrapped_broadcast.3",
+      "wrapped_broadcast.1",
+      "wrapped_broadcast.2",
+      "select_bitcast_fusion",
+      "wrapped_scatter.1",
+      "wrapped_scatter"
+    ],
+    "max_abs_error": [
+      9.43689570931383e-16
+    ],
+    "build_ns": 237164976,
+    "elapsed_ns": 314874555
+  },
+  "npbench-azimint_naive-S": {
+    "file": "NPBench/azimint_naive/S",
+    "sha256": "3094b50a9359cb5a5a38fd5d27af77c22167652d6f40a1d51062a6c1d5b34065",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/azimint_naive.json": "2c3f870abcf6da6e96bc22f6e7781979f37df2092b0f7f13879400441f4c0767",
+      "npbench/benchmarks/azimint_naive/azimint_naive.py": "8b583b614ab689bfcb1a8c41111e83b5aee357b931a0f152f9be02d9965f1c3f",
+      "npbench/benchmarks/azimint_naive/azimint_naive_numpy.py": "c1edc1f74f05482554ba7bbbf1f46922af890442fa6c39f198865d91daa09e22",
+      "npbench/benchmarks/azimint_naive/azimint_naive_jax.py": "900353c6b3105b314b3bc3d90f182ce4f999aa69ff38d5ff12212d7b6cdf36d0"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 400000,
+      "npt": 1000
+    },
+    "inputs": {
+      "data": {
+        "shape": [
+          400000
+        ],
+        "dtype": "float64"
+      },
+      "radius": {
+        "shape": [
+          400000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [
+      "wrapped_reduce-window"
+    ],
+    "max_abs_error": [
+      2.220446049250313e-16
+    ],
+    "build_ns": 179122574,
+    "elapsed_ns": 1209119006
+  },
+  "npbench-cavity_flow-S": {
+    "file": "NPBench/cavity_flow/S",
+    "sha256": "dd6066ee5a9faca6ce02874b09c61f58e85c7e9c0965a5037fb77ef83378766e",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/cavity_flow.json": "f03f2f9b0472b2320107319a993be35d2b8853edd92b1b812930abadc2d44fbe",
+      "npbench/benchmarks/cavity_flow/cavity_flow.py": "97cf85a3c22c34760ba65389066c64ff39e0f9eeabe2df0e3e74baeb6f39724a",
+      "npbench/benchmarks/cavity_flow/cavity_flow_numpy.py": "99d33dabe1a75bacd2ee64fe93284cd064a2f8634e60b1dc8ecc3aa8fdb18937",
+      "npbench/benchmarks/cavity_flow/cavity_flow_jax.py": "548e89df73e4fa2c3211805c7aef1f420e6f6e4cf06337aa6218896159c8c889"
+    },
+    "preset": "S",
+    "parameters": {
+      "ny": 61,
+      "nx": 61,
+      "nt": 25,
+      "nit": 5,
+      "rho": 1.0,
+      "nu": 0.1
+    },
+    "inputs": {
+      "u": {
+        "shape": [
+          61,
+          61
+        ],
+        "dtype": "float64"
+      },
+      "v": {
+        "shape": [
+          61,
+          61
+        ],
+        "dtype": "float64"
+      },
+      "p": {
+        "shape": [
+          61,
+          61
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      1.3877787807814457e-17,
+      6.776263578034403e-18,
+      1.8457457784393227e-15
+    ],
+    "build_ns": 307304630,
+    "elapsed_ns": 372019468
+  },
+  "npbench-channel_flow-S": {
+    "file": "NPBench/channel_flow/S",
+    "sha256": "8f38ee9a373ff01c7231e7a55d59f75f614b408d5e31e4d6d07ee4dce94ae0cf",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/channel_flow.json": "9035eb22d3b6131dedc272ff552d1b364c875f0ebe234b53a9672c0501d98aba",
+      "npbench/benchmarks/channel_flow/channel_flow.py": "b02f278fd8d36b6ccda815613d8712ca50282e1302d6725a29288c1108315788",
+      "npbench/benchmarks/channel_flow/channel_flow_numpy.py": "89e19fc43abc1b431cf64a4b72fde765949b588de4d26783261028f35cf67f60",
+      "npbench/benchmarks/channel_flow/channel_flow_jax.py": "4fb69c886c9165a74039bec5f63b98514924c404c9e41525f127fc81a5725115"
+    },
+    "preset": "S",
+    "parameters": {
+      "ny": 61,
+      "nx": 61,
+      "nit": 5,
+      "rho": 1.0,
+      "nu": 0.1,
+      "F": 1.0
+    },
+    "inputs": {
+      "u": {
+        "shape": [
+          61,
+          61
+        ],
+        "dtype": "float64"
+      },
+      "v": {
+        "shape": [
+          61,
+          61
+        ],
+        "dtype": "float64"
+      },
+      "p": {
+        "shape": [
+          61,
+          61
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      0.0
+    ],
+    "build_ns": 464972985,
+    "elapsed_ns": 1183583644
+  },
+  "npbench-cholesky-S": {
+    "file": "NPBench/cholesky/S",
+    "sha256": "8aa23b44e7705285b38d3c908dca2651b4f00587f82ca0d11d5a62c389d71953",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/cholesky.json": "959a5a59817500579e40f072d2514a8d7da13583bd12ff7b78d0e1ee1d1898fd",
+      "npbench/benchmarks/polybench/cholesky/cholesky.py": "1e0557173268111083d97d7052515025f9feb26d8b4b9868fcc5bba4d1a21a95",
+      "npbench/benchmarks/polybench/cholesky/cholesky_numpy.py": "0327d10966908c0e3be719f73cf17616f4b369aabaa310c1b6568b7de428fadb",
+      "npbench/benchmarks/polybench/cholesky/cholesky_jax.py": "4510d534dbdf97418d0c6affbcb95b3055ff589469643d848928cf1281c0fe8c"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 100
+    },
+    "inputs": {
+      "A": {
+        "shape": [
+          100,
+          100
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      5.417888360170764e-14
+    ],
+    "build_ns": 179485132,
+    "elapsed_ns": 226092077
+  },
+  "npbench-cholesky2-S": {
+    "file": "NPBench/cholesky2/S",
+    "sha256": "cdba86ffcbd57d28f25ee98998a3f255a66cddbfcf9887f81d60d80400fe62f8",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/cholesky2.json": "4abd6a0746cf69fe00f3f6741719fb3abc358aa9aa46e4ea052cb4d60d7914dc",
+      "npbench/benchmarks/polybench/cholesky2/cholesky2.py": "1e0557173268111083d97d7052515025f9feb26d8b4b9868fcc5bba4d1a21a95",
+      "npbench/benchmarks/polybench/cholesky2/cholesky2_numpy.py": "d19a8e582789903524e4e8aa1fc21c5795e7bd660e27a8177f2358674f4de425",
+      "npbench/benchmarks/polybench/cholesky2/cholesky2_jax.py": "f44272a574fdc556cbd697dd2083bf5a9a817e8a5d26a0b6c6c623e35207a41a"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 1000
+    },
+    "inputs": {
+      "A": {
+        "shape": [
+          1000,
+          1000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [
+      "multiply_copy_fusion",
+      "select_add_fusion"
+    ],
+    "max_abs_error": [
+      9.112710586123285e-13
+    ],
+    "build_ns": 377425664,
+    "elapsed_ns": 497030121
+  },
+  "npbench-contour_integral-S": {
+    "file": "NPBench/contour_integral/S",
+    "sha256": "72d5a9b6a56997c512caf44cc084a33e62231006d9867ae5475478bddfaebd29",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/contour_integral.json": "5e607255d4b60aac7f91e6aef6710adce33e6a6fb62cd6f8ca0ed39fe43a101c",
+      "npbench/benchmarks/contour_integral/contour_integral.py": "b00b1e490a6f0dde6d7fcabf379263c10c76496663aaea8f74f495f87ce936cb",
+      "npbench/benchmarks/contour_integral/contour_integral_numpy.py": "efb8755b77ca3eee3c79f1ced6933d0af818cd9ffa4b753c57fb7205ad079739",
+      "npbench/benchmarks/contour_integral/contour_integral_jax.py": "151be292e55913f205b31c2e60f0284841f583d1a3f7744b7511dd7c1d298526"
+    },
+    "preset": "S",
+    "parameters": {
+      "NR": 50,
+      "NM": 150,
+      "slab_per_bc": 2,
+      "num_int_pts": 32
+    },
+    "inputs": {
+      "Ham": {
+        "shape": [
+          3,
+          50,
+          50
+        ],
+        "dtype": "complex128"
+      },
+      "int_pts": {
+        "shape": [
+          32
+        ],
+        "dtype": "complex128"
+      },
+      "Y": {
+        "shape": [
+          50,
+          150
+        ],
+        "dtype": "complex128"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      3.279779211626849e-13,
+      3.276138535571419e-13
+    ],
+    "build_ns": 458688414,
+    "elapsed_ns": 510277849
+  },
+  "npbench-conv2d_bias-S": {
+    "file": "NPBench/conv2d_bias/S",
+    "sha256": "49b66a48d611e9f8da33dda4c8edc058930076479882d859c28cdaa52fc00d0e",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/conv2d_bias.json": "74b82cf7d2753a4795a43715ee3d4ad5c5d6246f6aadacad49ee8eb6db35103b",
+      "npbench/benchmarks/deep_learning/conv2d_bias/conv2d.py": "12635463beb3a826b427516a7bd222327d16b8d5ad4b391b95d4a84625686e31",
+      "npbench/benchmarks/deep_learning/conv2d_bias/conv2d_numpy.py": "483687777be0e97eb1c9cd84db9048f8a9aa1e4a435360a93ee91aa4c3acfa52",
+      "npbench/benchmarks/deep_learning/conv2d_bias/conv2d_jax.py": "555d941a572e229381dcec4a40b5f2d2308bff5377fbf6562e649ee00b7ccd01"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 8,
+      "C_in": 3,
+      "C_out": 16,
+      "K": 2,
+      "H": 32,
+      "W": 32
+    },
+    "inputs": {
+      "input": {
+        "shape": [
+          8,
+          32,
+          32,
+          3
+        ],
+        "dtype": "float32"
+      },
+      "weights": {
+        "shape": [
+          2,
+          2,
+          3,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "bias": {
+        "shape": [
+          16
+        ],
+        "dtype": "float32"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [
+      "broadcast_add_fusion"
+    ],
+    "max_abs_error": [
+      9.5367431640625e-07
+    ],
+    "build_ns": 143899221,
+    "elapsed_ns": 186988893
+  },
+  "npbench-crc16-S": {
+    "file": "NPBench/crc16/S",
+    "sha256": "d1e3605af7689014f9aa6712ad00f5df963df02b7e0012b68073dc9cc9be6165",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/crc16.json": "a534ea47cfbbc7fd50ee5f4eb6e2796d9604eccb77c618a1639f0c023d2dbf92",
+      "npbench/benchmarks/crc16/crc16.py": "925d75e0cea7ac23a10fc617520ff11363351531bde028926e97b3dcbf5dac91",
+      "npbench/benchmarks/crc16/crc16_numpy.py": "30824cd4a9fd417f0f0857164d5434275cee0e569afffa8ba171bbdb1f2d46fa",
+      "npbench/benchmarks/crc16/crc16_jax.py": "3f38903e69f99b6838a2fe823ccb98e52bf26049485acf3030e0223eaf950b12"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 1600
+    },
+    "inputs": {
+      "data": {
+        "shape": [
+          1600
+        ],
+        "dtype": "uint8"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      0.0
+    ],
+    "build_ns": 133837897,
+    "elapsed_ns": 175008503
+  },
+  "npbench-deriche-S": {
+    "file": "NPBench/deriche/S",
+    "sha256": "fa8fa41a3dd23baaaca18b90ef994f7cc7b28b3e3b606b304f1e22c85d1927ed",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/deriche.json": "cca0b91005b9163fcc27964a6269cac4df5f88a2a15b8134981aa99d158a48ea",
+      "npbench/benchmarks/polybench/deriche/deriche.py": "59a04953cd57ad3c4c7886c8c1db63e33b7bfbd8ad2fad1445dbb27602d5f14e",
+      "npbench/benchmarks/polybench/deriche/deriche_numpy.py": "46ac1059356392811566ca288ec18d985a24afdd2b73dcf1a6aa5a7cf3dfd678",
+      "npbench/benchmarks/polybench/deriche/deriche_jax.py": "ce8ff40596d5efee861415844f0f1c92a89595737989f129e1f60f28773ce7e6"
+    },
+    "preset": "S",
+    "parameters": {
+      "W": 400,
+      "H": 200
+    },
+    "inputs": {
+      "alpha": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "imgIn": {
+        "shape": [
+          400,
+          200
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [
+      "select_pad_fusion.1",
+      "select_pad_fusion",
+      "wrapped_add.2",
+      "multiply_pad_fusion.1",
+      "multiply_pad_fusion",
+      "wrapped_add.5"
+    ],
+    "max_abs_error": [
+      2.42861286636753e-17
+    ],
+    "build_ns": 366500641,
+    "elapsed_ns": 423841779
+  },
+  "npbench-durbin-S": {
+    "file": "NPBench/durbin/S",
+    "sha256": "660ab1c558a90ed11aae76716b30672a9d16818baca114b8edc9ca45a07aada3",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/durbin.json": "63cde9c9d8605902011978a18a401fa2c78201d6d04f769bc71baca83208ed94",
+      "npbench/benchmarks/polybench/durbin/durbin.py": "5d08cafecebb511d01b9ee668fca45603906168cd9a0d7761de7e346e33528a7",
+      "npbench/benchmarks/polybench/durbin/durbin_numpy.py": "319857ae942bb158e8ff1b6090fa3534a64fee291ec85e11d82f7a4009e3d537",
+      "npbench/benchmarks/polybench/durbin/durbin_jax.py": "7c653df3fc76cdbbdc831715c39c5028b1a05108c5443c96d3cac88d000872b8"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 1000
+    },
+    "inputs": {
+      "r": {
+        "shape": [
+          1000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      2.922130593052685e-11
+    ],
+    "build_ns": 209287030,
+    "elapsed_ns": 257921185
+  },
+  "npbench-fdtd_2d-S": {
+    "file": "NPBench/fdtd_2d/S",
+    "sha256": "bdf81d5661cc51f316a93ff9cc9ead542f302b6b6007c3f41e4d5159fef73f30",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/fdtd_2d.json": "748ce4285d6e0c8b391946b4fbd01de6ef15820849322157f0f8d883959921a4",
+      "npbench/benchmarks/polybench/fdtd_2d/fdtd_2d.py": "afcda6b88d208fd470b697fb98d612b24848bb04530f1d3a14ce20bc4d4c8402",
+      "npbench/benchmarks/polybench/fdtd_2d/fdtd_2d_numpy.py": "1da2df89a12f5f8f6d3dd9efc85ebd8b3bd2c289ef932cab63862389a095faf8",
+      "npbench/benchmarks/polybench/fdtd_2d/fdtd_2d_jax.py": "65aa99a1ef4f9e9da1e5be1fa5e2581fb261ff9a9a77932437dd848b8948d7a2"
+    },
+    "preset": "S",
+    "parameters": {
+      "TMAX": 20,
+      "NX": 200,
+      "NY": 220
+    },
+    "inputs": {
+      "ex": {
+        "shape": [
+          200,
+          220
+        ],
+        "dtype": "float64"
+      },
+      "ey": {
+        "shape": [
+          200,
+          220
+        ],
+        "dtype": "float64"
+      },
+      "hz": {
+        "shape": [
+          200,
+          220
+        ],
+        "dtype": "float64"
+      },
+      "_fict_": {
+        "shape": [
+          20
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": [
+      "ex",
+      "ey",
+      "hz",
+      "_fict_"
+    ],
+    "reference_output_indices": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      1.9895196601282805e-13,
+      2.2737367544323206e-13,
+      2.8421709430404007e-13,
+      0.0
+    ],
+    "build_ns": 166111618,
+    "elapsed_ns": 209025570
+  },
+  "npbench-floyd_warshall-S": {
+    "file": "NPBench/floyd_warshall/S",
+    "sha256": "3e6f848feb27a05371c611598ec05011f57cafc6069ad80c692fd01a2934668a",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/floyd_warshall.json": "66a612aef37d4c2fb09ab66866fc10a6240e87ba12b0219883478c16c9f73ffd",
+      "npbench/benchmarks/polybench/floyd_warshall/floyd_warshall.py": "b7e598fbad969d3d87bbdb8015c25d398d5f9bfbb3f90015820ff1f2eada0ab5",
+      "npbench/benchmarks/polybench/floyd_warshall/floyd_warshall_numpy.py": "3c2d52b68c640c3d7041ee9e2df517bd490af412e7b0b37939b704e32cbdff60",
+      "npbench/benchmarks/polybench/floyd_warshall/floyd_warshall_jax.py": "a526cdf42f54fc7efc1ebef5f4c8e3a17ea12b020abcb10793ddf56d513b3a41"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 200
+    },
+    "inputs": {
+      "path": {
+        "shape": [
+          200,
+          200
+        ],
+        "dtype": "int32"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      0.0
+    ],
+    "build_ns": 132566818,
+    "elapsed_ns": 172314033
+  },
+  "npbench-gemver-S": {
+    "file": "NPBench/gemver/S",
+    "sha256": "50b42f551313b44b3df056a914638a20d7400c3b5e0f377074d97ff2fd97051b",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/gemver.json": "718f88a9efa68d5b517efba6a703e5866acee119019c88ba5449d774c46fd695",
+      "npbench/benchmarks/polybench/gemver/gemver.py": "cb1e0c876758aea1143a37fa56e13087f1ef55aaaa4dc35e1b8d441f68619faa",
+      "npbench/benchmarks/polybench/gemver/gemver_numpy.py": "8432200cfc9a13e6245613c4a25278d9c78b82dca3a42c16f0023e604a4c6574",
+      "npbench/benchmarks/polybench/gemver/gemver_jax.py": "4b2063f191028d49bea0bcfc7e6503e2d7f9b12af3fc6c776880f01c863a5d0a"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 1000
+    },
+    "inputs": {
+      "alpha": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "beta": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "A": {
+        "shape": [
+          1000,
+          1000
+        ],
+        "dtype": "float64"
+      },
+      "u1": {
+        "shape": [
+          1000
+        ],
+        "dtype": "float64"
+      },
+      "v1": {
+        "shape": [
+          1000
+        ],
+        "dtype": "float64"
+      },
+      "u2": {
+        "shape": [
+          1000
+        ],
+        "dtype": "float64"
+      },
+      "v2": {
+        "shape": [
+          1000
+        ],
+        "dtype": "float64"
+      },
+      "w": {
+        "shape": [
+          1000
+        ],
+        "dtype": "float64"
+      },
+      "x": {
+        "shape": [
+          1000
+        ],
+        "dtype": "float64"
+      },
+      "y": {
+        "shape": [
+          1000
+        ],
+        "dtype": "float64"
+      },
+      "z": {
+        "shape": [
+          1000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": [
+      "A",
+      "x",
+      "w"
+    ],
+    "reference_output_indices": null,
+    "status": "validated",
+    "eligible": [
+      "add_add_fusion",
+      "broadcast_multiply_fusion"
+    ],
+    "max_abs_error": [
+      2.842170943040401e-14,
+      2.546585164964199e-11,
+      4.76837158203125e-07
+    ],
+    "build_ns": 139418250,
+    "elapsed_ns": 266789562
+  },
+  "npbench-gramschmidt-S": {
+    "file": "NPBench/gramschmidt/S",
+    "sha256": "5f69dfd289a2db8a8314ee98ad76bb83a81b0265421471e4b5bac95b40ec54b6",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/gramschmidt.json": "d5f7d6e9e31e3d09d56fdd5ff79790b28a700cf6eac95bd48c9b2fe411225f97",
+      "npbench/benchmarks/polybench/gramschmidt/gramschmidt.py": "8d63506d23eaca02c1def51abda030343afb7cf6ef5b6060e274512b82697865",
+      "npbench/benchmarks/polybench/gramschmidt/gramschmidt_numpy.py": "08167b6447c4dee800e8033ab287f7f7433ee3a5494cce9ecbe3fbb07664ffe3",
+      "npbench/benchmarks/polybench/gramschmidt/gramschmidt_jax.py": "6451da42620ac8223aa55e2283edd9cce1a7917a265d5d6e430c14e9f8600acb"
+    },
+    "preset": "S",
+    "parameters": {
+      "M": 70,
+      "N": 60
+    },
+    "inputs": {
+      "A": {
+        "shape": [
+          70,
+          60
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      1.3877787807814457e-15,
+      1.7763568394002505e-15
+    ],
+    "build_ns": 237564588,
+    "elapsed_ns": 284689651
+  },
+  "npbench-heat_3d-S": {
+    "file": "NPBench/heat_3d/S",
+    "sha256": "0bfa02d217415c29e9f061c56fe5890b53115ff2e3966df216c883abaa31e00d",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/heat_3d.json": "66fa1fe192e0bbc3d27630c6df8a30c8759fce20eb5f1696234f8010481b8b24",
+      "npbench/benchmarks/polybench/heat_3d/heat_3d.py": "32e586ba75dab5109641dd81c88fd83d51623b192d4f97b552fb7720b4aa1c6b",
+      "npbench/benchmarks/polybench/heat_3d/heat_3d_numpy.py": "55984e65a91df2438a04b1c3cbdf1ad23e026275dd3336af1d70948826192263",
+      "npbench/benchmarks/polybench/heat_3d/heat_3d_jax.py": "6b7626a4b75178b4c9d493e9cd2b29e587c0fe6ff1876d925794e6c4b3a6201e"
+    },
+    "preset": "S",
+    "parameters": {
+      "TSTEPS": 25,
+      "N": 25
+    },
+    "inputs": {
+      "A": {
+        "shape": [
+          25,
+          25,
+          25
+        ],
+        "dtype": "float64"
+      },
+      "B": {
+        "shape": [
+          25,
+          25,
+          25
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      0.0,
+      0.0
+    ],
+    "build_ns": 140926201,
+    "elapsed_ns": 188014010
+  },
+  "npbench-jacobi_1d-S": {
+    "file": "NPBench/jacobi_1d/S",
+    "sha256": "576c0455819ceff77270f0605e232a0d8011200e7e84a347cb29e35c3e03b5f7",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/jacobi_1d.json": "f1602d84d4b012abd72f0121d3604893758c41369f95ae216ce8fe0886af2d58",
+      "npbench/benchmarks/polybench/jacobi_1d/jacobi_1d.py": "72cfea73a2cd8589d6a4043b3426ff55b51cedefaa87504e1022dde15369c49e",
+      "npbench/benchmarks/polybench/jacobi_1d/jacobi_1d_numpy.py": "a9b6936d0db8bcbf462051b78f5f687efe62ede604a7c1196c6f64cdafeab31e",
+      "npbench/benchmarks/polybench/jacobi_1d/jacobi_1d_jax.py": "262813c0eacd2a8735b1011d87c04cfd71a81845c3ae2e4d2dcdeda18c1f1ab5"
+    },
+    "preset": "S",
+    "parameters": {
+      "TSTEPS": 800,
+      "N": 3200
+    },
+    "inputs": {
+      "A": {
+        "shape": [
+          3200
+        ],
+        "dtype": "float64"
+      },
+      "B": {
+        "shape": [
+          3200
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      0.0,
+      0.0
+    ],
+    "build_ns": 133292273,
+    "elapsed_ns": 186339691
+  },
+  "npbench-lenet-S": {
+    "file": "NPBench/lenet/S",
+    "sha256": "57c966ce3641f42a40b5ae1e7cf8a686abb2cc6a5c81dc22ac3a1b1a169e5b84",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/lenet.json": "e9d8986350f3ca4776362c7ebdd7dc3c8dd856e9bc94e30bc6c7e4749c94987d",
+      "npbench/benchmarks/deep_learning/lenet/lenet.py": "22af22dd99acb7153c26fc58d0b3d1a60d17255ffa40864396b908f2647e0a1c",
+      "npbench/benchmarks/deep_learning/lenet/lenet_numpy.py": "e52f3bf9357824daa3822087cc7db103ff93f556d5a8dd2ebdf4775d6d511188",
+      "npbench/benchmarks/deep_learning/lenet/lenet_jax.py": "72abd009eed3bb69b775b75c86adfb3b2fe2c0f6f3585bcbf774bd516c153466"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 4,
+      "H": 28,
+      "W": 28
+    },
+    "inputs": {
+      "input": {
+        "shape": [
+          4,
+          28,
+          28,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "conv1": {
+        "shape": [
+          5,
+          5,
+          1,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "conv1bias": {
+        "shape": [
+          6
+        ],
+        "dtype": "float32"
+      },
+      "conv2": {
+        "shape": [
+          5,
+          5,
+          6,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "conv2bias": {
+        "shape": [
+          16
+        ],
+        "dtype": "float32"
+      },
+      "fc1w": {
+        "shape": [
+          256,
+          120
+        ],
+        "dtype": "float32"
+      },
+      "fc1b": {
+        "shape": [
+          120
+        ],
+        "dtype": "float32"
+      },
+      "fc2w": {
+        "shape": [
+          120,
+          84
+        ],
+        "dtype": "float32"
+      },
+      "fc2b": {
+        "shape": [
+          84
+        ],
+        "dtype": "float32"
+      },
+      "fc3w": {
+        "shape": [
+          84,
+          10
+        ],
+        "dtype": "float32"
+      },
+      "fc3b": {
+        "shape": [
+          10
+        ],
+        "dtype": "float32"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      80.0
+    ],
+    "build_ns": 311389669,
+    "elapsed_ns": 388679183
+  },
+  "npbench-lu-S": {
+    "file": "NPBench/lu/S",
+    "sha256": "d0f2e6e1630412e05f5c3263a8116a75118629f9796e051bdf334a4396709ab6",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/lu.json": "b5e641939196b878f5eb108f1d5e1002407e0eb450e5b0be1a4b35f4756c9766",
+      "npbench/benchmarks/polybench/lu/lu.py": "1e0557173268111083d97d7052515025f9feb26d8b4b9868fcc5bba4d1a21a95",
+      "npbench/benchmarks/polybench/lu/lu_numpy.py": "dbea813e9832c58d0b1c2dfb435dd88e0e31726381333cc64a4dcdcfac35d439",
+      "npbench/benchmarks/polybench/lu/lu_jax.py": "cfad17ff20be03db7a12e1b6e91c491a2a00eecb23a3ea2a54b48e5d28dbd131"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 60
+    },
+    "inputs": {
+      "A": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      4.8627768478581856e-14
+    ],
+    "build_ns": 168544868,
+    "elapsed_ns": 213127185
+  },
+  "npbench-ludcmp-S": {
+    "file": "NPBench/ludcmp/S",
+    "sha256": "00f08de8c3d3b9f323256e6faa3f44d7fe78752ae71771542da43e981d4916ad",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/ludcmp.json": "a9e36ecccaa436a26b7df06bdbc9119a136b1db020fc3db13d6a9c48ae21f4f8",
+      "npbench/benchmarks/polybench/ludcmp/ludcmp.py": "e8e798940e6f2d52ed2a8afd64dce730dc4320cf0dd92f864578e7403474e78a",
+      "npbench/benchmarks/polybench/ludcmp/ludcmp_numpy.py": "f2a8a0e432f09d9f5f400bfb64260194467d6609a110ba066c7e0147dae74651",
+      "npbench/benchmarks/polybench/ludcmp/ludcmp_jax.py": "2c88764e6e6199e4c8eefb7c5633b1e6aa866644faaeda821ee0adeb8353f4a1"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 60
+    },
+    "inputs": {
+      "A": {
+        "shape": [
+          60,
+          60
+        ],
+        "dtype": "float64"
+      },
+      "b": {
+        "shape": [
+          60
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      2.9733160378242474e-15,
+      8.881784197001252e-16
+    ],
+    "build_ns": 207361818,
+    "elapsed_ns": 253647181
+  },
+  "npbench-mandelbrot1-S": {
+    "file": "NPBench/mandelbrot1/S",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/mandelbrot1.json": "f1c7ac082a8702a2160d1a5414f85c02d6547ca9bb38b6972a6e794224329fcb",
+      "npbench/benchmarks/mandelbrot1/mandelbrot1.py": "63ca2e377db954ba8847cd6e836e7d430b60813a834fb0a710dc559b91b4f8cf",
+      "npbench/benchmarks/mandelbrot1/mandelbrot1_numpy.py": "ed08afaf85e29cbd852397c9b52e3af8c0d77f9284ea0186f659793cda2054bc",
+      "npbench/benchmarks/mandelbrot1/mandelbrot1_jax.py": "f111193eaff0a20f4b968e3f0d7ae3e33ef0c9087ed2cc1530abbf0a9f4b13b4"
+    },
+    "preset": "S",
+    "parameters": {
+      "xmin": -1.75,
+      "xmax": 0.25,
+      "XN": 125,
+      "ymin": -1.0,
+      "ymax": 1.0,
+      "YN": 125,
+      "maxiter": 60,
+      "horizon": 2.0
+    },
+    "inputs": {},
+    "reference_output_override": null,
+    "reference_output_indices": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      0.00015970178595381412,
+      0.0
+    ],
+    "build_ns": 152596296,
+    "elapsed_ns": 188580110
+  },
+  "npbench-mandelbrot2-S": {
+    "file": "NPBench/mandelbrot2/S",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/mandelbrot2.json": "a240494688a883e816767647e2f391a59aa50ffd400b619d295b9e4ea6e7b9a5",
+      "npbench/benchmarks/mandelbrot2/mandelbrot2.py": "63ca2e377db954ba8847cd6e836e7d430b60813a834fb0a710dc559b91b4f8cf",
+      "npbench/benchmarks/mandelbrot2/mandelbrot2_numpy.py": "8956d3195ee185717c0dab58e3f38854b8a2f99b2c5c81f166f6da2d825aaf10",
+      "npbench/benchmarks/mandelbrot2/mandelbrot2_jax.py": "2874c4b2f05953adad4fe39a5d7909dbd31c94849923de01475da0523df342c1"
+    },
+    "preset": "S",
+    "parameters": {
+      "xmin": -2.0,
+      "xmax": 0.5,
+      "XN": 200,
+      "ymin": -1.25,
+      "ymax": 1.25,
+      "YN": 200,
+      "maxiter": 40,
+      "horizon": 2.0
+    },
+    "inputs": {},
+    "reference_output_override": null,
+    "reference_output_indices": null,
+    "status": "validated",
+    "eligible": [
+      "add_bitcast_fusion",
+      "wrapped_broadcast",
+      "bitcast_transpose_fusion",
+      "bitcast_transpose_fusion.1"
+    ],
+    "max_abs_error": [
+      7.337735918533812e-10,
+      0.0
+    ],
+    "build_ns": 186735628,
+    "elapsed_ns": 230093016
+  },
+  "npbench-mlp-S": {
+    "file": "NPBench/mlp/S",
+    "sha256": "47aa748273107f50b24cfcd03dc2b85e7f5d8991d6fd8e37b792a54422eedfd6",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/mlp.json": "3ae90ac38652576f04d7f00886589f2972c628ecd0453f66ce6d6ec920dafa67",
+      "npbench/benchmarks/deep_learning/mlp/mlp.py": "ccc8602c55f67c97796ceb804fd50c92d407707ff33733e439dc16b2df48bf87",
+      "npbench/benchmarks/deep_learning/mlp/mlp_numpy.py": "011f61c685cc762428ca99b93be2c9722845b5cc00216f5b8983812c3ec86496",
+      "npbench/benchmarks/deep_learning/mlp/mlp_jax.py": "a651684a97a208c0998cae844a90d74a16dda30f33dfade115235713bb1eebe2"
+    },
+    "preset": "S",
+    "parameters": {
+      "C_in": 3,
+      "N": 8,
+      "S0": 30000,
+      "S1": 2000,
+      "S2": 2000
+    },
+    "inputs": {
+      "input": {
+        "shape": [
+          8,
+          3
+        ],
+        "dtype": "float32"
+      },
+      "w1": {
+        "shape": [
+          3,
+          30000
+        ],
+        "dtype": "float32"
+      },
+      "b1": {
+        "shape": [
+          30000
+        ],
+        "dtype": "float32"
+      },
+      "w2": {
+        "shape": [
+          30000,
+          2000
+        ],
+        "dtype": "float32"
+      },
+      "b2": {
+        "shape": [
+          2000
+        ],
+        "dtype": "float32"
+      },
+      "w3": {
+        "shape": [
+          2000,
+          2000
+        ],
+        "dtype": "float32"
+      },
+      "b3": {
+        "shape": [
+          2000
+        ],
+        "dtype": "float32"
+      }
+    },
+    "reference_output_override": null,
+    "reference_output_indices": null,
+    "initializer_legacy_seed": 23717,
+    "status": "validated",
+    "eligible": [
+      "broadcast_maximum_fusion.1"
+    ],
+    "max_abs_error": [
+      0.0
+    ],
+    "build_ns": 274411067,
+    "elapsed_ns": 1867438522
+  },
+  "npbench-nbody-S": {
+    "file": "NPBench/nbody/S",
+    "sha256": "b74bdd420f14ff9f844d01b5ca2a39a4679976ad3c16514bbbf9cb8717c9ab41",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/nbody.json": "d41913799372f65b952db33c735b0ccf18150a842f3ef0e802cec02f1eb5525d",
+      "npbench/benchmarks/nbody/nbody.py": "7d7d02c7d2c5d279e942451abb383df701f4c975b7399145807d18194455f5d4",
+      "npbench/benchmarks/nbody/nbody_numpy.py": "fa833f7d368e1cc93d957c8a9ec4f56edb6811441213319f7223f9fa5be93dde",
+      "npbench/benchmarks/nbody/nbody_jax.py": "ef910b00df041fa83b06da3d87c225c986b47390db1ce78cbe44cf15ed6fb5cd"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 25,
+      "tEnd": 2.0,
+      "dt": 0.05,
+      "softening": 0.1,
+      "G": 1.0
+    },
+    "inputs": {
+      "mass": {
+        "shape": [
+          25,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "pos": {
+        "shape": [
+          25,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "vel": {
+        "shape": [
+          25,
+          3
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      7.184510764091101e-09,
+      4.764419259117858e-08
+    ],
+    "build_ns": 277064549,
+    "elapsed_ns": 334048091
+  },
+  "npbench-nussinov-S": {
+    "file": "NPBench/nussinov/S",
+    "sha256": "c63b271ea62ecf282e1046ca2ad0833d5464193734b026b4406072e7b890d188",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/nussinov.json": "925a24fe400a1f8afebe26492566db8d121a4cf06a80908c39e499bc6f5e8959",
+      "npbench/benchmarks/polybench/nussinov/nussinov.py": "b163844dbe0f78cbc51a0cd7861c409b13ef36f6dee3875fdb2d1237f63dcb3f",
+      "npbench/benchmarks/polybench/nussinov/nussinov_numpy.py": "d1d58160ef4e1030790caa53ebbdccfe49fe3bc05cc1dadab7682a4ad751963e",
+      "npbench/benchmarks/polybench/nussinov/nussinov_jax.py": "5fde16ce654821c76f8033136566d6ba9e647bad12fecc81894abfaf6e19bb2f"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 40
+    },
+    "inputs": {
+      "seq": {
+        "shape": [
+          40
+        ],
+        "dtype": "int32"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      0.0
+    ],
+    "build_ns": 271796530,
+    "elapsed_ns": 322747575
+  },
+  "npbench-resnet-S": {
+    "file": "NPBench/resnet/S",
+    "sha256": "269164030b79c3d1c8de23d43abc152ef6ccdb8c4222c1748d22ec85ffaec94e",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/resnet.json": "b414d97ee86e2acbd0af26118976cb72f596587fd1f40dedf9fe8d1c59c5f48c",
+      "npbench/benchmarks/deep_learning/resnet/resnet.py": "e22e74a741af27c23776dc2a5740f8d55f9f6641115e8855a9fac5ff43945266",
+      "npbench/benchmarks/deep_learning/resnet/resnet_numpy.py": "fe68d78972ddb00afffa75fcb7146b4922aaef567398523d69b4911735613d2f",
+      "npbench/benchmarks/deep_learning/resnet/resnet_jax.py": "1e87d6700b4aa5de3567bc38aa37b0b965003f1343bc6713f258d2cd913c908a"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 8,
+      "W": 14,
+      "H": 14,
+      "C1": 32,
+      "C2": 8
+    },
+    "inputs": {
+      "input": {
+        "shape": [
+          8,
+          14,
+          14,
+          32
+        ],
+        "dtype": "float32"
+      },
+      "conv1": {
+        "shape": [
+          1,
+          1,
+          32,
+          8
+        ],
+        "dtype": "float32"
+      },
+      "conv2": {
+        "shape": [
+          3,
+          3,
+          8,
+          8
+        ],
+        "dtype": "float32"
+      },
+      "conv3": {
+        "shape": [
+          1,
+          1,
+          8,
+          32
+        ],
+        "dtype": "float32"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [
+      "add_maximum_fusion"
+    ],
+    "max_abs_error": [
+      6.198883056640625e-06
+    ],
+    "build_ns": 282587316,
+    "elapsed_ns": 341460943
+  },
+  "npbench-scattering_self_energies-S": {
+    "file": "NPBench/scattering_self_energies/S",
+    "sha256": "11274a0969794676371ef0c884264286bee2b6d06f6be2513c331c97d0156217",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/scattering_self_energies.json": "ec9931fb8652c6d97947f8c12e1c15e8616b838adc24d16931b83147e925deee",
+      "npbench/benchmarks/scattering_self_energies/scattering_self_energies.py": "01969bd18fa6bd1247d40c006bfd52f936b85a9448e2e59103aa1546097f9336",
+      "npbench/benchmarks/scattering_self_energies/scattering_self_energies_numpy.py": "3b9f53c9ca7618188fb63a25717a9ca79ddf8e5b56814c3f3ce9aff4f07d9a88",
+      "npbench/benchmarks/scattering_self_energies/scattering_self_energies_jax.py": "60e01cae0156d118031c29be47ebe08d2523a3c22563b31acc9bcfe86892650f"
+    },
+    "preset": "S",
+    "parameters": {
+      "Nkz": 2,
+      "NE": 4,
+      "Nqz": 2,
+      "Nw": 2,
+      "N3D": 2,
+      "NA": 6,
+      "NB": 2,
+      "Norb": 3
+    },
+    "inputs": {
+      "neigh_idx": {
+        "shape": [
+          6,
+          2
+        ],
+        "dtype": "int32"
+      },
+      "dH": {
+        "shape": [
+          6,
+          2,
+          2,
+          3,
+          3
+        ],
+        "dtype": "complex128"
+      },
+      "G": {
+        "shape": [
+          2,
+          4,
+          6,
+          3,
+          3
+        ],
+        "dtype": "complex128"
+      },
+      "D": {
+        "shape": [
+          2,
+          2,
+          6,
+          2,
+          2,
+          2
+        ],
+        "dtype": "complex128"
+      },
+      "Sigma": {
+        "shape": [
+          2,
+          4,
+          6,
+          3,
+          3
+        ],
+        "dtype": "complex128"
+      }
+    },
+    "reference_output_override": [
+      "Sigma"
+    ],
+    "reference_output_indices": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      4.264181500047145e-14
+    ],
+    "build_ns": 194033263,
+    "elapsed_ns": 242715188
+  },
+  "npbench-seidel_2d-S": {
+    "file": "NPBench/seidel_2d/S",
+    "sha256": "e64b19a6af6de76ff24c413a7538382e90be2c2f003ff677fe1377fed87876a6",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/seidel_2d.json": "751010a67e522776035752590eca3ce1d97cdab9c42d840c79353e8d7c74f44e",
+      "npbench/benchmarks/polybench/seidel_2d/seidel_2d.py": "b302105ee2841448c7e97a8d6e425d00a789da7c0a182673526669b7fec2fa3e",
+      "npbench/benchmarks/polybench/seidel_2d/seidel_2d_numpy.py": "64d05858e7ceada5baf9d9a8da302b45ef5a8e373b79a745f53856cfe123f195",
+      "npbench/benchmarks/polybench/seidel_2d/seidel_2d_jax.py": "08a1abf402191682098ca8b085f55844d0ab1124c5b345cbe478ee986bf5d685"
+    },
+    "preset": "S",
+    "parameters": {
+      "TSTEPS": 8,
+      "N": 50
+    },
+    "inputs": {
+      "A": {
+        "shape": [
+          50,
+          50
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      3.552713678800501e-14
+    ],
+    "build_ns": 199962404,
+    "elapsed_ns": 249004650
+  },
+  "npbench-spmv-S": {
+    "file": "NPBench/spmv/S",
+    "sha256": "78536f0468384e4b17d52d8184e655e41842f3f19ab1640ac66fe00b428f380e",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/spmv.json": "b84f85c0a7936f6afb7d26c925c9938956e99f8b753f8cf2ae85d6caf7c4bfb4",
+      "npbench/benchmarks/spmv/spmv.py": "fc9033e5c9ab5ec800a8f7c4993e1fdd59cc0a190a9c8ffd208896493b21b51d",
+      "npbench/benchmarks/spmv/spmv_numpy.py": "2c149b61bb15a5d396da19bd2167dc99a2017f6d5be2760a0c2f7afee4e5de2e",
+      "npbench/benchmarks/spmv/spmv_jax.py": "698a1b48e44f8e0af263279d614058b6655b84af08f0fb54ac3c00ab1d1c872f"
+    },
+    "preset": "S",
+    "parameters": {
+      "M": 4096,
+      "N": 4096,
+      "nnz": 8192
+    },
+    "inputs": {
+      "A_row": {
+        "shape": [
+          4097
+        ],
+        "dtype": "uint32"
+      },
+      "A_col": {
+        "shape": [
+          8192
+        ],
+        "dtype": "uint32"
+      },
+      "A_val": {
+        "shape": [
+          8192
+        ],
+        "dtype": "float64"
+      },
+      "x": {
+        "shape": [
+          4096
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      0.0
+    ],
+    "build_ns": 133045331,
+    "elapsed_ns": 467959997
+  },
+  "npbench-stockham_fft-S": {
+    "file": "NPBench/stockham_fft/S",
+    "sha256": "377fdcd6a98456e342bb04a86f18f6b4fd12862c174606869334cb1f8a3c2615",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/stockham_fft.json": "e458c7fc433c731040c2fb5c227facec919dbd44836e0512fac00b28b600b46a",
+      "npbench/benchmarks/stockham_fft/stockham_fft.py": "272b3b374ed6e626c73940548a5474ac617638a6da00acd20e1f95b57cf72db2",
+      "npbench/benchmarks/stockham_fft/stockham_fft_numpy.py": "7a22215a77cd9d7160af1d98073907e70e9d740ea6d8771867f4929f8d88e106",
+      "npbench/benchmarks/stockham_fft/stockham_fft_jax.py": "25cc5bdedbc4ef8988535cea36db5a59a43b3f1ba87e394a901de7e836c88055"
+    },
+    "preset": "S",
+    "parameters": {
+      "R": 2,
+      "K": 15
+    },
+    "inputs": {
+      "x": {
+        "shape": [
+          32768
+        ],
+        "dtype": "complex128"
+      },
+      "y": {
+        "shape": [
+          32768
+        ],
+        "dtype": "complex128"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [
+      "multiply_bitcast_fusion.14",
+      "multiply_bitcast_fusion.13",
+      "multiply_bitcast_fusion.12",
+      "multiply_bitcast_fusion.11",
+      "multiply_bitcast_fusion.10",
+      "multiply_bitcast_fusion.9",
+      "multiply_bitcast_fusion.8",
+      "multiply_bitcast_fusion.7",
+      "multiply_bitcast_fusion.6",
+      "multiply_bitcast_fusion.5",
+      "multiply_bitcast_fusion.4",
+      "multiply_bitcast_fusion.3",
+      "multiply_bitcast_fusion.2",
+      "multiply_bitcast_fusion.1",
+      "multiply_bitcast_fusion"
+    ],
+    "max_abs_error": [
+      7.553172887309252e-14
+    ],
+    "build_ns": 424379597,
+    "elapsed_ns": 497342361
+  },
+  "npbench-symm-S": {
+    "file": "NPBench/symm/S",
+    "sha256": "32e7f7e1a7053c7a73e5a800e7705c6b8e3fcaa7ea7383106b01f65f54c4f14c",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/symm.json": "7d5cfb6d33f9908a1b23e10000c0d7d1cef3004cd246c117cf4a4c81c8eae7c9",
+      "npbench/benchmarks/polybench/symm/symm.py": "26f172faa531712450ccf9a108edfbf92c5937a6a97407040f7fca0bbcaabbf4",
+      "npbench/benchmarks/polybench/symm/symm_numpy.py": "f0af8f7f60688dcc6bc2060568d3873d978acf421728363f4157ee5094e245ae",
+      "npbench/benchmarks/polybench/symm/symm_jax.py": "86d56b3ea45c75844c92a19130ce4e708c86b8167e87eaccdc76ad23e97cbb79"
+    },
+    "preset": "S",
+    "parameters": {
+      "M": 40,
+      "N": 50
+    },
+    "inputs": {
+      "alpha": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "beta": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "C": {
+        "shape": [
+          40,
+          50
+        ],
+        "dtype": "float64"
+      },
+      "A": {
+        "shape": [
+          40,
+          40
+        ],
+        "dtype": "float64"
+      },
+      "B": {
+        "shape": [
+          40,
+          50
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      8.526512829121202e-14
+    ],
+    "build_ns": 235057600,
+    "elapsed_ns": 278624220
+  },
+  "npbench-syr2k-S": {
+    "file": "NPBench/syr2k/S",
+    "sha256": "058f386582a01e33ae876d0ee11310edd1cd35eb1601b56e783c892d412acd91",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/syr2k.json": "d5e30c96f8ad3f13738373ca3ebcad40181931ed7d9a717d7cbf47a55611e19f",
+      "npbench/benchmarks/polybench/syr2k/syr2k.py": "753ac0bcf847ba99eff7d1720d305ae51f478e5854cd62f795749bf88928e9bb",
+      "npbench/benchmarks/polybench/syr2k/syr2k_numpy.py": "9ed7b19e7522aba932a214ca2c81aa10936d4743212f9df06f0cc9e388c5fced",
+      "npbench/benchmarks/polybench/syr2k/syr2k_jax.py": "3d4c7add1fdab1bf79d36841e673b7059b626b7fbbd0060d0079c87b0270c9ab"
+    },
+    "preset": "S",
+    "parameters": {
+      "M": 35,
+      "N": 50
+    },
+    "inputs": {
+      "alpha": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "beta": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "C": {
+        "shape": [
+          50,
+          50
+        ],
+        "dtype": "float64"
+      },
+      "A": {
+        "shape": [
+          50,
+          35
+        ],
+        "dtype": "float64"
+      },
+      "B": {
+        "shape": [
+          50,
+          35
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      1.0658141036401503e-14
+    ],
+    "build_ns": 161895911,
+    "elapsed_ns": 204785107
+  },
+  "npbench-syrk-S": {
+    "file": "NPBench/syrk/S",
+    "sha256": "45d3f092ae6470d3544eb9ab56a1bc274c395f4d55739fad8cab21f9b965b455",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/syrk.json": "be6fd791ec91d479d845e318aba99c4694396c8bb4c4ec7c07b3b143d51cfd59",
+      "npbench/benchmarks/polybench/syrk/syrk.py": "06b96e08e2fb4926e04958ad3d465756eb52d43d347c35f976962a066c1f6e62",
+      "npbench/benchmarks/polybench/syrk/syrk_numpy.py": "4918fbe078a0e2b49d98ddec35d7565d7457a9601ab9794dbe7c7d9edddbc696",
+      "npbench/benchmarks/polybench/syrk/syrk_jax.py": "7e2b0de59e8626302439bdab9d5a8474abda141d69a3a8db75230666c0b831d0"
+    },
+    "preset": "S",
+    "parameters": {
+      "M": 50,
+      "N": 70
+    },
+    "inputs": {
+      "alpha": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "beta": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "C": {
+        "shape": [
+          70,
+          70
+        ],
+        "dtype": "float64"
+      },
+      "A": {
+        "shape": [
+          70,
+          50
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      1.0658141036401503e-14
+    ],
+    "build_ns": 152069561,
+    "elapsed_ns": 189196462
+  },
+  "npbench-trisolv-S": {
+    "file": "NPBench/trisolv/S",
+    "sha256": "e39c026e40b50f35ea8ef24edcf2b56538683e51959ffb67cb857f741c77a9b4",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/trisolv.json": "a7c8544354547a8631650c3e0c1e553f989a16ec0f1099e88ffdec593c36590f",
+      "npbench/benchmarks/polybench/trisolv/trisolv.py": "c03d12412cca68ccf07b8937006fa0512b9c44b5cd03f039d10e2f1a8688e59c",
+      "npbench/benchmarks/polybench/trisolv/trisolv_numpy.py": "43918e774696ca7eca75081fa8f2f6eb3b4752a1ea93b2be50526eddcd121234",
+      "npbench/benchmarks/polybench/trisolv/trisolv_jax.py": "a4fb3ace96853cb437eaf267023bc95454fbaddff0137b9febc2f6b6775b30d3"
+    },
+    "preset": "S",
+    "parameters": {
+      "N": 2000
+    },
+    "inputs": {
+      "L": {
+        "shape": [
+          2000,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "x": {
+        "shape": [
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "b": {
+        "shape": [
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": [
+      "x"
+    ],
+    "reference_output_indices": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      7.954192859926934e-13
+    ],
+    "build_ns": 152963124,
+    "elapsed_ns": 1840033157
+  },
+  "npbench-trmm-S": {
+    "file": "NPBench/trmm/S",
+    "sha256": "0f37c7dd8fe5ff0e1a4db9e93bf3b5dee40615eb8b027148f469a26116984d4b",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/trmm.json": "dedbccd5ff97008860b007ac9c8740c3570fbd61dde77f19bab457476eb60ebb",
+      "npbench/benchmarks/polybench/trmm/trmm.py": "e9b842ecc52a1afe2cb2f00c87f4549a68d949c68fe903cfcaec2086b2ed66c9",
+      "npbench/benchmarks/polybench/trmm/trmm_numpy.py": "2dfebb51d02a3401333c7d25fa119c7f4308a3c9dc367479c7e43a13f91d8867",
+      "npbench/benchmarks/polybench/trmm/trmm_jax.py": "8084ea40c8fad25139c671b9f5aae24009584b2ab96159fc599ac2303f94c90f"
+    },
+    "preset": "S",
+    "parameters": {
+      "M": 65,
+      "N": 80
+    },
+    "inputs": {
+      "alpha": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "A": {
+        "shape": [
+          65,
+          65
+        ],
+        "dtype": "float64"
+      },
+      "B": {
+        "shape": [
+          65,
+          80
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "status": "validated",
+    "eligible": [],
+    "max_abs_error": [
+      1.7763568394002505e-14
+    ],
+    "build_ns": 117406828,
+    "elapsed_ns": 156107141
+  },
+  "npbench-vadv-S": {
+    "file": "NPBench/vadv/S",
+    "sha256": "0f076a56470f9f637964bde060b17622e565539727af4e048e6e34f2ecbb4704",
+    "upstream_revision": "f2d7f27d87ba4881991e62c18a607aa6ba52b260",
+    "source_hashes": {
+      "bench_info/vadv.json": "285b21f55fea4fe8afc09dfecb9b09b3fc2b06b817d1f3ac509ffff02f7f0ad2",
+      "npbench/benchmarks/weather_stencils/vadv/vadv.py": "d1bbf876718f9a8c3c7bc6bc19dc692da325dfda10d61f7b78c6681b9c350f49",
+      "npbench/benchmarks/weather_stencils/vadv/vadv_numpy.py": "de00832697ee07e5a310d789e0fdbea4b1a70e963fb92bc9365d9cef2610f195",
+      "npbench/benchmarks/weather_stencils/vadv/vadv_jax.py": "7f57d069b9440ebe2ad874f2e95b1c8ca6874ebdf46c5ed6b0f9522f63616ab8"
+    },
+    "preset": "S",
+    "parameters": {
+      "I": 60,
+      "J": 60,
+      "K": 40
+    },
+    "inputs": {
+      "utens_stage": {
+        "shape": [
+          60,
+          60,
+          40
+        ],
+        "dtype": "float64"
+      },
+      "u_stage": {
+        "shape": [
+          60,
+          60,
+          40
+        ],
+        "dtype": "float64"
+      },
+      "wcon": {
+        "shape": [
+          61,
+          60,
+          40
+        ],
+        "dtype": "float64"
+      },
+      "u_pos": {
+        "shape": [
+          60,
+          60,
+          40
+        ],
+        "dtype": "float64"
+      },
+      "utens": {
+        "shape": [
+          60,
+          60,
+          40
+        ],
+        "dtype": "float64"
+      }
+    },
+    "reference_output_override": null,
+    "reference_output_indices": [
+      3
+    ],
+    "status": "validated",
+    "eligible": [
+      "bitcast_pad_fusion.1",
+      "bitcast_pad_fusion"
+    ],
+    "max_abs_error": [
+      3.8377523381427636e-11
+    ],
+    "build_ns": 285486839,
+    "elapsed_ns": 363564934
+  }
+}

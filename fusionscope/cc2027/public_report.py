@@ -7,20 +7,29 @@ from pathlib import Path
 from fusionscope.hlo import Module
 from fusionscope.cc2027.diagnostic_budget import audit
 from fusionscope.cc2027.differential_screen import evaluate
-from fusionscope.cc2027.npbench_adapter import CASES, LARGE_CASES, REVISION
+from fusionscope.cc2027.npbench_adapter import CASES, LARGE_CASES, EXTENDED_CASES, REVISION
 
 
 def report(root):
     inventory = json.loads((root / 'inventory/summary.json').read_text())
-    cases = LARGE_CASES if set(inventory) == set(LARGE_CASES) else CASES
-    if set(inventory) != set(cases):
+    cases = next((cases for cases in (CASES, LARGE_CASES, EXTENDED_CASES)
+                  if set(inventory) == set(cases)), None)
+    if cases is None:
         raise ValueError('Public inventory is incomplete')
     output = {}
     for case in cases:
         entry = inventory[case]
+        if entry['status'] != 'validated' and cases == EXTENDED_CASES:
+            output[case] = {**entry, 'eligible': None,
+                           'status': 'reference_validation_failed' if entry['status'] == 'failed'
+                           else 'preflight_incomplete'}
+            continue
         if entry['status'] != 'validated' or entry['upstream_revision'] != REVISION:
             raise ValueError(f'Unresolved correctness failure: {case}')
         provenance = {key: entry[key] for key in ('parameters', 'source_hashes', 'sha256', 'inputs', 'max_abs_error')}
+        for key in ('reference_output_override', 'reference_output_indices'):
+            if case in EXTENDED_CASES and entry.get(key) is not None:
+                provenance[key] = entry[key]
         provenance['eligible'] = len(entry['eligible'])
         module = Module((root / 'inventory' / case / 'native.hlo').read_text())
         provenance['entry_operations'] = dict(Counter(op.kind for op in module.comps[module.entry]))
