@@ -11,7 +11,7 @@ TAPS = {
 }
 
 
-def program(model, diagnostic=False):
+def program(model, diagnostic=False, *, packed_classifier=False):
     import jax
     import jax.numpy as jnp
 
@@ -75,7 +75,8 @@ def program(model, diagnostic=False):
     def request(image, params):
         x, taps = forward(image, params)
         x = jnp.mean(x, axis=(1, 2))
-        logits = x @ params["fc.weight"].T + params["fc.bias"]
+        weight = params["fc.weight"]
+        logits = x @ (weight if packed_classifier else weight.T) + params["fc.bias"]
         values = tuple(taps[name] for name in TAPS[model])
         if diagnostic:
             return logits, values
