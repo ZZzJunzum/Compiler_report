@@ -44,7 +44,7 @@ def analyze(path, candidates, calls):
     return {"ranked_fusions": covered, "candidate_count": len(candidates), "requests": requests}
 
 
-def run(case, assets, out, calls, *, global_only=False):
+def run(case, assets, out, calls, *, global_only=False, native_only=False):
     import jax
 
     jax.config.update("jax_enable_compilation_cache", False)
@@ -60,9 +60,10 @@ def run(case, assets, out, calls, *, global_only=False):
     candidates = rankings(hlo)["tasks"]
     eligible = reduction_candidates(hlo)
     lanes = {"native": native}
-    if len(eligible) == 1 and not global_only:
+    if len(eligible) == 1 and not global_only and not native_only:
         lanes["target-off"] = compile_mode(jax, make, inputs, "target-off", eligible[0])[0]
-    lanes["pass-off"] = compile_mode(jax, make, inputs, "pass-off")[0]
+    if not native_only:
+        lanes["pass-off"] = compile_mode(jax, make, inputs, "pass-off")[0]
     result = {"case": case, "candidates": candidates, "selected": eligible, "lanes": {}}
     for key, executable in lanes.items():
         folder = out / key
@@ -86,6 +87,8 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS, *REPLICATION_REQUESTS, "maxabs-large-heavy", "bert-attention-s16"), required=True)
     parser.add_argument("--calls", type=int, default=20)
-    parser.add_argument("--global-only", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--global-only", action="store_true")
+    modes.add_argument("--native-only", action="store_true")
     args = parser.parse_args()
-    run(args.case, args.assets, args.out, args.calls, global_only=args.global_only)
+    run(args.case, args.assets, args.out, args.calls, global_only=args.global_only, native_only=args.native_only)

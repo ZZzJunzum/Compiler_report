@@ -157,7 +157,7 @@ def audit(out, lanes):
     return result
 
 
-def run(case, assets, out, process, capture, candidates=None):
+def run(case, assets, out, process, capture, candidates=None, *, scoped_only=False):
     import jax
     import numpy as np
 
@@ -173,8 +173,10 @@ def run(case, assets, out, process, capture, candidates=None):
     if not targets:
         raise ValueError(f"No partitioned fusions in {case}")
     out.mkdir(parents=True)
-    configs = {"native": "native", "native-repeat": "native", "pass-off": "pass-off",
-               **{key: "target-off" for key in targets}}
+    configs = {"native": "native", "native-repeat": "native"}
+    if not scoped_only:
+        configs["pass-off"] = "pass-off"
+    configs.update(dict.fromkeys(targets, "target-off"))
     rng = random.Random(75401 + process)
     order = list(configs)
     rng.shuffle(order)
@@ -214,6 +216,8 @@ def run(case, assets, out, process, capture, candidates=None):
               "affinity": sorted(os.sched_getaffinity(0)), "ranking": ranked}
     if candidates is not None:
         record["measured_candidates"] = targets
+    if scoped_only:
+        record["scoped_only"] = True
     if capture:
         record["audit"] = audit(out, configs)
     else:
@@ -254,7 +258,10 @@ def summarize(root, transfer=False, cases=None):
         recorded = json.loads((capture / "run.json").read_text())
         ranked = rankings((capture / "native.hlo").read_text())
         targets = measured_candidates(ranked, recorded.get("measured_candidates"))
-        labels = ["native", "native-repeat", "pass-off", *targets]
+        labels = ["native", "native-repeat"]
+        if not recorded.get("scoped_only"):
+            labels.append("pass-off")
+        labels.extend(targets)
         code = audit(capture, labels)
         if recorded["audit"] != code or recorded["ranking"] != ranked:
             raise ValueError(f"Audit differs for {case}")
@@ -266,6 +273,7 @@ def summarize(root, transfer=False, cases=None):
             digest = hashlib.sha256((folder / "input.mlir").read_bytes()).hexdigest()
             if (record["case"] != case or record["process"] != i or record["ranking"] != ranked
                     or record.get("measured_candidates") != recorded.get("measured_candidates")
+                    or record.get("scoped_only") != recorded.get("scoped_only")
                     or record["sha256"] != recorded["sha256"] or record["affinity"] != recorded["affinity"]
                     or record.get("source_count_mismatched_locations")
                     != recorded.get("source_count_mismatched_locations")
@@ -319,7 +327,10 @@ if __name__ == "__main__":
     parser.add_argument("--transfer", action="store_true")
     parser.add_argument("--only", action="append", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS, *REPLICATION_REQUESTS))
     parser.add_argument("--candidate", action="append", help="Measure only these fusions in a follow-up")
+    parser.add_argument("--scoped-only", action="store_true", help="Skip whole-pass controls in a scoped verification")
     args = parser.parse_args()
+    if args.scoped_only and not args.candidate:
+        parser.error("--scoped-only requires a candidate prefix")
     if args.candidate and not args.case:
         parser.error("--candidate requires --case")
     if args.only and (not args.transfer or args.case or args.coverage):
@@ -327,6 +338,6 @@ if __name__ == "__main__":
     if args.coverage:
         coverage(args.assets, args.out)
     elif args.case:
-        run(args.case, args.assets, args.out, args.process, args.audit, args.candidate)
+        run(args.case, args.assets, args.out, args.process, args.audit, args.candidate, scoped_only=args.scoped_only)
     else:
         print(json.dumps(summarize(args.out, transfer=args.transfer, cases=args.only), indent=2, allow_nan=False))
