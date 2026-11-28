@@ -1,6 +1,7 @@
 """Generate supplementary rows from the verified CC result summaries."""
 import json
 from pathlib import Path
+from statistics import median
 
 PAPER = Path(__file__).resolve().parent
 RESULTS = PAPER.parent / "results/cc2027/partition"
@@ -52,6 +53,25 @@ def replication_rows():
 
 def main():
     write("replication", replication_rows())
+    rows = []
+    for host, result in load("classifier-layout").items():
+        label = "AMD" if host == "amd" else "Intel"
+        values = (result["native_ns"], median(result["paired_savings_ns"]), result["alias_floor_ns"],
+                  result["pack_ns"], result["build_delta_ns"])
+        rows.append(" & ".join((label, *(ms(value) for value in values))))
+    write("classifier", rows)
+    rows = []
+    for host, cases in load("diagnosis-walltime").items():
+        label = "AMD" if host == "amd" else "Intel"
+        for case, methods in cases.items():
+            name = {"regnetx-400mf-logits": "RegNetX logits", "squeezenet11-logits": "SqueezeNet logits"}[case]
+            cells = [label, name]
+            for method in ("native", "differential"):
+                trials = methods[method]
+                cells.extend((f"{median(row['total_ns'] for row in trials) / 1e9:.2f}",
+                              f"{sum(bool(row['resolved']) for row in trials)}/{len(trials)}"))
+            rows.append(" & ".join(cells))
+    write("walltime", rows)
     fresh = load("screen-fresh")
     rows = []
     for host, requests in fresh["requests"].items():

@@ -1,0 +1,48 @@
+{
+  "amd": {
+    "native_ns": 4008913.0,
+    "paired_savings_ns": [
+      679332.0,
+      943851.0,
+      827071.5,
+      752756.5,
+      1170327.0
+    ],
+    "alias_floor_ns": 18450.0,
+    "native_rebuild_ns": -3264.5,
+    "pack_ns": 3999918,
+    "build_delta_ns": -4028308,
+    "classifier_transposes": {
+      "native": {
+        "transpose_copy_fusion": 2
+      },
+      "native-repeat": {
+        "transpose_copy_fusion": 2
+      },
+      "packed": {}
+    }
+  },
+  "intel": {
+    "native_ns": 8939872.5,
+    "paired_savings_ns": [
+      1882068.0,
+      2114548.5,
+      1913069.5,
+      1815786.5,
+      1714438.0
+    ],
+    "alias_floor_ns": 104285.5,
+    "native_rebuild_ns": 90736.5,
+    "pack_ns": 9016914,
+    "build_delta_ns": -30419676,
+    "classifier_transposes": {
+      "native": {
+        "transpose_copy_fusion": 2
+      },
+      "native-repeat": {
+        "transpose_copy_fusion": 2
+      },
+      "packed": {}
+    }
+  }
+}

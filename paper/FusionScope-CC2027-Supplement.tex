@@ -113,7 +113,7 @@ ResNet-18, batch one & 51,403,436 & 4,014,096 & 1199.5 & 1200 & 1188.5\\
 The four traced cases preserve their static scheduled entry order across variants. All four cases have zero explicit entry HLO copies. The buffer plans report reserved bytes. They do not measure memory traffic. The worker counts include activity outside the selected fusion and can vary even with code-identical scoped and native lanes.
 
 \begin{evidencetable}
-\caption{Native selection and assignment on the same Intel core mask across unmodified JAX/JAXLIB versions. Entries report the number of eligible fusions, their task counts, and the total number of partitioned entry kernels.}
+\caption{Native selection and assignment on the same Intel core mask across unmodified JAX/JAXLIB versions. Entries report the number of eligible fusions, their task counts, and the total number of partitioned entry kernels. \emph{None} indicates zero eligible fusions.}
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
 \toprule
@@ -142,7 +142,7 @@ Request & Native tasks & Scoped $-$ Native & PassOff $-$ Scoped & Floor\\
 The shape and architecture follow-up runs six complete requests on both hosts. For a prefix $P$, recovery is the largest resolved slowdown among $P$ divided by the largest resolved slowdown in the same sweep. The score is zero when no cap in the prefix resolves and the reference sweep resolves at least one. Automatic abstention spends zero builds.
 
 \begin{evidencetable}
-\caption{Shape and architecture transfer. Cells show recovery fractions with one / three scoped builds. The last column is the strongest first-sweep cap in milliseconds. An abstention spends zero builds.}
+\caption{Shape and architecture transfer. Cells show recovery fractions with one / three scoped builds. The last column is the strongest first-sweep cap in milliseconds. The selector abstains if it lacks a unique, natively partitioned auxiliary candidate.}
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabularx}{\linewidth}{@{}llYYYYYY@{}}
 \toprule
@@ -158,6 +158,16 @@ The batch-four MobileNetV2 first-sweep winners fall below the alias floor when r
 \includegraphics[width=\linewidth]{paper/cc_figures/screen-tradeoff.pdf}
 \caption{Recovery and measured build plus capture/export cost for native and differential profiling at two, three, and five comparison builds, indicated by the point labels. Panel (a) uses eight completed prespecified host/request cohorts. Panel (b) uses twelve earlier shape and architecture cohorts, including the batch-four MobileNetV2 first sweeps. The points summarize the cohorts, with no uncertainty bars.}
 \end{evidencefigure}
+
+\begin{evidencetable}
+\caption{Moving the ShuffleNetV2 classifier transpose out of the request. Paired savings and the alias floor are in milliseconds. Packing is a one-time host conversion. All five processes show positive savings on each host.}
+\begin{tabularx}{\linewidth}{@{}lYYYYY@{}}
+\toprule
+Host & Native (ms) & Savings (ms) & Floor (ms) & Pack (ms) & Build delta (ms)\\
+\midrule
+\input{paper/cc2027_supp_classifier.tex}
+\end{tabularx}
+\end{evidencetable}
 
 \clearpage
 \section{Frozen comparison and independent confirmation}
@@ -206,7 +216,7 @@ On both hosts the BERT prefixes share the cap for \texttt{wrapped\_reduce-window
 \section{Replication and offline replay}
 The follow-up uses a new four-core mask per host. We repeat the MobileNetV2 batch-one auxiliary request and test two new logits-only interfaces on fixed fixtures. Each row uses 20 profiled calls per executable, a full cap sweep, and five fresh timing processes.
 \begin{evidencetable}
-\caption{Follow-up with a three-build budget. Floor, signed independent native rebuild difference, and strongest resolved slowdown are in milliseconds. Recovery is percent of the same cohort's full-sweep reference.}
+\caption{Follow-up with a three-build budget. Floor, signed independent native rebuild difference, and strongest resolved slowdown are in milliseconds. Recovery is percent of the same cohort's full-sweep reference. A sweep with no resolved positive cap has undefined recovery.}
 \begin{tabularx}{\linewidth}{@{}Xlrrrrrr@{}}
 \toprule
 Request & Host & Caps & Floor & Rebuild & Best & Native & Diff.\\
@@ -215,37 +225,21 @@ Request & Host & Caps & Floor & Rebuild & Best & Native & Diff.\\
 \end{tabularx}
 \end{evidencetable}
 
-Extract \texttt{cc-differential-screen.zip} to replay the eight fresh sweeps and four independent confirmations listed in \texttt{availability.json}. The archive provides input StableHLO, native scheduled HLO, timing and build records, audit files, and sanitized native and pass-off Perfetto traces. Confirmation also includes the prefixes saved before scoped timing.
-
-Extract \texttt{cc-benchmark-expansion.zip} for the earlier shape and architecture cohorts used in the retrospective replay. Both archives operate on recorded data and the commands work without access to the benchmark CPUs or an XLA build.
-
 \begin{evidencetable}
-\caption{Replay outputs and verification steps. The two archives should be extracted into separate directories.}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
+\caption{Wall time to complete a diagnostic at three comparison builds. Each method has three trials. Cells give median seconds and the number of trials that return at least one resolved cap. A zero count means the trials completed and no cap met the timing criterion.}
+\begin{tabularx}{\linewidth}{@{}llYYYY@{}}
 \toprule
-Output & Verification\\
+& & \multicolumn{2}{c}{Native profiling} & \multicolumn{2}{c}{Differential profiling}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Host & Request & Seconds & Resolved & Seconds & Resolved\\
 \midrule
-\texttt{fresh.json} & Recomputes five process summaries and artifact checks for each completed cohort, reconstructs fusion spans from both traces, and scores each ranking prefix.\\
-\texttt{confirmation.json} & Reconstructs both prefixes from the saved traces, verifies their exact ordered union against the measured candidates, and recomputes resolved effects.\\
-\texttt{retrospective.json} & Uses traces and complete scoped sweeps from the earlier benchmark archive to rescore the twelve shape and architecture cohorts.\\
-\bottomrule
+\input{paper/cc2027_supp_walltime.tex}
 \end{tabularx}
 \end{evidencetable}
 
-From the differential-profile extraction directory, run the following with Python 3. Replace \texttt{../benchmark} with the path of the extracted earlier benchmark archive.
-\begin{verbatim}
-python -m fusionscope.cc2027.differential_screen . \
-    --panel fresh --availability availability.json > actual-fresh.json
-python -m fusionscope.cc2027.differential_screen . \
-    --panel confirmation --availability availability.json > actual-confirmation.json
-python -m fusionscope.cc2027.differential_screen ../benchmark \
-    --panel retrospective > actual-retrospective.json
-cmp fresh.json actual-fresh.json
-cmp confirmation.json actual-confirmation.json
-cmp retrospective.json actual-retrospective.json
-\end{verbatim}
+The elapsed time includes fixture setup, compilation and profiling, trace analysis, one scope audit, five fresh processes with output checks, and verification. The native and differential workflows test three and two scoped caps respectively. Both include the independent native rebuild and three alias controls.
 
-The follow-up archives, \texttt{cc-screen-replication-amd.zip} and \texttt{cc-screen-replication-intel.zip}, each replay three full sweeps. Extract them separately and use the \texttt{--case} commands in their README files to reconstruct each table entry.
+Each anonymous archive includes the exact replay commands and expected JSON. Extract archives separately. The differential-screen archive replays the frozen profiles and confirmations. For retrospective recovery, pass the extracted benchmark-expansion directory to the same driver. The follow-up archives replay the additional sweeps, diagnosis outcomes, and classifier layout experiment.
 
 \paragraph{Applicability.} The version comparison tests selection and annotation differences on the same hardware. The intervention timings use one patched release. The local cap can reduce a native proposal, and no result in this supplement tests increasing it. Under a noisy timing floor, the procedure can still verify scope at the code level while leaving the request effect unresolved. Consequently, differences among costs and recovery scores are reported for the measured requests and allocations.
 
