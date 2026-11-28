@@ -1,0 +1,82 @@
+"""Load unchanged, revision-pinned NPBench JAX kernels and NumPy references."""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+
+REVISION = "f2d7f27d87ba4881991e62c18a607aa6ba52b260"
+NAMES = ("softmax", "compute", "arc_distance", "go_fast", "atax", "bicg", "mvt",
+         "gesummv", "gemm", "k2mm", "k3mm", "doitgen", "hdiff", "covariance",
+         "correlation", "jacobi_2d")
+CASES = tuple(f"npbench-{name}-S" for name in NAMES)
+
+
+def module(path):
+    spec = importlib.util.spec_from_file_location("npbench_" + path.stem, path)
+    result = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(result)
+    return result
+
+
+def request(case, assets):
+    import jax
+    import numpy as np
+
+    if case not in CASES:
+        raise ValueError(f"Unfrozen public case: {case}")
+    jax.config.update("jax_enable_x64", True)
+    name = case.removeprefix("npbench-").removesuffix("-S")
+    root = assets / "npbench"
+    revision = (root / "REVISION").read_text().strip()
+    if revision != REVISION:
+        raise ValueError("NPBench revision differs from the frozen source")
+    config_path = root / "bench_info" / f"{name}.json"
+    config = json.loads(config_path.read_text())["benchmark"]
+    directory = root / "npbench/benchmarks" / config["relative_path"]
+    paths = [config_path, directory / f'{config["module_name"]}.py',
+             directory / f'{config["module_name"]}_numpy.py',
+             directory / f'{config["module_name"]}_jax.py']
+    hashes = {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+    parameters = config["parameters"]["S"]
+    init = config["init"]
+    initialized = getattr(module(paths[1]), init["func_name"])(*(parameters[key] for key in init["input_args"]))
+    initialized = (initialized,) if len(init["output_args"]) == 1 else initialized
+    values = {**parameters, **dict(zip(init["output_args"], initialized, strict=True))}
+    names = config["input_args"]
+    # The scalar shape/loop parameters stay static; input arrays and floating
+    # scalar coefficients are passed to XLA as runtime arguments.
+    dynamic = [key for key in names if isinstance(values[key], (np.ndarray, np.generic))]
+    input_arrays = tuple(np.asarray(values[key]) for key in dynamic)
+    input_hash = hashlib.sha256()
+    for key, array in zip(dynamic, input_arrays, strict=True):
+        input_hash.update(key.encode())
+        input_hash.update(str((array.shape, str(array.dtype))).encode())
+        input_hash.update(np.ascontiguousarray(array).tobytes())
+    reference_values = {key: value.copy() if isinstance(value, np.ndarray) else value for key, value in values.items()}
+    reference_fn = getattr(module(paths[2]), config["func_name"])
+    reference = reference_fn(*(reference_values[key] for key in names))
+    if reference is None:
+        # Upstream doitgen mutates A but its JSON output_args is empty.
+        output_names = config["output_args"] or (["A"] if name == "doitgen" else [])
+        if not output_names:
+            raise ValueError("NumPy reference has no declared or known in-place outputs")
+        reference = tuple(reference_values[key] for key in output_names)
+    elif not isinstance(reference, tuple):
+        reference = (reference,)
+    reference = tuple(np.asarray(value) for value in reference)
+    kernel = getattr(module(paths[3]), config["func_name"])
+
+    def forward(*args):
+        data = {**values, **dict(zip(dynamic, args, strict=True))}
+        result = kernel(*(data[key] for key in names))
+        return result if isinstance(result, tuple) else (result,)
+
+    provenance = {
+        "file": f"NPBench/{name}/S", "sha256": input_hash.hexdigest(),
+        "upstream_revision": revision, "source_hashes": hashes, "preset": "S",
+        "parameters": parameters,
+        "inputs": {key: {"shape": list(a.shape), "dtype": str(a.dtype)}
+                   for key, a in zip(dynamic, input_arrays, strict=True)},
+        "reference_output_override": ["A"] if name == "doitgen" else None,
+    }
+    return provenance, jax.device_put(input_arrays), forward, reference

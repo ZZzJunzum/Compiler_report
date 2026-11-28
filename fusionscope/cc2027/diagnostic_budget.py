@@ -12,6 +12,7 @@ from itertools import combinations
 from statistics import median
 from time import perf_counter_ns
 
+from fusionscope.cc2027.npbench_adapter import CASES as PUBLIC_CASES
 from fusionscope.cc2027.efficientnet_request import CASE as EFFICIENTNET_CASE
 from fusionscope.cc2027.partition_probe import (
     ALIASES, compile_mode, model_request, partition_count, reduction_candidates, structure,
@@ -34,6 +35,10 @@ def save(path, record):
 
 
 def request(case, assets):
+    if case in PUBLIC_CASES:
+        from fusionscope.cc2027.npbench_adapter import request as public_request
+
+        return public_request(case, assets)
     if case == EFFICIENTNET_CASE:
         from fusionscope.cc2027.efficientnet_request import request as efficientnet
 
@@ -211,10 +216,10 @@ def run(case, assets, out, process, capture, candidates=None, *, scoped_only=Fal
                 raise ValueError(f"Unexpected HLO scope for {lane}")
         errors = []
         for index, (got, want) in enumerate(zip(jax.device_get(executable(*inputs)), reference, strict=True)):
-            dtype = np.float32 if index == 0 else np.int32
+            dtype = want.dtype if case in PUBLIC_CASES else (np.float32 if index == 0 else np.int32)
             if got.dtype != dtype or got.shape != want.shape:
                 raise ValueError(f"Output type or shape differs for {lane}/{index}")
-            if index == 0:
+            if index == 0 or (case in PUBLIC_CASES and np.issubdtype(want.dtype, np.floating)):
                 np.testing.assert_allclose(got, want, atol=3e-4, rtol=3e-4)
             else:
                 np.testing.assert_array_equal(got, want)
@@ -331,12 +336,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--assets", type=Path)
-    parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS, *REPLICATION_REQUESTS))
+    parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS, *REPLICATION_REQUESTS, *PUBLIC_CASES))
     parser.add_argument("--process", type=int, choices=range(PROCESSES), default=0)
     parser.add_argument("--audit", action="store_true")
     parser.add_argument("--coverage", action="store_true")
     parser.add_argument("--transfer", action="store_true")
-    parser.add_argument("--only", action="append", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS, *REPLICATION_REQUESTS))
+    parser.add_argument("--only", action="append", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS, *REPLICATION_REQUESTS, *PUBLIC_CASES))
     parser.add_argument("--candidate", action="append", help="Measure only these fusions in a follow-up")
     parser.add_argument("--scoped-only", action="store_true", help="Skip whole-pass controls in a scoped verification")
     args = parser.parse_args()

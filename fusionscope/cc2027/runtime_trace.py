@@ -8,7 +8,7 @@ from statistics import median
 from time import perf_counter_ns
 
 from fusionscope.cc2027.diagnostic_budget import (
-    REPLICATION_REQUESTS, REQUESTS, SCREEN_REQUESTS, TRANSFER_REQUESTS, VISION_REQUESTS, rankings, request,
+    PUBLIC_CASES, REPLICATION_REQUESTS, REQUESTS, SCREEN_REQUESTS, TRANSFER_REQUESTS, VISION_REQUESTS, rankings, request,
 )
 from fusionscope.cc2027.partition_probe import compile_mode, reduction_candidates, test_inputs, program
 
@@ -85,7 +85,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assets", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS, *REPLICATION_REQUESTS, "maxabs-large-heavy", "bert-attention-s16"), required=True)
+    parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS, *REPLICATION_REQUESTS, *PUBLIC_CASES, "maxabs-large-heavy", "bert-attention-s16"), required=True)
     parser.add_argument("--calls", type=int, default=20)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--global-only", action="store_true")
