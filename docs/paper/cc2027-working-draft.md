@@ -91,3 +91,15 @@ Verified rendering at this checkpoint: 29 pages = 10 main + 1 references +
 remain within their own sections. Main text and appendix use the same class
 and typography. The main-only PDF is an extraction from the unified source,
 not a separately maintained manuscript.
+
+## Figure layout revision, 2026-11-29
+
+Figure 1 now uses a single-column, vertically stacked design in the first
+page's right column. The task-cap table in the main text is replaced by a
+two-panel curve (MaxAbs window and large Moments); it shows all five paired
+process differences as range whiskers and retains native identity points.
+The original six-workload, two-host cap matrix remains in the appendix,
+including above-native identity controls and code/resolution markers.
+No timing or numerical result changes in this layout revision.
+
+Revised export: 10 main pages + 1 references + 19 appendix pages.

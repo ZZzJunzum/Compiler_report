@@ -17,8 +17,8 @@ from style import BLUE, GRAY, RED, INK, GRID, RESULTS, apply, save
 
 def main():
     apply()
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 1.7))
-    fig.subplots_adjust(left=.071, right=.987, top=.70, bottom=.25, wspace=.35)
+    fig, axes = plt.subplots(2, 1, figsize=(3.33, 2.95))
+    fig.subplots_adjust(left=.17, right=.98, top=.82, bottom=.13, hspace=1.08)
     axis, rewrite = axes
     labels = ('AMD', 'Intel')
     positions = np.arange(2)
@@ -41,7 +41,7 @@ def main():
     axis.set_yticks([0, 2, 4])
     axis.set_ylabel('Request slowdown (ms)')
     axis.set_title(r'$\mathbf{(a)}$ Locate an assignment-sensitive stage', pad=6)
-    axis.text(.5, -.36, 'Nominal terminal reduction: already one task',
+    axis.text(.5, -.46, 'Terminal reduction already uses one task',
               transform=axis.transAxes, ha='center', fontsize=7)
 
     data = json.loads((RESULTS / 'classifier-layout.json').read_text())
@@ -59,7 +59,7 @@ def main():
     rewrite.set_yticks([0, 1, 2])
     rewrite.set_ylabel('Request saving (ms)')
     rewrite.set_title(r'$\mathbf{(b)}$ Validate a source-level rewrite', pad=6)
-    rewrite.text(.5, -.36, 'ShuffleNet: prepack the classifier weight',
+    rewrite.text(.5, -.46, 'ShuffleNet: prepacked classifier weight',
                  transform=rewrite.transAxes, ha='center', fontsize=7)
     for a in axes:
         a.set_xticks(positions, labels)
@@ -67,8 +67,8 @@ def main():
         a.tick_params(axis='x', length=0)
         a.grid(axis='y', color=GRID, linewidth=.6, linestyle=(0, (1, 2)))
     legend = fig.legend(handles=[Patch(facecolor=BLUE, edgecolor=INK, label='Window cap (a)'),
-                                 Patch(facecolor=RED, edgecolor=INK, label='Whole-pass toggle (a)')],
-                        loc='upper center', bbox_to_anchor=(.28, .99), ncol=2,
+                                 Patch(facecolor=RED, edgecolor=INK, label='Whole pass (a)')],
+                        loc='upper center', bbox_to_anchor=(.57, 1.0), ncol=2,
                         fontsize=7, frameon=True, fancybox=True, shadow=True, edgecolor=INK)
     legend.get_frame().set_linewidth(.9)
     save(fig, 'teaser')

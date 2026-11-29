@@ -18,20 +18,23 @@
 A global compiler-pass toggle changes several scheduling decisions at once. Its timing contrast cannot identify which fusion caused a request-level slowdown. We present a scoped XLA CPU diagnostic that caps one fusion's native task assignment, checks generated code, and measures the request. Controlled experiments cover 120 workload, host, and affinity conditions; the model suite contains 19 complete configurations across seven architectures. For large MaxAbs, the nominal target is already serial: an upstream window reduction accounts for most of the global slowdown. Differential profiling prioritizes local caps under a compilation budget. In eight prespecified host/request cohorts, three-build recovery averages 86.0\% versus 62.5\% for native profiling; later architectures expose ties. A diagnosed ShuffleNetV2 transpose yields a source change with 20.6--22.0\% request savings across two interfaces and both CPUs. On 20 held-out input variants, both ShuffleNet interfaces retain resolved gains; EfficientNet resolves only five. A 53-workload public NPBench census and 28 audited S-preset host/workload sweeps expose coverage and stability limits without adding a differential-ranking win. The evidence distinguishes locating assignment-sensitive work from validating a deployable improvement.
 \end{abstract}
 
-\begin{teaserfigure}
-\includegraphics[width=\textwidth]{paper/cc_figures/teaser.pdf}
-\caption{Two distinct four-core diagnostic outcomes; bars show medians of five paired process differences, and whiskers span those five values. (a) Large MaxAbs with a heavy primary readout: limiting the window reduction to one task adds 2.86/3.74 ms on AMD/Intel, close to whole-pass slowdowns of 2.98/4.34 ms. The nominal terminal reduction is already serial. (b) Prepacking the diagnosed ShuffleNet classifier weight saves 0.83/1.88 ms for logits with count outputs. A scheduling intervention locates sensitive work; the source rewrite requires its own validation.}
-\label{fig:teaser}
-\end{teaserfigure}
+
 
 \maketitle
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{paper/cc_figures/teaser.pdf}
+\caption{Two four-core diagnostic outcomes. Bars are medians of five process-paired differences; whiskers span those five values. (a) The window cap explains most of the global MaxAbs slowdown, although the terminal reduction is already serial. (b) Prepacking the diagnosed ShuffleNet classifier saves 0.83/1.88 ms on AMD/Intel. Locating sensitive work and validating a source rewrite are separate experiments.}
+\label{fig:teaser}
+\end{figure}
 
 \section{Introduction}
 Tensor compilers fuse operators and schedule the generated work. When a compiled request is slow, disabling a compiler pass is a convenient diagnostic: rebuild, rerun and compare. The change is easy to observe but hard to attribute. A module may contain several parallel fusions, and the global toggle changes their assignments together. Separately compiling a suspect operation changes its producers, dispatches and materialization. Neither contrast directly measures that fusion's assignment in the original request.
 
 The problem arises in ordinary numerical kernels and when predictions and observations share one graph. An auxiliary reduction can be a small terminal kernel after a much larger parallel producer. A source-level maximum does not identify which scheduled kernel benefits from parallel work. XLA CPU assigns tasks from an estimated workload and the generated output shape~\cite{xlataskassign}. Its annotations describe decisions but do not establish their request-level timing effects.
 
-We study an intervention at this decision boundary. The driver identifies an entry fusion, changes only its proposed task count, and recompiles the same StableHLO. It checks other task annotations, optimized functions, object files and outputs before interpreting the request contrast. For an auxiliary output, dependency analysis selects a unique reduction or abstains. For a general request, a differential profile orders candidates for scoped verification.
+Figure~\ref{fig:teaser} previews the distinction between locating sensitive work and validating a source change. We study an intervention at this decision boundary. The driver identifies an entry fusion, changes only its proposed task count, and recompiles the same StableHLO. It checks other task annotations, optimized functions, object files and outputs before interpreting the request contrast. For an auxiliary output, dependency analysis selects a unique reduction or abstains. For a general request, a differential profile orders candidates for scoped verification.
 
 Our contribution is a way to obtain and verify a local scheduling counterfactual inside a complete XLA CPU module. The evaluation addresses three questions: what a global toggle hides; which fusions merit limited diagnostic builds; and whether a diagnosed fusion suggests a validated source change. We measure successful fixes and failed transfer. We do not infer that every hot fusion benefits from parallelism, or that removing every expensive fusion improves the request. Table~\ref{app:evidence-map} maps the claims to complete evidence.
 
@@ -182,19 +185,14 @@ Host & Cores & Scoped & Residual & Both & Flips\\
 
 \subsection{Partial caps expose the sensitive task range}
 \textbf{The loss from reducing parallelism is not all-or-nothing.}
-For the MaxAbs window, a three-to-two task reduction costs 0.96/1.27 ms on AMD/Intel; serializing it costs 3.81/5.81 ms (Table~\ref{tab:partial}). For large Moments, four tasks recover most of the serial loss but still trail eight by 46/209\us{}. A diagnosed assignment can therefore guide an intermediate experiment instead of forcing a binary retain-or-disable policy.
+For the MaxAbs window, a three-to-two task reduction costs 0.96/1.27 ms on AMD/Intel; serializing it costs 3.81/5.81 ms (Figure~\ref{fig:partial}). For large Moments, four tasks recover most of the serial loss but still trail eight by 46/209\us{}. A diagnosed assignment can therefore guide an intermediate experiment instead of forcing a binary retain-or-disable policy.
 
-\begin{table*}[!tbp]
-\caption{Fixed eight-core allowance with per-fusion task caps. Entries are AMD/Intel paired slowdowns in microseconds. Stars denote changed code and a resolved contrast. A dagger marks a cap above the native proposal: assignment and code are unchanged, and its measured value is a timing control.}
-\label{tab:partial}
-\centering\small
-\begin{tabularx}{\textwidth}{@{}lYYYY@{}}
-\toprule
-Target & Native tasks & Cap 1 & Cap 2 & Cap 4\\
-\midrule
-\input{paper/cc2027_task_curve_rows.tex}
-\end{tabularx}
-\end{table*}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{paper/cc_figures/partial-caps.pdf}
+\caption{Task caps have non-linear costs on eight allowed cores. Each panel shows five-process median slowdowns from the native assignment; whiskers span all five differences. (a) MaxAbs has three native tasks, (b) large Moments has eight. Native points are zero by construction. Only caps at or below the native proposal are plotted; complete values, code checks and above-native controls appear in Table~\ref{tab:partial-full}.}
+\label{fig:partial}
+\end{figure}
 
 
 
@@ -642,11 +640,17 @@ Host & Family & Size & Primary & Scoped--Native & Global--Native & Floor\\
 \paragraph{Identical-code controls remain essential.}
 At one core, the reduction panel emits no parallel entry annotations and all compared functions and objects match. Three AMD contrasts nonetheless exceed their original alias floors. Table~\ref{app:serial-controls} records all 24 one-core controls. In the model panel, one 16-token code-identical pair also exceeds its floor in both Intel repeats. These observations remain timing false signals and are not used to claim a scheduling effect.
 
-\begin{figure}[t]
-\includegraphics[width=\linewidth]{paper/cc_figures/maxabs-task-curve.pdf}
-\caption{MaxAbs request slowdown relative to three native tasks on eight allowed cores. Points are medians over five processes; whiskers span all five paired differences. The plot shows the measured non-linear penalty from limiting the window reduction.}
-\label{fig:taskcurve}
-\end{figure}
+\begin{table*}[!tbp]
+\caption{Fixed eight-core allowance with per-fusion task caps. Entries are AMD/Intel paired slowdowns in microseconds. Stars denote changed code and a resolved contrast. A dagger marks a cap above the native proposal: assignment and code are unchanged, and its measured value is a timing control.}
+\label{tab:partial-full}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lYYYY@{}}
+\toprule
+Target & Native tasks & Cap 1 & Cap 2 & Cap 4\\
+\midrule
+\input{paper/cc2027_task_curve_rows.tex}
+\end{tabularx}
+\end{table*}
 
 \paragraph{Fixed-affinity partial caps.}
 The main partial-cap experiment contains 12 host/workload pairs, 60 timed processes and 12 separate audits. All 30 ceilings that reduce native task counts change only the selected LLVM function and object. The other 18 ceilings keep both assignment and code. Twenty-two changed-count contrasts resolve as slowdowns. A cap above the native proposal tests identity, not greater-than-native parallelism.
