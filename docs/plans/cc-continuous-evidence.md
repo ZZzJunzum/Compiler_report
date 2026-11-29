@@ -30,7 +30,7 @@ reported panels. Acceptance cannot be guaranteed.
   All eleven applicable cases now have a verified measured or scope-failure
   outcome. School replication remains pending access.
 - COMPLETE THIS CYCLE — Main and appendix public evidence tables, two
-  figure placeholders, compact main results and full appendix matrices.
+  finished evidence figures, compact main results and full appendix matrices.
   Main text is ten pages; references and the expanded appendix follow.
 - PARTIAL — CC-PART-20: 20 fixed inputs (10 natural/dimmed pairs), three
   rewrite interfaces and five processes. Company Intel completed all 15 processes and the archive replays exactly.
@@ -132,3 +132,23 @@ and call them unmodified benchmark results.
   ComputationKernelEmitter may explain kernel argument permutations. The
   candidate deterministic-order patch applies but is unbuilt/unvalidated;
   no paper claim about fixing native variability is warranted yet.
+
+## Figure and verifier audit, 2026-11-29
+- Completed the teaser and benchmark-construction figures from measured
+  evidence and pinned inventory counts; neither is a result placeholder.
+- Verified both pinned emitter files byte-identical. The source-pattern audit
+  records exact line numbers and archive hashes; it supports a hypothesis,
+  not a claim that a patch is proven to fix native variability.
+- Strengthened cross-version replay to reconstruct target selection and
+  off-target HLO invariants and check input hashes/output-check coverage.
+  An archived original cohort passes and a deliberately altered input hash
+  fails. Earlier stability archives still reproduce exactly.
+- Cross-version reduction timing and the five-workload native-stability
+  extension are queued in sequence behind the active compiler build. The
+  latter adds Stockham FFT without changing CC-PART-18's frozen four controls.
+
+- Cross-version preflight now requires the patch-specific absent-fusion
+  rejection and records loaded binary hashes. The replay was checked against
+  all 12 historical Intel controls and 60 timing processes. Confirm wheel
+  metadata/dependency compatibility at installation; build.py defaults to a
+  selfbuilt snapshot suffix, so package installation is still unverified.

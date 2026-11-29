@@ -46,3 +46,14 @@ The paired-run driver is queued behind build-finished.txt, and must still
 complete inventory, per-case audits and timing on both 0.8.2 and 0.9.0.1.
 The build and driver use the existing four physical cores after CC-PART-20
 finished; original environments and source snapshots remain unchanged.
+
+## Preflight verification addition
+
+Before timing, the driver checks both loaded package versions and deliberately
+requests an absent fusion with the patch's environment variable. It requires
+the patch-specific rejection message; a stock wheel cannot silently enter
+the experiment. The loaded jaxlib shared objects are hashed in
+compiler-identity.json. The version-transfer replay was exercised against all
+12 historical Intel controls / 60 timing processes, then separately verified
+to reject an altered StableHLO file. This validates the offline checker, not
+the still-incomplete second-version experiment.

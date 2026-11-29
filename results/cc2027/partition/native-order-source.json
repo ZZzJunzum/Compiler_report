@@ -1,0 +1,46 @@
+{
+  "082": {
+    "revision": "913ae2eaa3cb88971003592a90959685a78c9e30",
+    "archive_sha256": "b0420fdca3789e659e314cae7ee38d1f13c613c458c00376a9d44dde51740d7f",
+    "source_sha256": "f37dd4fba4c486c7d57dd08e9428bcf2b3f23567695958fbb8b19056ced44a3e",
+    "source_path": "xla/backends/cpu/codegen/computation_kernel_emitter.cc",
+    "pattern_lines": {
+      "absl::flat_hash_set<KernelApiIrBuilder::KernelParameter> arguments;": [
+        146
+      ],
+      "absl::flat_hash_set<KernelApiIrBuilder::KernelParameter> results;": [
+        147
+      ],
+      "arguments.begin(), arguments.end()),": [
+        167
+      ],
+      "results.begin(), results.end()),": [
+        169
+      ]
+    },
+    "source_url": "https://github.com/openxla/xla/blob/913ae2eaa3cb88971003592a90959685a78c9e30/xla/backends/cpu/codegen/computation_kernel_emitter.cc"
+  },
+  "0901": {
+    "revision": "bb760b047bdbfeff962f0366ad5cc782c98657e0",
+    "archive_sha256": "76a3e1d5118e7bd6e5f275818a0ef0440407d8e946068590ed03c84b93383f0b",
+    "source_sha256": "f37dd4fba4c486c7d57dd08e9428bcf2b3f23567695958fbb8b19056ced44a3e",
+    "source_path": "xla/backends/cpu/codegen/computation_kernel_emitter.cc",
+    "pattern_lines": {
+      "absl::flat_hash_set<KernelApiIrBuilder::KernelParameter> arguments;": [
+        146
+      ],
+      "absl::flat_hash_set<KernelApiIrBuilder::KernelParameter> results;": [
+        147
+      ],
+      "arguments.begin(), arguments.end()),": [
+        167
+      ],
+      "results.begin(), results.end()),": [
+        169
+      ]
+    },
+    "source_url": "https://github.com/openxla/xla/blob/bb760b047bdbfeff962f0366ad5cc782c98657e0/xla/backends/cpu/codegen/computation_kernel_emitter.cc"
+  },
+  "identical_source_files": true,
+  "interpretation": "Both pinned emitters pass unordered-set iteration order to kernel parameter vectors. This is a source-level hypothesis for slot permutations, not validated causality."
+}

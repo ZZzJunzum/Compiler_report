@@ -11,6 +11,7 @@ from fusionscope.ispass2027.compiler_audit import artifact_sets, changes, functi
 
 CASES = ('npbench-go_fast-S', 'npbench-jacobi_2d-S',
          'npbench-softmax-S', 'npbench-covariance-S')
+EXTENDED_CASES = (*CASES, 'npbench-stockham_fft-S')
 PROCESSES, BUILDS = 3, 4
 
 
@@ -58,9 +59,9 @@ def run(assets, out, case, process):
          'stablehlo_sha256': hashlib.sha256(stable.encode()).hexdigest()})
 
 
-def report(root):
+def report(root, cases=CASES):
     result = {}
-    for case in CASES:
+    for case in cases:
         processes = []
         for process in range(PROCESSES):
             folder = root / case / f'p{process}'
@@ -92,11 +93,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('out', type=Path)
     parser.add_argument('--assets', type=Path)
-    parser.add_argument('--case', choices=CASES)
+    parser.add_argument('--case', choices=EXTENDED_CASES)
+    parser.add_argument('--extended', action='store_true', help='Include the independently observed Stockham failure')
     parser.add_argument('--process', type=int, choices=range(PROCESSES))
     args = parser.parse_args()
     if args.case is None:
-        print(json.dumps(report(args.out), indent=2))
+        print(json.dumps(report(args.out, EXTENDED_CASES if args.extended else CASES), indent=2))
     else:
         if args.assets is None or args.process is None:
             parser.error('A run needs --assets and --process')

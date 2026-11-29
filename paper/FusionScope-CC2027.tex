@@ -12,11 +12,6 @@
 \newcommand{\Scoped}{\textsc{Scoped}}
 \newcommand{\PassOff}{\textsc{PassOff}}
 \newcounter{ccalgorithm}
-\newcommand{\FigurePlaceholder}[2]{%
-\begingroup\setlength{\fboxsep}{0pt}%
-\fbox{\begin{minipage}[c][#1][c]{\dimexpr\linewidth-2\fboxrule\relax}
-\centering\small\textcolor{gray}{Figure placeholder: #2}
-\end{minipage}}\endgroup}
 \begin{document}
 \raggedbottom
 \begin{abstract}
@@ -24,8 +19,8 @@ A global compiler-pass toggle changes several scheduling decisions at once. Its 
 \end{abstract}
 
 \begin{teaserfigure}
-\FigurePlaceholder{1.25in}{scoped diagnosis and verified source change}
-\caption{Planned teaser, using measured cases. Left: a whole-pass toggle changes MaxAbs primary, producer and window kernels while its terminal reduction already has one task. A scoped cap locates a 2.86/3.74 ms window effect on AMD/Intel. Right: the ShuffleNet classifier transpose motivates prepacking its resident weight, saving 0.83/1.88 ms with count outputs. The panels distinguish an assignment intervention from a subsequent source-level optimization; they are different experiments.}
+\includegraphics[width=\textwidth]{paper/cc_figures/teaser.pdf}
+\caption{Two distinct four-core diagnostic outcomes; bars show medians of five paired process differences, and whiskers span those five values. (a) Large MaxAbs with a heavy primary readout: limiting the window reduction to one task adds 2.86/3.74 ms on AMD/Intel, close to whole-pass slowdowns of 2.98/4.34 ms. The nominal terminal reduction is already serial. (b) Prepacking the diagnosed ShuffleNet classifier weight saves 0.83/1.88 ms for logits with count outputs. A scheduling intervention locates sensitive work; the source rewrite requires its own validation.}
 \label{fig:teaser}
 \end{teaserfigure}
 
@@ -98,8 +93,8 @@ A full-sweep positive effect resolves if code changes, its paired median exceeds
 A workload fixes computation, input shape and output interface. A host, core mask, process or cap gives another measurement of that workload. The four families in Table~\ref{tab:inventory} separate attribution, selection, complete-request transfer and public numerical coverage.
 
 \begin{figure*}[t]
-\FigurePlaceholder{1.15in}{benchmark construction and evidence provenance}
-\caption{Planned benchmark diagram. Four branches create (a) 12 controlled reductions, (b) 19 complete model configurations from pinned inputs and resident pretrained parameters, (c) 18 selection-boundary graphs, and (d) a 53-entry native-JAX NPBench census, with an initial 16-workload S timing panel and four M-preset scale follow-ups. Native compilation supplies dependencies and task counts; scoped builds feed output, code-scope and timing checks. Host and affinity repeats are measurement axes, not additional workloads. Appendix~\ref{app:protocol} and Appendix~\ref{app:public} list configurations.}
+\includegraphics[width=\textwidth]{paper/cc_figures/benchmark.pdf}
+\caption{Benchmark construction and evidence path. Controlled reductions, complete model requests and selection-boundary graphs isolate different questions. The public branch covers all 53 native-JAX NPBench S presets on Intel; the original 16 also run on AMD, and four M presets add sizes of existing algorithms. Every applicable intervention is checked against outputs, generated code and paired timings. A graph with no target, a failed audit and an unresolved timed effect remain distinct reported outcomes. Box sizes are schematic; host, affinity and process repetitions are not additional workloads.}
 \label{fig:benchmark}
 \end{figure*}
 
@@ -682,6 +677,9 @@ Workload & M parameters & Caps\\
 \paragraph{Independent native stability control.}
 For each of GoFast, Jacobi-2D, softmax and covariance, three Intel processes independently compile the original S request four times, clearing compilation caches and disabling the persistent cache. This gives 48 builds and nine first-versus-later comparisons per workload. The replay checks input hashes and recomputes optimized-function and object differences. GoFast changes in all three processes (3/3, 2/3 and 3/3 comparisons); the other workloads stay unchanged. No runtime speed difference is inferred from these code differences.
 
+\paragraph{Source-level hypothesis for argument permutations.}
+The pinned computation emitter collects argument and result descriptors in two \texttt{absl::flat\_hash\_set} containers, then constructs the kernel parameter vectors directly from their iteration order~\cite{xlacallparameters}. Both pinned source archives contain an identical emitter file. This gives a concrete mechanism to investigate for the observed argument-slot permutations; it does not prove that sorting those descriptors eliminates all native compilation variability. The scope audit continues to reject affected comparisons without normalizing away code changes.
+
 \subsection{Complete native-JAX entry census}
 \label{app:census}
 The additional 37 entries in Table~\ref{app:census-table} complete a source-enumerated census of 53 native-JAX NPBench workloads. Each uses its original S preset. The adapter preserves all kernel implementations and records corrections to reference-output mapping: Gemver uses \texttt{A,x,w}; Trisolv uses \texttt{x}; FDTD additionally returns the unchanged boundary input; scattering self-energies uses \texttt{Sigma}. Mandelbrot has no initializer and uses its declared scalar parameters. Vadv returns three scratch arrays followed by its declared observable; all runtime outputs are retained and the observable is checked. MLP uses a fixed legacy-RNG initializer seed (23717), restoring the caller state after initialization; its first unseeded cohort failed the cross-process input-digest check and is not reused. Initial failure records remain archived alongside corrected attempts. ADI's mismatch remains unresolved rather than being absorbed into a looser tolerance.
@@ -808,6 +806,13 @@ Cohort & Native & Diff. & Native & Diff. & Native & Diff.\\
 
 \section{Replication, Interaction and Deployment Details}
 \label{app:interactions}\label{app:deployment}
+\paragraph{Input-transfer protocol.}
+\label{app:input-transfer}
+The follow-up freezes source indices \(2+8k\), \(k=0,\ldots,9\), from the existing Imagenette fixture and their brightness-0.55 partners at index \(+80\). Each selected natural image is outside the calibration subset and comes from a different class. The ShuffleNet and EfficientNet checkpoints are the same as in the original experiment; TorchVision independently evaluates the 20 inputs using those exact parameters. Five fresh processes per interface compile native, native-repeat and packed programs once, in randomized order. Inputs and parameters are resident. Every round shuffles all input/lane pairs, with five warm-up and 24 measured rounds per pair. All 60 input/interface validations pass and no source count mismatch occurs. These are 15 processes sharing 20 inputs, not 300 independent input samples.
+
+For a lifetime of \(L\) calls, accounting adds the recorded compile time, one-time packing where applicable, and \(L\) times the mean per-input median over the fixed 20-input mixture. The comparison rebuilds the native program as well as the packed program. It excludes model loading, external request queuing and cold caches; values are component sums, not timed end-to-end lifetimes. Native rebuild controls can exceed the alias floor on individual inputs, reinforcing the original audit-and-noise caveat.
+
+
 \begin{table*}[!tbp]
 \caption{Weight prepacking across two interfaces and two architectures. Savings are paired Native minus Packed; positive favors Packed. The target transpose disappears in every cohort. Unresolved means savings fail the timing criterion, not missing data. Percentages divide paired savings by the native median.}
 \label{app:deployment-full}
@@ -860,12 +865,6 @@ For each process, compute \(T_{AB}-T_A-T_B+T_N\) from four separately compiled l
 
 \paragraph{Source-change protocol.}
 Classifier weights are converted to a contiguous transposed layout once on the host and then passed as resident parameters. All compared lanes use their own compiled program. The original ShuffleNet request preserves four count maps; pure logits requests omit those outputs. Logits match the fixed source output within tolerance, and count maps match exactly. Five-process medians, compiler outputs and one-time packing costs are retained.
-
-\subsection{Input transfer and lifetime accounting}
-\label{app:input-transfer}
-The follow-up freezes source indices \(2+8k\), \(k=0,\ldots,9\), from the existing Imagenette fixture and their brightness-0.55 partners at index \(+80\). Each selected natural image is outside the calibration subset and comes from a different class. The ShuffleNet and EfficientNet checkpoints are the same as in the original experiment; TorchVision independently evaluates the 20 inputs using those exact parameters. Five fresh processes per interface compile native, native-repeat and packed programs once, in randomized order. Inputs and parameters are resident. Every round shuffles all input/lane pairs, with five warm-up and 24 measured rounds per pair. All 60 input/interface validations pass and no source count mismatch occurs. These are 15 processes sharing 20 inputs, not 300 independent input samples.
-
-For a lifetime of \(L\) calls, accounting adds the recorded compile time, one-time packing where applicable, and \(L\) times the mean per-input median over the fixed 20-input mixture. The comparison rebuilds the native program as well as the packed program. It excludes model loading, external request queuing and cold caches; values are component sums, not timed end-to-end lifetimes. Native rebuild controls can exceed the alias floor on individual inputs, reinforcing the original audit-and-noise caveat.
 
 \begin{table*}[!tbp]
 \caption{Intel lifetime accounting in ms. Every lifetime cell is rewrite saving / native-rebuild saving, both relative to the original native lane. Positive favors the alternate lane. Setup includes compilation and packing once; execution uses the fixed input mixture. The native-rebuild control makes compilation and execution variation visible. These are not independent cold-start measurements or confidence intervals.}

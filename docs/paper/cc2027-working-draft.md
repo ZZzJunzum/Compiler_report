@@ -11,8 +11,8 @@ paragraph, state the finding, support it with the measurements that matter,
 and explain its implication. Detailed matrices and protocols appear in
 numbered appendix sections with explicit references from the main text.
 
-The current main text contains two labeled figure placeholders: teaser and
-benchmark construction. The task-cap and cost/recovery plots are in the appendix; the main text
+The current main text contains two rendered evidence figures: the teaser
+and benchmark construction. The task-cap and cost/recovery plots are in the appendix; the main text
 retains their quantitative tables. Public effects, coverage and all-budget
 results come from the replayed NPBench archives, through cc2027_public_rows.py.
 Full diagnostic phase timings move to the appendix to avoid duplicating the
@@ -58,7 +58,13 @@ its four M configurations add sizes rather than algorithms.
   same-source rebuild control and is explicitly component accounting.
 
 Latest rendered draft: ten main-text pages, one references page and nine
-appendix pages. The two main figure placeholders remain explicit. The task
+appendix pages. The teaser and benchmark construction diagrams now replace both placeholders. The task
 curve is now in the appendix beside its complete protocol. All 60 distinct
 input/interface results fit in one paired-input appendix table, with full
 raw timing, native latency and rebuild controls in the replay archive.
+
+Figure completion: paper/cc_figures/teaser.py reads five-process localization
+and source-rewrite results directly; its bars start at zero and whiskers show
+the complete process range. Benchmark.py reports workload/configuration counts
+without treating host/process repeats as new workloads. Both render as PDF
+and PNG using the supplied figure style and have been visually checked.

@@ -31,3 +31,24 @@ Required validation after CC-PART-21 establishes its unchanged baseline:
    compiler timing panels separate. Report remaining non-determinism.
 5. Do not label this a compiler correctness fix, a speedup, or an upstream
    accepted issue. The intended property is reproducible code emission.
+
+## Source audit extension, 2026-11-29
+
+Fetched the exact bb760b archive used by the original 0.9.0.1 build and
+verified SHA-256 76a3e1d5118e7bd6e5f275818a0ef0440407d8e946068590ed03c84b93383f0b.
+The entire computation_kernel_emitter.cc is identical between this revision
+and 913ae2e (file SHA-256 f37dd4fba4c486c7d57dd08e9428bcf2b3f23567695958fbb8b19056ced44a3e).
+Lines 146-147 declare the unordered sets and lines 167/169 copy their
+iteration order into vectors. scripts/check_cc_parameter_order.py verifies
+both archives, extracts the evidence and records line numbers. The summary
+is results/cc2027/partition/native-order-source.json. This strengthens the
+source relevance to the observed 0.9.0.1 results, but patch validation and
+causal attribution remain pending. Do not conflate source equality with
+cross-version timing replication.
+
+The next baseline stability panel freezes five workloads: the four original
+CC-PART-18 controls plus Stockham FFT. Run three fresh processes and four
+native compilations in each on both patched versions after the paired
+reduction panel. public_stability --extended records all five; the default
+four-case report is unchanged so the old artifacts retain their exact replay.
+The follow-up driver is queued, not counted as completed evidence.
