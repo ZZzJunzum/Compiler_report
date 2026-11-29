@@ -103,3 +103,7 @@ including above-native identity controls and code/resolution markers.
 No timing or numerical result changes in this layout revision.
 
 Revised export: 10 main pages + 1 references + 19 appendix pages.
+
+Figure 1 layout correction: the two panels are side by side within one
+column, with independent vertical axes; titles and callouts were shortened
+for legibility. Data and five-process whiskers are unchanged.

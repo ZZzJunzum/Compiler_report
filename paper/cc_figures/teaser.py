@@ -17,8 +17,8 @@ from style import BLUE, GRAY, RED, INK, GRID, RESULTS, apply, save
 
 def main():
     apply()
-    fig, axes = plt.subplots(2, 1, figsize=(3.33, 2.95))
-    fig.subplots_adjust(left=.17, right=.98, top=.82, bottom=.13, hspace=1.08)
+    fig, axes = plt.subplots(1, 2, figsize=(3.33, 1.8))
+    fig.subplots_adjust(left=.14, right=.99, top=.70, bottom=.28, wspace=.77)
     axis, rewrite = axes
     labels = ('AMD', 'Intel')
     positions = np.arange(2)
@@ -35,13 +35,13 @@ def main():
                  linewidth=.6, yerr=[low, high], capsize=2,
                  error_kw={'linewidth': .7})
         for x, value, upper in zip(positions + offset, values, high):
-            axis.text(x, value + upper + .10, f'{value:.2f}', ha='center', va='bottom',
+            axis.text(x, value + upper + .10, f'{value:.2f}', ha='right' if offset < 0 else 'left', va='bottom',
                       fontsize=6.6, fontweight='bold', color='#a8322d')
     axis.set_ylim(0, 5.2)
     axis.set_yticks([0, 2, 4])
-    axis.set_ylabel('Request slowdown (ms)')
-    axis.set_title(r'$\mathbf{(a)}$ Locate an assignment-sensitive stage', pad=6)
-    axis.text(.5, -.46, 'Terminal reduction already uses one task',
+    axis.set_ylabel('Slowdown (ms)')
+    axis.set_title(r'$\mathbf{(a)}$ Locate', pad=6)
+    axis.text(.5, -.46, 'Serial terminal',
               transform=axis.transAxes, ha='center', fontsize=7)
 
     data = json.loads((RESULTS / 'classifier-layout.json').read_text())
@@ -57,9 +57,9 @@ def main():
                      fontsize=6.6, fontweight='bold', color='#a8322d')
     rewrite.set_ylim(0, 2.6)
     rewrite.set_yticks([0, 1, 2])
-    rewrite.set_ylabel('Request saving (ms)')
-    rewrite.set_title(r'$\mathbf{(b)}$ Validate a source-level rewrite', pad=6)
-    rewrite.text(.5, -.46, 'ShuffleNet: prepacked classifier weight',
+    rewrite.set_ylabel('Saving (ms)')
+    rewrite.set_title(r'$\mathbf{(b)}$ Improve', pad=6)
+    rewrite.text(.5, -.46, 'Prepacked weights',
                  transform=rewrite.transAxes, ha='center', fontsize=7)
     for a in axes:
         a.set_xticks(positions, labels)
@@ -68,7 +68,7 @@ def main():
         a.grid(axis='y', color=GRID, linewidth=.6, linestyle=(0, (1, 2)))
     legend = fig.legend(handles=[Patch(facecolor=BLUE, edgecolor=INK, label='Window cap (a)'),
                                  Patch(facecolor=RED, edgecolor=INK, label='Whole pass (a)')],
-                        loc='upper center', bbox_to_anchor=(.57, 1.0), ncol=2,
+                        loc='upper center', bbox_to_anchor=(.54, 1.0), ncol=2,
                         fontsize=7, frameon=True, fancybox=True, shadow=True, edgecolor=INK)
     legend.get_frame().set_linewidth(.9)
     save(fig, 'teaser')
