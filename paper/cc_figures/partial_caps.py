@@ -11,12 +11,12 @@ import style
 
 def main():
     style.apply()
-    fig, axes = plt.subplots(2, 1, figsize=(3.33, 2.8))
-    fig.subplots_adjust(left=.18, right=.98, top=.83, bottom=.13, hspace=.8)
+    fig, axes = plt.subplots(1, 2, figsize=(3.33, 1.75))
+    fig.subplots_adjust(left=.14, right=.99, top=.70, bottom=.29, wspace=.68)
     handles = []
     for axis, case_name, title, caps, ticks in zip(
         axes, ('maxabs-large-heavy', 'moments-large-heavy'),
-        ('(a) MaxAbs window', '(b) Large Moments'),
+        ('(a) MaxAbs', '(b) Moments'),
         (('cap1', 'cap2', 'native'), ('cap1', 'cap2', 'cap4', 'native')),
         ([1, 2, 3], [1, 2, 4, 8]), strict=True,
     ):
@@ -39,7 +39,7 @@ def main():
         axis.set_ylabel('Slowdown (ms)')
         axis.grid(color=style.GRID, linewidth=.6, linestyle=(0,(1,2)))
         axis.axhline(0,color=style.INK,linewidth=.6)
-    axes[1].set_xlabel('Tasks in the capped fusion')
+    fig.supxlabel('Tasks in the capped fusion', y=.04, fontsize=7.6, fontweight='bold')
     style.legend(fig, handles, 2)
     style.save(fig, 'partial-caps')
 

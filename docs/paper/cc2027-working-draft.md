@@ -107,3 +107,8 @@ Revised export: 10 main pages + 1 references + 19 appendix pages.
 Figure 1 layout correction: the two panels are side by side within one
 column, with independent vertical axes; titles and callouts were shortened
 for legibility. Data and five-process whiskers are unchanged.
+
+Figure 3 layout correction, 2026-11-29: the MaxAbs and large Moments
+panels now sit side by side within one column, retaining independent y axes,
+all original observations and five-process range whiskers. Both PDF exports
+were rebuilt and verified; main text remains ten pages.
