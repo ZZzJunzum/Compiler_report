@@ -1,0 +1,327 @@
+{
+  "requests": {
+    "npbench-go_fast-S": {
+      "eligible": 1,
+      "paired_profile_spans": 1,
+      "passes_filter": 1,
+      "local_changes": 1,
+      "code_changes_excluded_by_filter": [],
+      "resolved_excluded_by_filter": [],
+      "floor_ns": 150833.5,
+      "native_repeat_ns": -6461.0,
+      "resolved": {
+        "broadcast_add_fusion": 5158081.5
+      },
+      "strongest_ns": 5158081.5,
+      "methods": {
+        "tasks": {
+          "2": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 1,
+            "cost_ns": 50789153,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "3": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 1,
+            "cost_ns": 50789153,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "5": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 1,
+            "cost_ns": 50789153,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          }
+        },
+        "output-bytes": {
+          "2": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 1,
+            "cost_ns": 50789153,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "3": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 1,
+            "cost_ns": 50789153,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "5": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 1,
+            "cost_ns": 50789153,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          }
+        },
+        "native-profile": {
+          "2": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 1,
+            "cost_ns": 242917605,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "3": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 1,
+            "cost_ns": 242917605,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "5": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 1,
+            "cost_ns": 242917605,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          }
+        },
+        "differential": {
+          "2": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 435950649,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "3": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 435950649,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "5": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 435950649,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          }
+        },
+        "differential-filtered": {
+          "2": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 435950649,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "3": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 435950649,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          },
+          "5": {
+            "tested": [
+              "broadcast_add_fusion"
+            ],
+            "extra_builds": 2,
+            "cost_ns": 435950649,
+            "recovered": 1.0,
+            "same_code": 0,
+            "unresolved": 0
+          }
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "tasks": {
+      "2": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 50.789153,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      },
+      "3": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 50.789153,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      },
+      "5": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 50.789153,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      }
+    },
+    "output-bytes": {
+      "2": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 50.789153,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      },
+      "3": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 50.789153,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      },
+      "5": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 50.789153,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      }
+    },
+    "native-profile": {
+      "2": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 242.917605,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      },
+      "3": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 242.917605,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      },
+      "5": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 242.917605,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      }
+    },
+    "differential": {
+      "2": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 435.950649,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      },
+      "3": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 435.950649,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      },
+      "5": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 435.950649,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      }
+    },
+    "differential-filtered": {
+      "2": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 435.950649,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      },
+      "3": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 435.950649,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      },
+      "5": {
+        "scoreable": 1,
+        "mean_recovered": 1.0,
+        "exact_hits": 1,
+        "zero_hits": 0,
+        "median_cost_ms": 435.950649,
+        "same_code_caps": 0,
+        "unresolved_caps": 0
+      }
+    }
+  }
+}

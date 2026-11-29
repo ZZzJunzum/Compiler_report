@@ -33,7 +33,7 @@ The problem arises in ordinary numerical kernels and when predictions and observ
 
 We study an intervention at this decision boundary. The driver identifies an entry fusion, changes only its proposed task count, and recompiles the same StableHLO. It checks other task annotations, optimized functions, object files and outputs before interpreting the request contrast. For an auxiliary output, dependency analysis selects a unique reduction or abstains. For a general request, a differential profile orders candidates for scoped verification.
 
-Our contribution is a way to obtain and verify a local scheduling counterfactual inside a complete XLA CPU module. The evaluation addresses three questions: what a global toggle hides; which fusions merit limited diagnostic builds; and whether a diagnosed fusion suggests a validated source change. We measure successful fixes and failed transfer. We do not infer that every hot fusion benefits from parallelism, or that removing every expensive fusion improves the request.
+Our contribution is a way to obtain and verify a local scheduling counterfactual inside a complete XLA CPU module. The evaluation addresses three questions: what a global toggle hides; which fusions merit limited diagnostic builds; and whether a diagnosed fusion suggests a validated source change. We measure successful fixes and failed transfer. We do not infer that every hot fusion benefits from parallelism, or that removing every expensive fusion improves the request. Table~\ref{app:evidence-map} maps the claims to complete evidence.
 
 \section{Scoped Assignment Diagnosis}
 \label{sec:method}
@@ -128,7 +128,7 @@ We freeze a 16-workload subset of NPBench~\cite{npbench}, using its unchanged JA
 
 After the S panel, an Intel follow-up uses the upstream M presets of softmax, horizontal diffusion, covariance and correlation. These four configurations test scale changes in reductions, stencils and reduction-plus-matrix workloads. They add sizes rather than new algorithms and are reported separately from the original panel.
 
-To assess selection bias in the original subset, a separate Intel coverage census enumerates the other 37 metadata entries with native JAX implementations at the pinned revision. Together these cover all 53 native-JAX S workloads. The 11 additional eligible workloads enter independent full-sweep diagnosis; numerical validation alone never counts as completed diagnosis.
+To assess selection bias in the original subset, a separate Intel coverage census enumerates the other 37 metadata entries with native JAX implementations at the pinned revision. Together these cover all 53 native-JAX S workloads. The 11 additional eligible workloads enter independent full-sweep diagnosis; numerical validation alone never counts as completed diagnosis. Tables~\ref{app:public-inventory} and~\ref{app:census-table} enumerate all presets and outcomes. The completed public panel comprises 32 host/workload sweeps, 88 scoped candidate audits and 160 timed processes; these are repetitions and sizes, not additional algorithms.
 
 \paragraph{Execution.}
 Patched XLA from JAX 0.9.0.1 runs on AMD Threadripper PRO 9975WX and Intel Xeon Gold 6426Y. Masks contain physical cores on one socket. Fresh processes use warm-up, synchronized calls and shuffled executable order. The reduction panel covers 120 workload/host/affinity conditions. Candidate sweeps use five processes, ten warm-ups and 36 measured rounds. Appendix~\ref{app:protocol} records the separate reduction, interaction and task-cap protocols.
@@ -166,7 +166,7 @@ For medium Moments with a heavy readout, a primary cap adds 57.23/206.21\us{} ve
 
 
 \textbf{The attribution gap survives processor and core changes.}
-Every two-, four- and eight-core scaling row has 6--7 of 12 workloads with both a resolved residual contrast and changed non-target code (Table~\ref{tab:scaling}). Three apparent sign reversals have identical scoped code. This replicates the gap while the audit prevents timing-only reversals from becoming assignment claims. Full contrasts appear in Appendix~\ref{app:controlled}.
+Every two-, four- and eight-core scaling row has 6--7 of 12 workloads with both a resolved residual contrast and changed non-target code (Table~\ref{tab:scaling}). Three apparent sign reversals have identical scoped code. This replicates the gap while the audit prevents timing-only reversals from becoming assignment claims. Full contrasts and serial controls appear in Appendix~\ref{app:controlled}, including Table~\ref{app:serial-controls}.
 
 \begin{table}[!htbp]
 \caption{Scaling over 12 workloads per row. Scoped counts changed target functions; Residual counts Global minus Scoped above the floor; Both also requires changed non-target code. Flips with identical scoped code are not attributed.}
@@ -203,19 +203,27 @@ Target & Native tasks & Cap 1 & Cap 2 & Cap 4\\
 All 48 synthetic and 14 complete-model pre-assignment HLO pairs match. The four-core Moments cap changes only its target function and object; some identical-code controls still exceed their timing floors. A recorded delta therefore needs both code and timing evidence before assignment interpretation.
 
 \textbf{Identical input IR does not guarantee identical native code.}
-In a separate Intel control, GoFast changes optimized code and objects in eight of nine comparisons against a process-local first build, across three fresh processes. Jacobi-2D, softmax and covariance have no changed code in their 27 comparisons (Table~\ref{tab:native-stability}). All input StableHLO strings are identical within a process and all outputs pass their reference checks. The audit therefore guards against native compilation variation as well as overly broad interventions.
+In a separate Intel control, GoFast changes optimized code and objects in eight of nine comparisons against a process-local first build, across three fresh processes. Jacobi-2D, softmax and covariance have no changed code in their 27 comparisons (Table~\ref{tab:native-stability}). All input StableHLO strings are identical within a process and all outputs pass their reference checks. The audit therefore guards against native compilation variation as well as overly broad interventions. Full rebuild counts appear in Table~\ref{app:native-rebuilds}.
 
 \begin{table}[!htbp]
-\caption{Native code stability on Intel, with four independent compilations in each of three processes. Cells count builds with changed optimized functions or object bytes versus that process's first build. The three contrasts within a process share a baseline and are not independent trials. All outputs pass and input StableHLO is identical.}
+\caption{Native rebuild variability on Intel. Each cell counts changed optimized functions or object bytes in nine first-versus-later contrasts (three processes, four builds each). Contrasts share a process baseline. All outputs pass; within-process StableHLO is identical. The separate sorting variant uses 0.8.2. Its three remaining Stockham changes affect local LLVM names only, with identical objects, but still fail the exact audit.}
 \label{tab:native-stability}
 \centering\small
-\begin{tabularx}{\columnwidth}{@{}Xrrrr@{}}
+\begin{tabularx}{\columnwidth}{@{}Xrrr@{}}
 \toprule
-Workload & P0 & P1 & P2 & Total\\
+Workload & 0.8.2 & 0.9.0.1 & + Sorting\\
 \midrule
-\input{paper/cc2027_public_stability.tex}
+GoFast & 9/9 & 9/9 & 0/9\\
+Stockham FFT & 7/9 & 3/9 & 3/9\\
+Jacobi-2D & 0/9 & 0/9 & 0/9\\
+Softmax & 0/9 & 0/9 & 0/9\\
+Covariance & 0/9 & 0/9 & 0/9\\
+\bottomrule
 \end{tabularx}
 \end{table}
+
+\textbf{A diagnosed emission-order defect can block otherwise valid attribution.}
+The computation-kernel emitter copies unordered parameter sets into argument vectors~\cite{xlacallparameters}. Sorting these descriptors in a separate 0.8.2 build reduces GoFast's native code changes from 9/9 to 0/9; three control workloads remain stable (Table~\ref{tab:native-stability}). GoFast then passes a complete scoped audit and five-process measurement, resolving a 5.16 ms contrast above a 0.151 ms floor. Stockham still fails the exact LLVM audit in 3/9 contrasts. The patch recovers one diagnosable workload, not universal reproducibility or a ranking advantage (Appendix~\ref{app:parameter-order}).
 
 \textbf{Allocation totals do not explain the audited slowdowns.}
 Four requests preserve total bytes, temporary bytes and zero explicit entry copies across modes (Table~\ref{tab:runtime}). Global mode changes runtime worker-region counts, whereas scoped counts stay close to native. This narrows the explanation without claiming unchanged memory traffic or internal copies.
@@ -237,7 +245,7 @@ ResNet-18 & 1199.5 & 1200 & 1188.5\\
 \end{table}
 
 \textbf{Joint code composition does not establish additive latency.}
-Nine two-fusion audits match the composition of individual function changes, but no interaction passes the timing criterion on both Intel masks. AMD effects also differ in magnitude and, for MaxAbs, sign. Independent caps locate work; joint changes require their own timing (Appendix~\ref{app:interactions}).
+Nine two-fusion audits match the composition of individual function changes, but no interaction passes the timing criterion on both Intel masks. AMD effects also differ in magnitude and, for MaxAbs, sign. Independent caps locate work; joint changes require their own timing (Table~\ref{app:interaction-processes}).
 
 \begin{table}[!htbp]
 \caption{Joint-cap interaction \(T_{AB}-T_A-T_B+T_N\), in microseconds. Cells show interaction/floor and same-sign processes out of nine. A result must exceed the floor in both Intel cohorts with at least seven same-sign processes; none does.}
@@ -291,21 +299,15 @@ Pattern & Graphs & Candidates & Result\\
 
 \subsection{Compiler changes alter the intervention domain}
 \textbf{A target identity is not portable across compiler versions.}
-On the same Intel core mask, stock JAX 0.4.38 exposes three unique auxiliary targets, all serial; stock 0.9.0.1 exposes five unique targets and one ambiguous pair (Table~\ref{tab:versions}). None of the seven old-version graphs has a partitioned entry kernel. The two-reduction graph changes from no eligible target to two, while the shared reduction remains rejected. Selection and applicability must therefore be checked on each compiled graph, rather than transferred by model name. This is a structural comparison; scoped timing remains limited to patched 0.9.0.1.
+On the same Intel core mask, stock JAX 0.4.38 exposes three unique auxiliary targets, all serial; stock 0.9.0.1 exposes five unique targets and one ambiguous pair (Table~\ref{tab:versions}). None of the seven old-version graphs has a partitioned entry kernel. The two-reduction graph changes from no eligible target to two, while the shared reduction remains rejected. Selection and applicability must therefore be checked on each compiled graph, rather than transferred by model name. This stock-release comparison measures structure; separate patched 0.8.2/0.9.0.1 experiments test intervention transfer below.
 
-\begin{table*}[!tbp]
-\caption{Native selection on the same Intel mask across stock releases. Eligible is the number of exclusive auxiliary reduction fusions. Tasks lists their native counts. None means zero eligible fusions; it is not a missing compilation. Partitioned counts all parallel entry kernels. Intervention timing uses patched 0.9.0.1 only.}
-\label{tab:versions}\label{app:versions}
-\centering\small
-\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
-\toprule
-& \multicolumn{3}{c}{0.4.38} & \multicolumn{3}{c}{0.9.0.1}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Request & Eligible & Tasks & Partitioned & Eligible & Tasks & Partitioned\\
-\midrule
-\input{paper/cc2027_supp_versions.tex}
-\end{tabularx}
-\end{table*}
+
+
+\textbf{The attribution gap survives a second patched compiler release.}
+A fresh same-host comparison runs all 12 controlled workloads on patched JAX 0.8.2 and 0.9.0.1, with five processes per configuration and separate code audits. Both releases select all 12 targets, change only the target code in four cases, and exhibit seven residual contrasts above their floors with changed non-target code (Appendix~\ref{app:patched-versions}). Large MaxAbs keeps its serial terminal target while Global minus Scoped costs 3.99/3.87 ms. This reproduces the local/global distinction across compiler releases.
+
+\textbf{A replicated mechanism does not imply a portable effect size.}
+For large Moments with the heavy primary readout, the residual is $-448.6$\us{} on 0.8.2 and $+95.0$\us{} on 0.9.0.1, against floors of 6.2/11.5\us{}. Scoped effects remain positive at 1.84/1.46 ms. The residual measures changing the rest of the module on a different scheduling background; its direction must be measured on the deployed compiler rather than inferred from another release.
 
 \subsection{Differential ranking helps selectively}
 \label{sec:diff-profile}
@@ -347,7 +349,7 @@ Differential + filter & 86.0 & 86.0 & 86.0\\
 
 
 \textbf{Transfer exposes ties as well as gains.}
-Both profiles find the strongest cap on all SqueezeNet and ShuffleNet logits-only cohorts and tie on both EfficientNet hosts (85.7\% Intel recovery). Neither resolves a cap in the repeated Intel MobileNetV2 counts cohort. These architectures broaden scoped diagnosis coverage but do not broaden the observed ranking advantage (Appendix~\ref{app:ranking}).
+Both profiles find the strongest cap on all SqueezeNet and ShuffleNet logits-only cohorts and tie on both EfficientNet hosts (85.7\% Intel recovery). Neither resolves a cap in the repeated Intel MobileNetV2 counts cohort. These architectures broaden scoped diagnosis coverage but do not broaden the observed ranking advantage (Table~\ref{app:replication-full}).
 
 \textbf{The aggregate ranking advantage survives stricter sign checks, with a smaller denominator.}
 Requiring all five process differences to be positive leaves six scoreable cohorts and yields 83.3\% native versus 100\% differential recovery (Table~\ref{tab:sensitivity}). Leave-one-process-out resampling gives 62.5\% versus 91.2\% over 40 correlated recalculations. This checks sensitivity of the same eight cohorts; it supplies no additional independent replication.
@@ -425,7 +427,7 @@ Workload & Caps & Effect / floor\\
 
 \subsection{Recommendations do not require a reference sweep}
 \textbf{Saved prefixes can produce resolved effects without exhaustive timings.}
-Both new BERT profiles select a window cap with a 0.494/0.629 ms effect on AMD/Intel. Only the differential Intel MobileNetV2 prefix yields a resolved effect: 2.447 ms against a 1.499 ms floor (Table~\ref{tab:confirmation}). This validates a useful prefix, not an unmeasured global winner.
+Both new BERT profiles select a window cap with a 0.494/0.629 ms effect on AMD/Intel. Only the differential Intel MobileNetV2 prefix yields a resolved effect: 2.447 ms against a 1.499 ms floor (Table~\ref{tab:confirmation}). This validates a useful prefix, not an unmeasured global winner (Table~\ref{app:confirmation-full}).
 
 \begin{table}[!htbp]
 \caption{Independent confirmation. Prefixes are saved before timing. Columns show their strongest resolved cap in ms. Unresolved means all tested caps fail the timing-and-code criterion.}
@@ -464,19 +466,9 @@ Host & Request & Sec. & Res. & Sec. & Res.\\
 
 
 \textbf{Verification dominates the measured diagnostic cost.}
-Five-process verification takes 16.78--58.71 s for native prefixes and 14.88--51.40 s for differential prefixes (Table~\ref{tab:phase-breakdown}). Differential profiling costs more in every pair, but verifies two candidates instead of three. Its lower full-workflow time therefore depends on the declared verification protocol and candidate budget; it is not an intrinsically cheaper profiler.
+Five-process verification takes 16.78--58.71 s for native prefixes and 14.88--51.40 s for differential prefixes (Table~\ref{tab:phases}). Differential profiling costs more in every pair, but verifies two candidates instead of three. Its lower full-workflow time therefore depends on the declared verification protocol and candidate budget; it is not an intrinsically cheaper profiler.
 
-\begin{table}[!htbp]
-\caption{Median phase seconds, native/differential, across three independent diagnostic trials. Profile includes loading, compilation and trace analysis. Verify runs five fresh processes. Full totals include summarization and appear in Table~\ref{tab:walltime}; all per-method phases appear in Table~\ref{tab:phases}.}
-\label{tab:phase-breakdown}
-\centering\small\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\columnwidth}{@{}lXrrr@{}}
-\toprule
-Host & Request & Profile & Audit & Verify\\
-\midrule
-\input{paper/cc2027_main_phases_compact.tex}
-\end{tabularx}
-\end{table}
+
 
 \section{From Diagnosis to a Validated Source Change}
 \label{sec:deployment}
@@ -525,7 +517,7 @@ Only two natural and three dimmed EfficientNet inputs pass the gain criterion, a
 For one request, accounting predicts 19.77 ms savings for ShuffleNet logits, but independently rebuilding the same native program predicts 37.19 ms (Table~\ref{tab:input-lifetimes}). At 1,000 requests, the rewrite estimate grows to 1.800 s against a 32.77 ms rebuild control. Measured warm execution supports amortized savings; this component accounting does not establish a cold-start speedup.
 
 \section{Limitations and Related Work}
-Timing noise can exceed a small assignment effect. Aliases characterize local variation, not all shared-host interference. We test interventions on one patched release and cap only at or below the native proposal. The contract covers entry fusions, not library-internal schedules or loop-body fusions. Native compiler variability can invalidate a contrast, as GoFast demonstrates. A source rewrite can change additional code and requires independent timing.
+Timing noise can exceed a small assignment effect. Aliases characterize local variation, not all shared-host interference. The paired synthetic panel covers two patched releases; model and primary public timing coverage uses 0.9.0.1; the separate emission-order variant uses 0.8.2. Caps stay at or below the native proposal. The contract covers entry fusions, not library-internal schedules or loop-body fusions. Native compiler variability can invalidate a contrast, as GoFast demonstrates. A source rewrite can change additional code and requires independent timing.
 
 AutoNumerics-Zero reports XLA CPU dispatcher overhead~\cite{autonumericszero}; TapirXLA represents parallelism in lower-level IR~\cite{tapirxla}. Halide separates algorithms and schedules~\cite{halide}; XTAT searches configurations~\cite{xtat}; OptBisect disables transformations after a selected point~\cite{llvmoptbisect}. Our intervention changes one assignment inside its original module. Compiler-aware profilers map generated operations to sources~\cite{deepcontext,kperfir}; we verify recommendation effects. Shared computation and materialization motivate auxiliary-output probes~\cite{systemml,weld}.
 
@@ -547,7 +539,26 @@ OpenAI Codex assisted with implementing and running experiments, verifying artif
 \label{app:protocol}
 The benchmark unit is one computation, input shape and output contract. Repetition on another host, affinity mask or process does not create another configuration. The model suite has seven architectures and 19 configurations (Table~\ref{app:inventory}). Controlled reductions provide 12 configurations, and the selection controls provide 18 graphs.
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
+\caption{Claim-to-evidence map. Complete panels retain no-target outcomes, code-identical controls, numerical failures and unresolved timing. Extra processes, compiler versions and input views are not counted as new algorithms.}
+\label{app:evidence-map}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Claim & Main evidence & Complete evidence and boundary\\
+\midrule
+Local/global attribution & Tables~\ref{tab:individual}, \ref{tab:models} & Tables~\ref{app:reduction-table}, \ref{app:serial-controls}, \ref{tab:patched-versions}; serial targets cannot explain their global delta\\
+Scoped code acceptance & Table~\ref{tab:native-stability} & Tables~\ref{app:native-rebuilds}, \ref{app:runtime-full}; rejected native instability retained\\
+Selective ranking benefit & Tables~\ref{tab:rankings}, \ref{tab:budgets} & Tables~\ref{app:screen-full}, \ref{app:replication-full}, \ref{app:budgets-full}; ties and no-reference cohorts retained\\
+Public applicability & Tables~\ref{tab:public-effects}, \ref{tab:public-extended} & Tables~\ref{app:public-inventory}, \ref{app:census-table}, \ref{app:public-budgets}; ADI and two native-audit failures retained\\
+Independent recommendations & Tables~\ref{tab:confirmation}, \ref{tab:walltime} & Tables~\ref{app:confirmation-full}, \ref{app:walltime-trials}, \ref{tab:phases}; no guaranteed winner\\
+Source-change utility & Tables~\ref{tab:deployment}, \ref{tab:input-transfer} & Tables~\ref{app:deployment-full}, \ref{app:layout-processes}, \ref{app:input-counts}; EfficientNet unresolved inputs retained\\
+Joint and lifetime limits & Table~\ref{tab:interaction-main} & Tables~\ref{app:interaction-processes}, \ref{tab:input-lifetimes}; no cross-mask additivity or measured cold-start claim\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[!htbp]
 \caption{The 19 complete model configurations. Each request uses resident pretrained weights. BERT uses four token sequences. The diagnostic source change is an intervention on these requests rather than an additional model configuration.}
 \label{app:inventory}
 \centering\small
@@ -566,7 +577,7 @@ EfficientNet-B0 & Batch one, logits only & 1\\
 \end{tabularx}
 \end{table*}
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{Effective timing protocols. Each process executes all lanes in shuffled order within each round. Profile calls are measured separately from uninstrumented latency. The full wall-time experiment uses three trials per method and host/request, each containing a five-process verification.}
 \label{app:protocol-table}
 \centering\small
@@ -582,6 +593,8 @@ Partial task caps & 8 & 5 & 10 & 48\\
 Two-fusion interaction & 4 & 9 & 12 & 48\\
 Classifier-layout changes & 4 & 5 & 10 & 36\\
 Multi-input classifier rewrite & 4 & 5 & 5 per input & 24 per input\\
+Paired patched releases (each case/release) & 4 & 5 & 8 & 32\\
+Parameter-order variant diagnosis & 4 & 5 & 10 & 36\\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -595,9 +608,10 @@ Preprocessed model inputs and parameter fixtures are pinned by SHA-256. Counts a
 \paragraph{Calibration.}
 For each process, each executable's median is computed first. Lane medians are differenced within a process and summarized across processes. The original reduction panel uses the interpolated 95th percentile of the six absolute median differences among four native lanes. Candidate sweeps and partial-cap tests use their maximum; a resolved positive cap also requires changed optimized code and at least four of five positive process differences. A separately rebuilt native lane tests build/load variation beyond same-executable aliases. The interaction panel uses a separate four-lane interaction floor.
 
+\clearpage
 \section{Complete Controlled and Model Contrasts}
 \label{app:controlled}\label{app:models-full}
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{All 12 controlled workloads at four cores, on each CPU. Scoped and Global are relative to Native. Values are paired process medians in microseconds. Floors are the original panel's native-alias calibration.}
 \label{app:reduction-table}
 \centering\small
@@ -613,8 +627,20 @@ Family & Shape & Readout & Scoped & Global & Floor & Scoped & Global & Floor\\
 
 
 
+\begin{table*}[!htbp]
+\caption{All one-core controlled workloads, in microseconds. Each contrast is the median of five process-paired differences. All compared LLVM functions and object bytes are identical; a contrast exceeding the alias floor is a timing false signal, not an assignment effect.}
+\label{app:serial-controls}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}llllYYY@{}}
+\toprule
+Host & Family & Size & Primary & Scoped--Native & Global--Native & Floor\\
+\midrule
+\input{paper/cc2027_app_serial_controls.tex}
+\end{tabularx}
+\end{table*}
+
 \paragraph{Identical-code controls remain essential.}
-At one core, the reduction panel emits no parallel entry annotations and all compared functions and objects match. Three AMD contrasts nonetheless exceed their original alias floors. In the model panel, one 16-token code-identical pair also exceeds its floor in both Intel repeats. These observations remain timing false signals and are not used to claim a scheduling effect.
+At one core, the reduction panel emits no parallel entry annotations and all compared functions and objects match. Three AMD contrasts nonetheless exceed their original alias floors. Table~\ref{app:serial-controls} records all 24 one-core controls. In the model panel, one 16-token code-identical pair also exceeds its floor in both Intel repeats. These observations remain timing false signals and are not used to claim a scheduling effect.
 
 \begin{figure}[t]
 \includegraphics[width=\linewidth]{paper/cc_figures/maxabs-task-curve.pdf}
@@ -625,11 +651,12 @@ At one core, the reduction panel emits no parallel entry annotations and all com
 \paragraph{Fixed-affinity partial caps.}
 The main partial-cap experiment contains 12 host/workload pairs, 60 timed processes and 12 separate audits. All 30 ceilings that reduce native task counts change only the selected LLVM function and object. The other 18 ceilings keep both assignment and code. Twenty-two changed-count contrasts resolve as slowdowns. A cap above the native proposal tests identity, not greater-than-native parallelism.
 
+\clearpage
 \section{Public Numerical Workloads}
 \label{app:public}
 NPBench revision \texttt{f2d7f27d87ba} (full revision in the artifact) supplies the unchanged initializer, NumPy kernel and JAX kernel for each row in Table~\ref{app:public-inventory}. The source is BSD-3-Clause; the archive includes the license, revision and individual source hashes. JAX's 64-bit mode preserves upstream dtypes. Scalar preset parameters, including shape, loop bounds and physical constants, are bound statically; initialized arrays and NumPy scalar coefficients are runtime arguments. Mandelbrot has only scalar preset inputs and therefore no dynamic array argument. These are specialized configured workloads, not measurements of a general unspecialized frontend. No generated input or implementation is selected using timing results.
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{Public workload inventory. Parameters are the upstream presets, not retuned sizes. Caps counts natively partitioned entry fusions on AMD/Intel. Zero indicates no eligible entry target after successful compilation and numerical validation; it is not an unrun experiment. GoFast has an eligible fusion but fails the later native-repeat scope audit.}
 \label{app:public-inventory}
 \centering\small
@@ -647,7 +674,7 @@ The wrapper copies initialized inputs before calling the NumPy reference, preser
 \paragraph{Coverage and rejected contrasts.}
 The two CPUs expose the same S-preset counts: 22 candidates per host across ten eligible workloads. GoFast's native-repeat audit changes \texttt{call\_kernel} in the called-computation module; an altered loop-buffer argument mapping changes LLVM and object bytes before a scoped timing can be interpreted. In the Intel pair, the matrix buffer moves from argument slot 14 to slot 8, while a loop temporary moves from slot 12 to slot 13. This is generated address-mapping variation, not merely an LLVM module identifier change. Both failed attempts and the preserved generated code remain in the evidence. The other 21 candidates per host pass their audits. Six no-target workloads per host remain in the original denominator; the intervention does not descend into Jacobi's loop or replace dot-library scheduling.
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{Public budget sensitivity. Recovery is mean percentage of the strongest resolved cap. Scoreable gives reference-bearing / fully measured cohorts; rejected audits and no-target workloads are excluded from this timing denominator but retained in coverage. Differential spends one additional build on the global toggle; native, task-count and output-byte rankings can spend the whole budget on caps. Single-candidate cases cannot test ranking quality.}
 \label{app:public-budgets}
 \centering\small
@@ -684,7 +711,7 @@ The pinned computation emitter collects argument and result descriptors in two \
 \label{app:census}
 The additional 37 entries in Table~\ref{app:census-table} complete a source-enumerated census of 53 native-JAX NPBench workloads. Each uses its original S preset. The adapter preserves all kernel implementations and records corrections to reference-output mapping: Gemver uses \texttt{A,x,w}; Trisolv uses \texttt{x}; FDTD additionally returns the unchanged boundary input; scattering self-energies uses \texttt{Sigma}. Mandelbrot has no initializer and uses its declared scalar parameters. Vadv returns three scratch arrays followed by its declared observable; all runtime outputs are retained and the observable is checked. MLP uses a fixed legacy-RNG initializer seed (23717), restoring the caller state after initialization; its first unseeded cohort failed the cross-process input-digest check and is not reused. Initial failure records remain archived alongside corrected attempts. ADI's mismatch remains unresolved rather than being absorbed into a looser tolerance.
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{Additional 37 native-JAX S entries on Intel. Values count partitioned entry fusions after numerical validation; zero is a completed compilation with no applicable target. Ref. failed denotes ADI's remaining numerical mismatch, so no applicability claim is made for it. These counts describe coverage; completed timing and scope outcomes appear in Table~\ref{tab:public-extended}.}
 \label{app:census-table}
 \centering\small
@@ -700,14 +727,68 @@ Workload & Upstream S parameters & Eligible fusions\\
 \paragraph{ADI numerical sensitivity.}
 An exploratory check retains ADI's failed elementwise criterion rather than relaxing it. JAX and NumPy FP64 differ by only \(1.47\cdot10^{-13}\) in relative L2 norm, but 340 entries fail the fixed absolute/relative tolerance. Re-evaluating the unchanged NumPy kernel with extended-precision arrays also changes its FP64 result (relative L2 difference \(1.04\cdot10^{-13}\)). Thus the failed strict comparison is not sufficient evidence of a compiler correctness defect. The workload stays outside the accepted timing panel while the archive retains its arrays and comparison metrics.
 
+\clearpage
 \section{Code-Scope and Compiler-Version Checks}
 \label{app:code}
+\begin{table*}[!htbp]
+\caption{Native selection on the same Intel mask across stock releases. Eligible is the number of exclusive auxiliary reduction fusions. Tasks lists their native counts. None means zero eligible fusions; it is not a missing compilation. Partitioned counts all parallel entry kernels. This panel measures structure only; patched-release timing is reported separately.}
+\label{tab:versions}\label{app:versions}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{0.4.38} & \multicolumn{3}{c}{0.9.0.1}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Request & Eligible & Tasks & Partitioned & Eligible & Tasks & Partitioned\\
+\midrule
+\input{paper/cc2027_supp_versions.tex}
+\end{tabularx}
+\end{table*}
 
+\subsection{Paired patched-release experiment}
+\label{app:patched-versions}
+JAX 0.8.2 pins XLA revision \texttt{913ae2eaa3cb}; the original 0.9.0.1 pins \texttt{bb760b047bdb}. The same cap patch applies unchanged to both. A private build of the older release uses its hermetic toolchain and preserves the resulting wheel and loaded-binary hashes. Before measurement, an intentionally absent target must trigger the patch-specific rejection, ruling out accidental use of the stock wheel. Both releases then run the same 12 workloads on Intel cores 24--27, with five processes, eight warm-ups and 32 shuffled rounds. This adds 120 timed processes and 24 separate audits; it is a same-host release comparison, not another hardware replication.
+
+\begin{table*}[!htbp]
+\caption{Paired patched releases on the same Intel cores. Each release reports native target tasks, Scoped minus Native, Global minus Scoped (residual), and the alias floor; timing units are microseconds. All 12 targets are unique on both releases. A one-task target has identical scoped code, so a timing-only difference for it is not attributed. Each cell summarizes five paired processes. Median contrasts need not add exactly because each is summarized separately.}
+\label{tab:patched-versions}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lllrrrrrrrr@{}}
+\toprule
+&&&\multicolumn{4}{c}{Patched 0.8.2}&\multicolumn{4}{c}{Patched 0.9.0.1}\\
+Family & Size & Primary & Tasks & Scoped & Residual & Floor & Tasks & Scoped & Residual & Floor\\
+\midrule
+\input{paper/cc2027_version_paired.tex}
+\end{tabularx}
+\end{table*}
+
+\paragraph{Native stability is also release dependent.}
+A separate five-workload panel compiles each native program four times in three fresh processes per release. GoFast changes generated code in 9/9 first-versus-later comparisons on both releases. Stockham FFT changes in 7/9 on 0.8.2 and 3/9 on 0.9.0.1. Jacobi-2D, softmax and covariance show 0/9 changes on either release. All numerical checks pass and StableHLO is identical within each process. These are correlated comparisons sharing a first build, not nine independent trials; they demonstrate why the strict code audit remains necessary even after a successful release transfer.
+
+
+\subsection{Parameter-order variant and recovered diagnosis}
+\label{app:parameter-order}
+The two pinned XLA revisions contain byte-identical \texttt{computation\_kernel\_emitter.cc}. Its argument and result descriptors are accumulated in \texttt{absl::flat\_hash\_set} and copied to vectors. The variant sorts both vectors by allocation index, slice offset, slice size and shape-with-layout before emitting the prototype. It retains the cap patch and uses the same pinned 0.8.2 frontend, numerical dependencies and four-core mask. Source, patch, wheel, loaded-binary and generated build-configuration hashes are archived separately from the baseline.
+
+A fixed panel of GoFast, Stockham FFT, Jacobi-2D, softmax and covariance runs four native compilations in each of three new processes: 60 variant builds, following 120 builds across the two unchanged releases. Table~\ref{tab:native-stability} reports every comparison. GoFast changes from 9/9 to 0/9 and the three stable controls remain at 0/9. Stockham retains three exact LLVM function differences but no object-byte difference. Renaming local LLVM identifiers in first-occurrence order makes each of these three function pairs text-identical; this is explanatory analysis only. The acceptance audit is unchanged, and Stockham remains excluded from scoped timing.
+
+After GoFast passes the native stability panel, one independent full code audit and five fresh timing processes test Native, native rebuild, Global and its single scoped candidate, with the existing alias calibration. All output checks pass. The candidate is \texttt{broadcast\_add\_fusion}; its resolved median contrast is 5,158.1\us{}, its floor is 150.8\us{}, and the native-rebuild contrast is $-6.5$\us{}. Native and differential profiling both recover the single candidate; this is recovery of diagnostic applicability, not new evidence for ranking superiority. The variant has no measured general performance or correctness advantage, and has not been accepted upstream.
+
+\begin{table*}[!htbp]
+\caption{Complete native-rebuild counts: four builds in each of three processes. P0--P2 count changed optimized functions or objects versus that process's first build, out of three comparisons. Object counts report the subset with differing object bytes. All input and numerical checks pass. Sorting is a separate 0.8.2 compiler variant; Stockham's remaining three differences are local LLVM identifiers and still fail the exact audit.}
+\label{app:native-rebuilds}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lXrrrrr@{}}
+\toprule
+Compiler & Workload & P0 & P1 & P2 & Total / 9 & Objects / 9\\
+\midrule
+\input{paper/cc2027_app_native_rebuilds.tex}
+\end{tabularx}
+\end{table*}
 
 \paragraph{Before and after assignment.}
 The 48 synthetic and 14 model pre-assignment comparisons match byte for byte. Scoped changes then affect the selected assignment while leaving other entry annotations intact. Post-compilation checks independently compare optimized functions and object hashes. EfficientNet emits identically named GEMV helpers in different LLVM modules; matching uses module-plus-symbol identity to avoid conflating those definitions.
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{Intel static allocation and runtime checks. Allocation totals and entry-copy counts match across all modes. Worker starts are medians of 20 calls and include work outside the target.}
 \label{app:runtime-full}
 \centering\small
@@ -729,9 +810,10 @@ The four instrumented requests preserve their static entry instruction sequence 
 \paragraph{Dependency boundaries.}
 An auxiliary-only tuple-valued variadic reduction is accepted at both tested sizes. When one projection contributes to the primary result, the fusion is shared and is rejected; wrapping the primary output in a nested tuple preserves that refusal. Both sizes retain one tuple-valued fusion with two explicit projections, so the controls exercise the compiled projection paths.
 
+\clearpage
 \section{Original Ranking and Transfer Panels}
 \label{app:ranking}
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{Initial four-model ranking panel. Entries are fractions of the strongest resolved full-sweep effect found with one/three caps. An auxiliary abstention means there is no unique eligible partitioned reduction. Intel MobileNetV2 completed all caps, but no positive effect passed its reference criterion; recovery is therefore undefined.}
 \label{app:initial-budget}
 \centering\small
@@ -753,7 +835,7 @@ Intel & BERT attention 128 & .12/.12 & .68/.68 & .68/.68 & 1/1 & .64\\
 
 
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{Shape and architecture transfer from the earlier panel. Fractions use one/three caps; Best is ms. Abstention means no unique eligible partitioned auxiliary reduction. MobileNetV2 batch-four first-sweep rankings are retained, although the independent retests do not resolve their winners.}
 \label{app:transfer-table}
 \centering\small
@@ -762,6 +844,42 @@ Intel & BERT attention 128 & .12/.12 & .68/.68 & .68/.68 & 1/1 & .64\\
 Host & Request & Candidates & Auxiliary & Tasks & Bytes & Profile & Best ms\\
 \midrule
 \input{paper/cc2027_transfer_rows.tex}
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[!htbp]
+\caption{Frozen diagnostic cohorts at three additional builds. Best and Floor are milliseconds; the remaining columns are recovery percentages. Differential charges one Global build, while filtering additionally needs a code audit. Every cohort has a resolved positive reference; zero recovery means the tested prefix missed it.}
+\label{app:screen-full}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lXrrrrrrrr@{}}
+\toprule
+Host & Request & Caps & Best & Floor & Tasks & Bytes & Native & Diff. & Filter\\
+\midrule
+\input{paper/cc2027_supp_screen.tex}
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[!htbp]
+\caption{Complete later interface/architecture replications. Floor, native rebuild and Best are milliseconds; Native/Diff. are three-build recovery percentages. No resolved cap means all tested effects fail the timing-and-code rule, so neither a positive reference nor a recovery percentage is defined. These cohorts are separate from the frozen eight.}
+\label{app:replication-full}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Xlrrrrrr@{}}
+\toprule
+Request & Host & Caps & Floor & Native rebuild & Best & Native & Diff.\\
+\midrule
+\input{paper/cc2027_supp_replication.tex}
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[!htbp]
+\caption{Independent prefix confirmation. Prefix unions were frozen from fresh profiles before measurement. Caps counts the distinct tested candidates; Native and Diff. are the strongest resolved contrast in each prefix, in milliseconds. Unresolved denotes a fully tested prefix without a cap satisfying the timing-and-code criterion.}
+\label{app:confirmation-full}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lXrrrr@{}}
+\toprule
+Host & Request & Caps & Floor & Native & Diff.\\
+\midrule
+\input{paper/cc2027_supp_confirmation.tex}
 \end{tabularx}
 \end{table*}
 
@@ -774,7 +892,7 @@ Batch-four MobileNetV2's largest first-sweep contrast is 10.17 ms on AMD and 3.2
 \label{fig:budget-cost}
 \end{figure*}
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{Budget sensitivity on eight frozen cohorts. Triples give mean recovery (\%), exact winners out of eight, and median build-plus-profile seconds. The filter uses a separate global LLVM audit excluded from these costs. Full workflow costs, including verification, appear in Table~\ref{tab:walltime}.}
 \label{app:budgets-full}
 \centering\small
@@ -791,7 +909,7 @@ Method & Recovery & Hits & Cost & Recovery & Hits & Cost & Recovery & Hits & Cos
 \paragraph{Random selection reference.}
 Sort the full sweep's resolved slowdowns together with a zero for each unresolved cap. At budget \(b\), the \((i+1)\)-th sorted value is the maximum in \(C(i,b-1)\) of the \(C(n,b)\) possible subsets. This exactly computes uniform selection without replacement. The eight frozen cohorts give expected mean recovery of 13.3\%, 19.2\%, and 29.7\% at budgets two, three, and five. No timing simulation is used.
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{Per-cohort sensitivity on the frozen panel, using the same candidate prefixes. Values are recovery percentages. No reference means no cap passes the all-five-positive rule, so a recovery denominator does not exist. Leave-one-out columns give the range over five dependent recalculations per cohort.}
 \label{app:sensitivity}
 \centering\small
@@ -804,6 +922,9 @@ Cohort & Native & Diff. & Native & Diff. & Native & Diff.\\
 \end{tabularx}
 \end{table*}
 
+
+
+\clearpage
 \section{Replication, Interaction and Deployment Details}
 \label{app:interactions}\label{app:deployment}
 \paragraph{Input-transfer protocol.}
@@ -813,7 +934,7 @@ The follow-up freezes source indices \(2+8k\), \(k=0,\ldots,9\), from the existi
 For a lifetime of \(L\) calls, accounting adds the recorded compile time, one-time packing where applicable, and \(L\) times the mean per-input median over the fixed 20-input mixture. The comparison rebuilds the native program as well as the packed program. It excludes model loading, external request queuing and cold caches; values are component sums, not timed end-to-end lifetimes. Native rebuild controls can exceed the alias floor on individual inputs, reinforcing the original audit-and-noise caveat.
 
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{Weight prepacking across two interfaces and two architectures. Savings are paired Native minus Packed; positive favors Packed. The target transpose disappears in every cohort. Unresolved means savings fail the timing criterion, not missing data. Percentages divide paired savings by the native median.}
 \label{app:deployment-full}
 \centering\small
@@ -824,7 +945,7 @@ Host & Request & Native ms & Saving ms & Floor ms & Saving \% & Pack once ms & O
 \input{paper/cc2027_main_layout.tex}
 \end{tabular}
 \end{table*}
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{Median wall-time phases in seconds across three diagnostic trials. Profile includes fixture setup, compilation and trace analysis; Verify includes five independent timing processes. Totals are medians of sums, so phase medians need not add exactly.}
 \label{tab:phases}
 \centering\small
@@ -836,7 +957,7 @@ Host & Request & Method & Profile and rank & Scope audit & Verify & Summarize & 
 \end{tabular}
 \end{table*}
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{Independent complete-diagnosis trials, in seconds. Each trial includes a new profile, a saved prefix, a code audit, and five timed verification processes. Resolved counts trials with any positive cap above their own floor and with a code change.}
 \label{app:walltime-trials}
 \centering\small
@@ -848,7 +969,7 @@ Host & Request & Method & Trial 1 & Trial 2 & Trial 3 & Resolved out of 3\\
 \end{tabular}
 \end{table*}
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{All paired process savings from source-level prepacking, in ms. Each column is one independent process; the final column is the independently rebuilt native contrast. Negative savings favor the original request. EfficientNet's medians do not exceed their respective floors despite removal of the target transpose.}
 \label{app:layout-processes}
 \centering\small
@@ -863,10 +984,22 @@ Host & Request & P0 & P1 & P2 & P3 & P4 & Native rebuild\\
 \paragraph{Interaction criterion.}
 For each process, compute \(T_{AB}-T_A-T_B+T_N\) from four separately compiled lanes. The floor is the maximum absolute median of the three corresponding contrasts among four native lanes. A result must exceed its floor on both Intel masks with at least seven of nine same-sign processes in each. None of the three tested interactions meets that joint criterion. AMD confirms that magnitudes and signs can change. We do not claim additivity or nonadditivity from a single passing cohort.
 
+\begin{table*}[!htbp]
+\caption{All nine process differences for two-fusion interactions, in microseconds. A|N caps A on the native B background; A|B caps A after B is serial. Interaction is the within-process difference A|B minus A|N. Process columns belong to independent processes within a cohort; the main text reports the joint two-Intel-mask acceptance rule and its unresolved outcome.}
+\label{app:interaction-processes}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}llXrrrrrrrrr@{}}
+\toprule
+Host & Case & Contrast & P0 & P1 & P2 & P3 & P4 & P5 & P6 & P7 & P8\\
+\midrule
+\input{paper/cc2027_app_interaction_processes.tex}
+\end{tabularx}
+\end{table*}
+
 \paragraph{Source-change protocol.}
 Classifier weights are converted to a contiguous transposed layout once on the host and then passed as resident parameters. All compared lanes use their own compiled program. The original ShuffleNet request preserves four count maps; pure logits requests omit those outputs. Logits match the fixed source output within tolerance, and count maps match exactly. Five-process medians, compiler outputs and one-time packing costs are retained.
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{Intel lifetime accounting in ms. Every lifetime cell is rewrite saving / native-rebuild saving, both relative to the original native lane. Positive favors the alternate lane. Setup includes compilation and packing once; execution uses the fixed input mixture. The native-rebuild control makes compilation and execution variation visible. These are not independent cold-start measurements or confidence intervals.}
 \label{tab:input-lifetimes}
 \centering\small
@@ -878,7 +1011,7 @@ Request & Pack once & 1 call & 10 calls & 100 calls & 1,000 calls\\
 \end{tabularx}
 \end{table*}
 
-\begin{table*}[!tbp]
+\begin{table*}[!htbp]
 \caption{All paired-input rewrite results on Intel. N/D are natural/dimmed views of the same identity. Each effect cell is saving / alias floor in ms; the adjacent cell gives positive processes out of five and G (resolved gain), L (resolved loss), or U (unresolved). Unresolved means a complete measurement did not pass the declared criterion. All output checks pass. Full native timings and independent rebuild controls remain in the replay artifact.}
 \label{app:input-counts}\label{app:input-logits}\label{app:input-efficientnet}
 \centering\small

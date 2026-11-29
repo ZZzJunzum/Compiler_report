@@ -52,3 +52,47 @@ native compilations in each on both patched versions after the paired
 reduction panel. public_stability --extended records all five; the default
 four-case report is unchanged so the old artifacts retain their exact replay.
 The follow-up driver is queued, not counted as completed evidence.
+
+## Built and tested variant, 2026-11-29
+
+This event supersedes the earlier unbuilt status while preserving that history.
+A separate 0.8.2 XLA tree and environment retain the baseline cap patch and add
+stable-computation-parameters.patch. Wheel SHA-256:
+c034ba54df311d8b14106643f61a6269c96353d324a299cf65986fa71329c7d9.
+Patched emitter SHA-256:
+be3bf5c865da9d1652f296dac71cb157a29f542e5c80f9d4a28b9f62cb4fdaa9.
+The same hermetic toolchain, dependencies, two build jobs and four-core CPU
+measurement mask were used. Baseline source, wheel and environment remain
+intact. The generated frontend configuration was restored after the build.
+
+All five prespecified workloads completed three processes x four native
+builds (60 builds). GoFast changes fall from baseline 9/9 to variant 0/9.
+Jacobi-2D, softmax and covariance remain 0/9. Stockham retains 3/9 exact LLVM
+function differences, but no changed objects. All numerical comparisons pass.
+The variant archive was extracted separately and replayed exactly into
+results/cc2027/partition/stable-parameters-intel.json.
+
+For each of Stockham's three differing pairs, first-occurrence renaming of
+LLVM local identifiers produces identical function text. The explanatory
+checker scripts/check_cc_stockham_names.py preserves instructions, globals,
+constants and metadata and records original function hashes. This analysis
+does not change the strict audit: Stockham remains rejected, and no scoped
+Stockham timing is claimed for the variant.
+
+After the stability gate, GoFast completed one full generated-code audit and
+five fresh timing processes with Native, native rebuild, Global, the sole
+scoped candidate and the existing aliases. Only broadcast_add_fusion changes
+under the cap. The resolved Scoped minus Native contrast is 5.158 ms versus
+a 0.151 ms floor; native rebuild is -0.006 ms. This is a scheduling contrast,
+not a demonstrated source-level speedup. With one candidate, all ranking
+methods recover it; no ranking superiority follows.
+
+reproduction/cc2027/cc-stable-parameters-diagnosis-intel.zip includes the
+replayable diagnosis, anonymized profile, exact patch, effective build config,
+environment, wheel/emitter hashes and loaded-binary hashes. Its separate
+extraction reproduced the expected report exactly. Binary hashes were read
+from the unchanged variant environment after measurement, not instrumented
+inside each process. The recorded native and capped code is the primary
+scope evidence. This one-host, one-release variant does not prove a general
+compiler correctness fix or universal reproducibility; no upstream claim is
+made.

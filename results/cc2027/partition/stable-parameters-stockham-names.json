@@ -1,0 +1,32 @@
+{
+  "scope": "explanatory comparison only; exact audit still rejects these changes",
+  "comparisons": [
+    {
+      "process": 1,
+      "build": 2,
+      "local_identifier_renaming_equal": true,
+      "original_function_sha256": [
+        "528984996940a2a7bcdb4b47217c06ef18816df72561c5845378cea8b41ac6e7",
+        "fe5efd011454aeb693ac7bb3520c376784f6f8f6f50200f0ff60e490f5e0e1f4"
+      ]
+    },
+    {
+      "process": 1,
+      "build": 3,
+      "local_identifier_renaming_equal": true,
+      "original_function_sha256": [
+        "528984996940a2a7bcdb4b47217c06ef18816df72561c5845378cea8b41ac6e7",
+        "fe5efd011454aeb693ac7bb3520c376784f6f8f6f50200f0ff60e490f5e0e1f4"
+      ]
+    },
+    {
+      "process": 2,
+      "build": 2,
+      "local_identifier_renaming_equal": true,
+      "original_function_sha256": [
+        "528984996940a2a7bcdb4b47217c06ef18816df72561c5845378cea8b41ac6e7",
+        "fe5efd011454aeb693ac7bb3520c376784f6f8f6f50200f0ff60e490f5e0e1f4"
+      ]
+    }
+  ]
+}

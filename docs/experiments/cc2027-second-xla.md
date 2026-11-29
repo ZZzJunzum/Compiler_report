@@ -57,3 +57,45 @@ compiler-identity.json. The version-transfer replay was exercised against all
 12 historical Intel controls / 60 timing processes, then separately verified
 to reject an altered StableHLO file. This validates the offline checker, not
 the still-incomplete second-version experiment.
+
+## Build completion and installation correction
+
+The native compilation completed all 12,615 actions and produced
+jaxlib-0.8.2.dev0+selfbuilt-cp312-cp312-manylinux_2_27_x86_64.whl. The first
+combined pip install stopped because release JAX's metadata requires jaxlib
+>=0.8.2 and the selfbuilt prerelease suffix sorts below it. Preserve the
+first install log. Do not replace or relabel the compiled binary.
+
+The install-only helper uses the exact local jaxlib wheel with --no-deps,
+then the already-pinned JAX source tree with --no-deps. Numerical packages
+are separately pinned to the existing control environment: NumPy 2.3.5,
+SciPy 1.18.1, ml_dtypes 0.7.0, opt_einsum 3.4.0. This bypasses only resolver
+metadata; the runtime version checks and mandatory absent-fusion patch
+preflight still apply. Installation and experiment completion remain
+unproven until their output records exist.
+
+## Completed paired panel, 2026-11-29
+
+Installation and the mandatory patch-specific preflight passed. Baseline wheel
+SHA-256: df4c3fbbb4e31d7c4e6534979138ee68f08f64b60c671d39f6df576506c344a5.
+All 12 cases completed on both releases: 24 independent code audits and 120
+timing processes, each with the frozen warmup/round/alias protocol. Every
+target is unique; each version changes only the scoped function in four cases.
+Seven residual contrasts exceed their alias floors with non-target code
+changes in each version. Large-heavy MaxAbs retains a serial target and
+3.992/3.873 ms residuals. Large-heavy Moments retains a positive scoped
+contrast (1.840/1.459 ms), but its residual changes sign (-0.449/+0.095 ms).
+This supports the local/global distinction, not portable effect magnitudes.
+
+The anonymous archive reproduction/cc2027/cc-version-paired-intel.zip was
+extracted independently and both version_transfer reports exactly matched
+expected.json. results/cc2027/partition/version-paired-intel.json and the
+paper table derive from that replay. Source, cap patch, build/install scripts,
+wheel identity, dependencies and loaded-binary hashes are archived. The first
+failed install remains in the private log; no binary was substituted.
+
+The subsequent five-workload stability panel also finished: 120 native builds,
+three processes and four builds per case/release. GoFast changes in 9/9
+comparisons on both releases; Stockham in 7/9 and 3/9; the three controls in
+0/9 each. Both anonymous stability archives replay exactly. Counts describe
+correlated first-versus-later comparisons, not independent Bernoulli trials.

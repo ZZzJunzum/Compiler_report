@@ -21,6 +21,13 @@ EXTENDED_NAMES = (
     'syr2k', 'syrk', 'trisolv', 'trmm', 'vadv',
 )
 EXTENDED_CASES = tuple(f'npbench-{name}-S' for name in EXTENDED_NAMES)
+DYNAMIC_SCALARS = {
+    'mandelbrot1': ('xmin', 'xmax', 'ymin', 'ymax', 'horizon'),
+    'mandelbrot2': ('xmin', 'xmax', 'ymin', 'ymax', 'horizon'),
+    'nbody': ('dt', 'G', 'softening'),
+    'softmax': (),  # Identical-policy control, not an additional algorithm.
+}
+DYNAMIC_CASES = tuple(f'npbench-{name}-S-dynamic' for name in DYNAMIC_SCALARS)
 
 
 def module(path):
@@ -34,10 +41,11 @@ def request(case, assets):
     import jax
     import numpy as np
 
-    if case not in (*CASES, *LARGE_CASES, *EXTENDED_CASES):
+    if case not in (*CASES, *LARGE_CASES, *EXTENDED_CASES, *DYNAMIC_CASES):
         raise ValueError(f"Unfrozen public case: {case}")
     jax.config.update("jax_enable_x64", True)
-    name, preset = case.removeprefix("npbench-").rsplit("-", 1)
+    dynamic_policy = case.endswith('-dynamic')
+    name, preset = case.removesuffix('-dynamic').removeprefix("npbench-").rsplit("-", 1)
     root = assets / "npbench"
     revision = (root / "REVISION").read_text().strip()
     if revision != REVISION:
@@ -70,6 +78,8 @@ def request(case, assets):
     # Preset parameters stay static, including physical/region constants.
     # Initialized NumPy arrays and NumPy scalar coefficients are dynamic.
     dynamic = [key for key in names if isinstance(values[key], (np.ndarray, np.generic))]
+    if dynamic_policy:
+        dynamic = [key for key in names if key in dynamic or key in DYNAMIC_SCALARS[name]]
     input_arrays = tuple(np.asarray(values[key]) for key in dynamic)
     input_hash = hashlib.sha256()
     for key, array in zip(dynamic, input_arrays, strict=True):
@@ -112,4 +122,6 @@ def request(case, assets):
         "reference_output_indices": [3] if name == 'vadv' else None,
         "initializer_legacy_seed": 23717 if name == 'mlp' else None,
     }
+    if dynamic_policy:
+        provenance['dynamic_preset_scalars'] = list(DYNAMIC_SCALARS[name])
     return provenance, jax.device_put(input_arrays), forward, reference

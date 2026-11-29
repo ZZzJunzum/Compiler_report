@@ -5,7 +5,7 @@ from pathlib import Path
 from time import perf_counter_ns
 
 from fusionscope.cc2027.diagnostic_budget import rankings, save
-from fusionscope.cc2027.npbench_adapter import CASES, LARGE_CASES, EXTENDED_CASES, request
+from fusionscope.cc2027.npbench_adapter import CASES, LARGE_CASES, EXTENDED_CASES, DYNAMIC_CASES, request
 from fusionscope.cc2027.partition_probe import compile_mode
 
 
@@ -56,6 +56,6 @@ if __name__ == "__main__":
     p.add_argument("--assets", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--medium", action="store_true")
-    p.add_argument("--case", choices=(*CASES, *LARGE_CASES, *EXTENDED_CASES))
+    p.add_argument("--case", choices=(*CASES, *LARGE_CASES, *EXTENDED_CASES, *DYNAMIC_CASES))
     a = p.parse_args()
     run(a.assets, a.out, (a.case,) if a.case else LARGE_CASES if a.medium else CASES)

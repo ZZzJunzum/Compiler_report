@@ -14,7 +14,8 @@ from fusionscope.cc2027.public_report import report
 def public_evidence(archive, path, name, root):
     data = path.read_bytes()
     if path.suffix in ('.hlo', '.mlir', '.json', '.txt', '.ll'):
-        data = data.replace(str(root.parents[1]).encode(), b'workspace')
+        project = next((parent for parent in root.parents if parent.name == 'compiler_report'), root.parents[1])
+        data = data.replace(str(project).encode(), b'workspace')
         data = HLO_PREFIX.sub(b'"fusionscope/', data)
     if IDENTIFIERS.search(data):
         raise ValueError(f"Host identifier remains in {name}")

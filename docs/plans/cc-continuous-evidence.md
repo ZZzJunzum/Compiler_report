@@ -38,10 +38,9 @@ reported panels. Acceptance cannot be guaranteed.
   resolves five, with 15 unresolved.
   Lifetime estimates include measured compilation and packing costs and remain
   accounting, not independently timed cold-start trials.
-- IN PROGRESS — CC-PART-21: JAX 0.8.2 / pinned XLA 913ae2e source hashes verified;
-  the existing cap patch applies unchanged. Private hermetic build started after
-  multi-input timing completed, then both compiler versions run
-  the 12-reduction panel. Stock-version graphs are not causal replication.
+- COMPLETE — CC-PART-21: both patched releases completed the 12-reduction
+  panel and replay. See the completion and reviewer audit below. Stock-version
+  graphs remain separate structural evidence.
 
 ## Candidate public suites
 NPBench has native JAX implementations and NumPy references and is the current
@@ -152,3 +151,46 @@ and call them unmodified benchmark results.
   all 12 historical Intel controls and 60 timing processes. Confirm wheel
   metadata/dependency compatibility at installation; build.py defaults to a
   selfbuilt snapshot suffix, so package installation is still unverified.
+
+## Completed iteration: release transfer and native emission, 2026-11-29
+- COMPLETE — CC-PART-21: 12 cases x two patched releases x five processes,
+  24 audits and 120 timing processes. Both anonymous reports replay exactly.
+  Large MaxAbs replicates the attribution gap; Moments residual sign reverses.
+- COMPLETE — CC-PART-22 frozen validation panel: 120 baseline native builds
+  across two releases plus 60 separate sorting-variant builds. GoFast changes
+  9/9 -> 0/9 on 0.8.2; three controls remain stable. Stockham retains three
+  exact LLVM differences with unchanged objects; local-name normalization is
+  explanatory only. The strict rejection is retained.
+- COMPLETE — GoFast variant follow-up: one code audit plus five processes;
+  5.158 ms scoped contrast versus 0.151 ms floor. Anonymous replay matches.
+  Separate variant evidence does not change the original public denominator.
+
+## Reviewer audit after this iteration
+1. "Is the mechanism tied to one compiler snapshot?" Reduced by the paired
+   12-case experiment, but full model/public timing remains predominantly
+   0.9.0.1. Do not infer effect-size portability from mechanism replication.
+2. "Can your audit distinguish harmless LLVM text changes?" It deliberately
+   remains strict. Stockham illustrates false rejection relative to object
+   equality. Name normalization explains this case but is not a validated
+   replacement audit or semantic equivalence proof.
+3. "Did a failed audit yield an actionable compiler change?" GoFast's parameter
+   ordering case now supports this on one release/host. A broader regression
+   corpus or upstream acceptance remains absent.
+4. "Does your external suite depend on static scalar specialization?" Still
+   open. Next freeze a dynamic-parameter panel using unchanged NPBench kernels
+   with explicit physical/region scalar arguments. Count it as a frontend
+   policy ablation, not new algorithms or a second suite.
+5. "Is short-lived deployment faster?" Component accounting is not a measured
+   cold-start service experiment. Keep the distinction or add direct trials.
+6. School AMD additions remain blocked by the unresponsive SSH session. No
+   queue submission or result is inferred from a lost connection.
+
+## Manuscript integration checkpoint, 2026-11-29
+User priority: integrate all completed evidence first, keep a dense roughly
+10-page main text, and allow the unified appendix to grow without a fixed limit.
+The dynamic-scalar panel has a protocol and driver but has not been launched
+or counted as a result at this checkpoint. Existing raw anonymous archives
+remain local in reproduction/cc2027; versioned summaries and replay scripts
+are in Git. Appendix sections contain complete controls, ranking replications,
+confirmation, compiler stability and process-level interaction data, with a
+claim-to-evidence map referenced from the introduction.

@@ -57,8 +57,8 @@ its four M configurations add sizes rather than algorithms.
   EfficientNet only resolves gains on five. The lifetime table reports a
   same-source rebuild control and is explicitly component accounting.
 
-Latest rendered draft: ten main-text pages, one references page and nine
-appendix pages. The teaser and benchmark construction diagrams now replace both placeholders. The task
+Latest content update: ten main-text pages, with references and an unrestricted
+appendix following. Exact page totals are recorded after final rendering. The teaser and benchmark construction diagrams now replace both placeholders. The task
 curve is now in the appendix beside its complete protocol. All 60 distinct
 input/interface results fit in one paired-input appendix table, with full
 raw timing, native latency and rebuild controls in the replay archive.
@@ -68,3 +68,26 @@ and source-rewrite results directly; its bars start at zero and whiskers show
 the complete process range. Benchmark.py reports workload/configuration counts
 without treating host/process repeats as new workloads. Both render as PDF
 and PNG using the supplied figure style and have been visually checked.
+
+## Integrated evidence update, 2026-11-29
+
+- Added the completed 12-case paired patched-release experiment (120 timing
+  processes, 24 audits); full version contrasts appear in the appendix.
+- Added the separate parameter-order compiler variant: 60 native builds,
+  followed by one GoFast audit and five timing processes. Stockham's remaining
+  exact LLVM differences stay rejected; no universal fix is claimed.
+- Connected previously generated full ranking-replication and independent
+  confirmation tables to the appendix. Added the 24 one-core controls,
+  all nine process contrasts for each interaction cohort, and complete
+  process-wise native rebuild counts.
+- Added a claim-to-evidence index and direct references from the main text.
+  Appendix sections flush their own table queue before the next section,
+  preventing unrelated tables from collecting at the end of the document.
+- CC-PART-23 dynamic-scalar code and protocol are prepared, but this manuscript
+  update does not treat that planned panel as completed evidence.
+
+Verified rendering at this checkpoint: 29 pages = 10 main + 1 references +
+18 appendix. The appendix is deliberately unrestricted; full-width tables
+remain within their own sections. Main text and appendix use the same class
+and typography. The main-only PDF is an extraction from the unified source,
+not a separately maintained manuscript.
