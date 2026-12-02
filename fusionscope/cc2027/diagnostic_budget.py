@@ -344,13 +344,18 @@ if __name__ == "__main__":
     parser.add_argument("--assets", type=Path)
     parser.add_argument("--case", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS, *REPLICATION_REQUESTS, *PUBLIC_CASES))
     parser.add_argument("--process", type=int, choices=range(PROCESSES), default=0)
-    parser.add_argument("--audit", action="store_true")
+    capture_mode = parser.add_mutually_exclusive_group()
+    capture_mode.add_argument("--audit", action="store_true")
+    capture_mode.add_argument("--audit-timing", action="store_true",
+                              help="New cohort: bind artifact audits to the actual timed executables")
     parser.add_argument("--coverage", action="store_true")
     parser.add_argument("--transfer", action="store_true")
     parser.add_argument("--only", action="append", choices=(*REQUESTS, *TRANSFER_REQUESTS, *VISION_REQUESTS, *SCREEN_REQUESTS, *REPLICATION_REQUESTS, *PUBLIC_CASES))
     parser.add_argument("--candidate", action="append", help="Measure only these fusions in a follow-up")
     parser.add_argument("--scoped-only", action="store_true", help="Skip whole-pass controls in a scoped verification")
     args = parser.parse_args()
+    if args.audit_timing and (not args.case or args.coverage or args.only):
+        parser.error("--audit-timing requires one --case")
     if args.scoped_only and not args.candidate:
         parser.error("--scoped-only requires a candidate prefix")
     if args.candidate and not args.case:
@@ -360,6 +365,12 @@ if __name__ == "__main__":
     if args.coverage:
         coverage(args.assets, args.out)
     elif args.case:
-        run(args.case, args.assets, args.out, args.process, args.audit, args.candidate, scoped_only=args.scoped_only)
+        if args.audit_timing:
+            from fusionscope.cc2027.linked_timing import run as linked_run
+
+            linked_run(args.case, args.assets, args.out, args.process, candidates=args.candidate,
+                       scoped_only=args.scoped_only, warmup=WARMUP, rounds=ROUNDS, all_candidates=True)
+        else:
+            run(args.case, args.assets, args.out, args.process, args.audit, args.candidate, scoped_only=args.scoped_only)
     else:
         print(json.dumps(summarize(args.out, transfer=args.transfer, cases=args.only), indent=2, allow_nan=False))

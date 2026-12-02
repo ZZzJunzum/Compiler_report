@@ -1,5 +1,7 @@
 # FusionScope
 
+**2026-12-02：原机逐实例关联复验已完成。** AMD 与 Intel 共 60 个正式进程、190 个计时编译实例、15,680 个样本全部通过审计及独立回放。MaxAbs/Moments 的局部归因得到支持；BERT 仅 AMD 的局部效应已分辨，Intel 未分辨。捕获开关及代码相同控制的限制一并保留。[结果与完整协议](docs/experiments/cc2027-linked-original-host-results.md) · [CC 正文与附录](output/pdf/FusionScope-CC2027.pdf)
+
 **两个激活计数何时值得并行？** 本研究固定程序的主输出和两个计数，追踪 XLA 如何按归约输出形状分派 CPU 工作，并把局部改写带到事先留出的程序上检验。[英文论文 PDF](output/pdf/FusionScope.pdf) · [LaTeX 原稿](paper/FusionScope.tex) · [中文实验报告与部署账目](results/partition_boundary/README.md)
 
 在一台有 12 个逻辑 CPU 的 i5-13420H 上，同一条仿射链的逐行联合计数在允许 1 个逻辑 CPU 时比独立计数慢 74.47 微秒，在默认亲和性下快 23.73 微秒。对只返回输入和统计的简化程序，默认亲和性下，288×160 的计数保留分区多花 32.20 微秒，1536×1024 的计数保留分区节省 852.63 微秒。固定 46,080 个元素改变行数，观察到编译器从无外层分区到 4 份、再到 12 份。[配对耗时与重复性门槛](results/partition_boundary/discovery/analysis/pairs.csv) · [三个亲和配置的编译证据](results/partition_boundary/discovery/analysis/kernels.csv)

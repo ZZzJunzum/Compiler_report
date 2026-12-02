@@ -1,0 +1,892 @@
+{
+  "status": "complete",
+  "plan_sha256": "f75ea081fb4144337f0904af2617329cd8107703f5c02b26c04414284da76a95",
+  "panels": {
+    "capture": {
+      "maxabs-large-heavy": {
+        "status": "complete",
+        "case": "maxabs-large-heavy",
+        "processes": [
+          {
+            "status": "complete",
+            "timing_samples": 160
+          },
+          {
+            "status": "complete",
+            "timing_samples": 160
+          },
+          {
+            "status": "complete",
+            "timing_samples": 160
+          },
+          {
+            "status": "complete",
+            "timing_samples": 160
+          },
+          {
+            "status": "complete",
+            "timing_samples": 160
+          }
+        ],
+        "paired_ns": [
+          51710.5,
+          28878.5,
+          -124603.5,
+          -124066.0,
+          114101.5
+        ],
+        "effect_ns": 28878.5,
+        "alias_floor_ns": 25790.5,
+        "timing_difference_above_floor": false,
+        "captured_objects_in_plain_executable": true
+      },
+      "moments-large-heavy": {
+        "status": "complete",
+        "case": "moments-large-heavy",
+        "processes": [
+          {
+            "status": "complete",
+            "timing_samples": 160
+          },
+          {
+            "status": "complete",
+            "timing_samples": 160
+          },
+          {
+            "status": "complete",
+            "timing_samples": 160
+          },
+          {
+            "status": "complete",
+            "timing_samples": 160
+          },
+          {
+            "status": "complete",
+            "timing_samples": 160
+          }
+        ],
+        "paired_ns": [
+          58.0,
+          2138.0,
+          978.0,
+          3619.5,
+          -6030.0
+        ],
+        "effect_ns": 978.0,
+        "alias_floor_ns": 3992.5,
+        "timing_difference_above_floor": false,
+        "captured_objects_in_plain_executable": true
+      },
+      "bert-attention-s128": {
+        "status": "complete",
+        "case": "bert-attention-s128",
+        "processes": [
+          {
+            "status": "complete",
+            "timing_samples": 320
+          },
+          {
+            "status": "complete",
+            "timing_samples": 320
+          },
+          {
+            "status": "complete",
+            "timing_samples": 320
+          },
+          {
+            "status": "complete",
+            "timing_samples": 320
+          },
+          {
+            "status": "complete",
+            "timing_samples": 320
+          }
+        ],
+        "paired_ns": [
+          -16207.0,
+          -617.0,
+          -12457.0,
+          12502.0,
+          -19286.0
+        ],
+        "effect_ns": -12457.0,
+        "alias_floor_ns": 27789.5,
+        "timing_difference_above_floor": false,
+        "captured_objects_in_plain_executable": true
+      }
+    },
+    "main": {
+      "maxabs-large-heavy": {
+        "schema": "fusionscope-linked-timing-v1",
+        "planned_processes": 5,
+        "processes": [
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 5,
+            "timing_samples": 256
+          },
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 5,
+            "timing_samples": 256
+          },
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 5,
+            "timing_samples": 256
+          },
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 5,
+            "timing_samples": 256
+          },
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 5,
+            "timing_samples": 256
+          }
+        ],
+        "complete_processes": 5,
+        "status": "complete",
+        "case": "maxabs-large-heavy",
+        "purpose": "scoped_intervention",
+        "alias_floor_ns": 154811.0,
+        "effects": {
+          "native-repeat": {
+            "paired_ns": [
+              531792.0,
+              8507.0,
+              423899.5,
+              179107.0,
+              19994.5
+            ],
+            "median_ns": 179107.0,
+            "resolved": false,
+            "status": "code_identical_control"
+          },
+          "pass-off": {
+            "paired_ns": [
+              3419901.0,
+              3374449.0,
+              3160030.0,
+              3703313.0,
+              3687656.5
+            ],
+            "median_ns": 3419901.0,
+            "resolved": true,
+            "status": "resolved"
+          },
+          "wrapped_reduce-window": {
+            "paired_ns": [
+              3194116.5,
+              3269764.5,
+              2826873.0,
+              3400211.0,
+              3317034.0
+            ],
+            "median_ns": 3269764.5,
+            "resolved": true,
+            "status": "resolved"
+          },
+          "wrapped_reduce": {
+            "paired_ns": [
+              326688.5,
+              212022.5,
+              -373090.5,
+              462079.5,
+              214189.0
+            ],
+            "median_ns": 214189.0,
+            "resolved": false,
+            "status": "already_serial_control"
+          }
+        }
+      },
+      "moments-large-heavy": {
+        "schema": "fusionscope-linked-timing-v1",
+        "planned_processes": 5,
+        "processes": [
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 4,
+            "timing_samples": 224
+          },
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 4,
+            "timing_samples": 224
+          },
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 4,
+            "timing_samples": 224
+          },
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 4,
+            "timing_samples": 224
+          },
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 4,
+            "timing_samples": 224
+          }
+        ],
+        "complete_processes": 5,
+        "status": "complete",
+        "case": "moments-large-heavy",
+        "purpose": "scoped_intervention",
+        "alias_floor_ns": 1554.0,
+        "effects": {
+          "native-repeat": {
+            "paired_ns": [
+              11303.5,
+              -8134.5,
+              2733.5,
+              -1859.5,
+              -5691.0
+            ],
+            "median_ns": -1859.5,
+            "resolved": false,
+            "status": "code_identical_control"
+          },
+          "pass-off": {
+            "paired_ns": [
+              1544916.0,
+              1582174.0,
+              1376978.0,
+              1539115.0,
+              1562086.0
+            ],
+            "median_ns": 1544916.0,
+            "resolved": true,
+            "status": "resolved"
+          },
+          "multiply_reduce_fusion": {
+            "paired_ns": [
+              1346303.0,
+              1377560.5,
+              1252676.5,
+              1367758.0,
+              1378604.0
+            ],
+            "median_ns": 1367758.0,
+            "resolved": true,
+            "status": "resolved"
+          }
+        }
+      },
+      "bert-attention-s128": {
+        "schema": "fusionscope-linked-timing-v1",
+        "planned_processes": 5,
+        "processes": [
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 4,
+            "timing_samples": 448
+          },
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 4,
+            "timing_samples": 448
+          },
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 4,
+            "timing_samples": 448
+          },
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 4,
+            "timing_samples": 448
+          },
+          {
+            "status": "complete",
+            "purpose": "scoped_intervention",
+            "bound_executables": 4,
+            "timing_samples": 448
+          }
+        ],
+        "complete_processes": 5,
+        "status": "complete",
+        "case": "bert-attention-s128",
+        "purpose": "scoped_intervention",
+        "alias_floor_ns": 23163.0,
+        "effects": {
+          "native-repeat": {
+            "paired_ns": [
+              45030.0,
+              23267.5,
+              -13391.5,
+              -30350.5,
+              11645.0
+            ],
+            "median_ns": 11645.0,
+            "resolved": false,
+            "status": "code_identical_control"
+          },
+          "pass-off": {
+            "paired_ns": [
+              1041820.5,
+              1021981.0,
+              954133.0,
+              1088098.5,
+              943847.0
+            ],
+            "median_ns": 1021981.0,
+            "resolved": true,
+            "status": "resolved"
+          },
+          "bitcast_reduce_fusion": {
+            "paired_ns": [
+              -17584.0,
+              12993.5,
+              9943.0,
+              -21570.5,
+              32799.5
+            ],
+            "median_ns": 9943.0,
+            "resolved": false,
+            "status": "completed_unresolved"
+          }
+        }
+      }
+    }
+  },
+  "counts": {
+    "capture": {
+      "complete_processes": 15,
+      "timed_executables": 30,
+      "timing_samples": 3200
+    },
+    "main": {
+      "complete_processes": 15,
+      "timed_executables": 65,
+      "timing_samples": 4640
+    }
+  },
+  "scope_preflight": {
+    "status": "complete",
+    "purpose": "scoped_intervention",
+    "bound_executables": 3,
+    "timing_samples": 6
+  },
+  "case_results": {
+    "maxabs-large-heavy": {
+      "status": "complete",
+      "alias_floor_ns": 154811.0,
+      "native_median_ns": 4366838.5,
+      "process_lane_medians_ns": [
+        {
+          "native-repeat": 4819857.0,
+          "native": 4288065.0,
+          "wrapped_reduce-window": 7482181.5,
+          "wrapped_reduce": 4614753.5,
+          "pass-off": 7707966.0,
+          "alias-a": 4513856.0,
+          "alias-b": 4271059.5,
+          "alias-c": 4381958.0
+        },
+        {
+          "pass-off": 7741287.5,
+          "native": 4366838.5,
+          "native-repeat": 4375345.5,
+          "wrapped_reduce-window": 7636603.0,
+          "wrapped_reduce": 4578861.0,
+          "alias-a": 4484189.5,
+          "alias-b": 4329378.5,
+          "alias-c": 4436237.5
+        },
+        {
+          "pass-off": 7705242.5,
+          "native": 4545212.5,
+          "native-repeat": 4969112.0,
+          "wrapped_reduce": 4172122.0,
+          "wrapped_reduce-window": 7372085.5,
+          "alias-a": 4603934.0,
+          "alias-b": 4262150.0,
+          "alias-c": 4252171.5
+        },
+        {
+          "native-repeat": 4354140.5,
+          "pass-off": 7878346.5,
+          "native": 4175033.5,
+          "wrapped_reduce": 4637113.0,
+          "wrapped_reduce-window": 7575244.5,
+          "alias-a": 4308448.0,
+          "alias-b": 4380514.5,
+          "alias-c": 4410162.5
+        },
+        {
+          "native-repeat": 4389134.5,
+          "wrapped_reduce": 4583329.0,
+          "pass-off": 8056796.5,
+          "native": 4369140.0,
+          "wrapped_reduce-window": 7686174.0,
+          "alias-a": 4829308.5,
+          "alias-b": 5021752.0,
+          "alias-c": 4479456.0
+        }
+      ],
+      "global": {
+        "paired_ns": [
+          3419901.0,
+          3374449.0,
+          3160030.0,
+          3703313.0,
+          3687656.5
+        ],
+        "median_ns": 3419901.0,
+        "resolved": true,
+        "status": "resolved"
+      },
+      "native_repeat": {
+        "paired_ns": [
+          531792.0,
+          8507.0,
+          423899.5,
+          179107.0,
+          19994.5
+        ],
+        "median_ns": 179107.0,
+        "resolved": false,
+        "status": "code_identical_control"
+      },
+      "targets": {
+        "wrapped_reduce-window": {
+          "paired_ns": [
+            3194116.5,
+            3269764.5,
+            2826873.0,
+            3400211.0,
+            3317034.0
+          ],
+          "median_ns": 3269764.5,
+          "resolved": true,
+          "status": "resolved",
+          "native_tasks": 2,
+          "capped_tasks": 1,
+          "changed_functions_per_process": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "changed_objects_per_process": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "residual_paired_ns": [
+            225784.5,
+            104684.5,
+            333157.0,
+            303102.0,
+            370622.5
+          ],
+          "residual_median_ns": 303102.0,
+          "residual_above_floor_same_sign": true,
+          "global_changed_non_target_functions": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "wrapped_reduce": {
+          "paired_ns": [
+            326688.5,
+            212022.5,
+            -373090.5,
+            462079.5,
+            214189.0
+          ],
+          "median_ns": 214189.0,
+          "resolved": false,
+          "status": "already_serial_control",
+          "native_tasks": 1,
+          "capped_tasks": 1,
+          "changed_functions_per_process": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "changed_objects_per_process": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual_paired_ns": [
+            3093212.5,
+            3162426.5,
+            3533120.5,
+            3241233.5,
+            3473467.5
+          ],
+          "residual_median_ns": 3241233.5,
+          "residual_above_floor_same_sign": true,
+          "global_changed_non_target_functions": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "timed_executable_build_totals_ns": [
+        242094747,
+        232162055,
+        224448634,
+        224832613,
+        236540140
+      ],
+      "probe_build_ns": [
+        52584833,
+        55170167,
+        55467696,
+        55186060,
+        57257585
+      ],
+      "object_files_per_process": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "llvm_modules_per_process": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "source_preparation_cost_note": "Model-reference preparation is outside these build totals; full worker elapsed time is retained in collection.jsonl."
+    },
+    "moments-large-heavy": {
+      "status": "complete",
+      "alias_floor_ns": 1554.0,
+      "native_median_ns": 698422.0,
+      "process_lane_medians_ns": [
+        {
+          "native": 668310.5,
+          "native-repeat": 679614.0,
+          "multiply_reduce_fusion": 2014613.5,
+          "pass-off": 2213226.5,
+          "alias-a": 678290.0,
+          "alias-b": 671774.5,
+          "alias-c": 679601.5
+        },
+        {
+          "pass-off": 2290051.0,
+          "native": 707877.0,
+          "native-repeat": 699742.5,
+          "multiply_reduce_fusion": 2085437.5,
+          "alias-a": 710188.0,
+          "alias-b": 717183.0,
+          "alias-c": 703646.5
+        },
+        {
+          "native": 640427.0,
+          "native-repeat": 643160.5,
+          "pass-off": 2017405.0,
+          "multiply_reduce_fusion": 1893103.5,
+          "alias-a": 641882.0,
+          "alias-b": 636876.5,
+          "alias-c": 640717.0
+        },
+        {
+          "pass-off": 2255337.0,
+          "native": 716222.0,
+          "native-repeat": 714362.5,
+          "multiply_reduce_fusion": 2083980.0,
+          "alias-a": 715568.0,
+          "alias-b": 717122.0,
+          "alias-c": 715394.0
+        },
+        {
+          "native-repeat": 692731.0,
+          "native": 698422.0,
+          "pass-off": 2260508.0,
+          "multiply_reduce_fusion": 2077026.0,
+          "alias-a": 687890.0,
+          "alias-b": 694180.0,
+          "alias-c": 692899.0
+        }
+      ],
+      "global": {
+        "paired_ns": [
+          1544916.0,
+          1582174.0,
+          1376978.0,
+          1539115.0,
+          1562086.0
+        ],
+        "median_ns": 1544916.0,
+        "resolved": true,
+        "status": "resolved"
+      },
+      "native_repeat": {
+        "paired_ns": [
+          11303.5,
+          -8134.5,
+          2733.5,
+          -1859.5,
+          -5691.0
+        ],
+        "median_ns": -1859.5,
+        "resolved": false,
+        "status": "code_identical_control"
+      },
+      "targets": {
+        "multiply_reduce_fusion": {
+          "paired_ns": [
+            1346303.0,
+            1377560.5,
+            1252676.5,
+            1367758.0,
+            1378604.0
+          ],
+          "median_ns": 1367758.0,
+          "resolved": true,
+          "status": "resolved",
+          "native_tasks": 4,
+          "capped_tasks": 1,
+          "changed_functions_per_process": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "changed_objects_per_process": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "residual_paired_ns": [
+            198613.0,
+            204613.5,
+            124301.5,
+            171357.0,
+            183482.0
+          ],
+          "residual_median_ns": 183482.0,
+          "residual_above_floor_same_sign": true,
+          "global_changed_non_target_functions": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "timed_executable_build_totals_ns": [
+        163702077,
+        165259482,
+        155573161,
+        159926685,
+        165353650
+      ],
+      "probe_build_ns": [
+        51490265,
+        53883661,
+        46958480,
+        50141010,
+        53374802
+      ],
+      "object_files_per_process": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "llvm_modules_per_process": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "source_preparation_cost_note": "Model-reference preparation is outside these build totals; full worker elapsed time is retained in collection.jsonl."
+    },
+    "bert-attention-s128": {
+      "status": "complete",
+      "alias_floor_ns": 23163.0,
+      "native_median_ns": 3301720.0,
+      "process_lane_medians_ns": [
+        {
+          "native": 3458237.5,
+          "native-repeat": 3503267.5,
+          "bitcast_reduce_fusion": 3440653.5,
+          "pass-off": 4500058.0,
+          "alias-a": 3440134.5,
+          "alias-b": 3463916.5,
+          "alias-c": 3433477.5
+        },
+        {
+          "pass-off": 4312959.0,
+          "native": 3290978.0,
+          "native-repeat": 3314245.5,
+          "bitcast_reduce_fusion": 3303971.5,
+          "alias-a": 3308750.0,
+          "alias-b": 3292919.0,
+          "alias-c": 3331913.0
+        },
+        {
+          "native": 3293723.0,
+          "native-repeat": 3280331.5,
+          "pass-off": 4247856.0,
+          "bitcast_reduce_fusion": 3303666.0,
+          "alias-a": 3239218.0,
+          "alias-b": 3264515.5,
+          "alias-c": 3278228.0
+        },
+        {
+          "pass-off": 4571544.5,
+          "native": 3483446.0,
+          "native-repeat": 3453095.5,
+          "bitcast_reduce_fusion": 3461875.5,
+          "alias-a": 3455253.0,
+          "alias-b": 3439746.0,
+          "alias-c": 3521260.0
+        },
+        {
+          "native-repeat": 3313365.0,
+          "native": 3301720.0,
+          "pass-off": 4245567.0,
+          "bitcast_reduce_fusion": 3334519.5,
+          "alias-a": 3290909.5,
+          "alias-b": 3291542.5,
+          "alias-c": 3288140.5
+        }
+      ],
+      "global": {
+        "paired_ns": [
+          1041820.5,
+          1021981.0,
+          954133.0,
+          1088098.5,
+          943847.0
+        ],
+        "median_ns": 1021981.0,
+        "resolved": true,
+        "status": "resolved"
+      },
+      "native_repeat": {
+        "paired_ns": [
+          45030.0,
+          23267.5,
+          -13391.5,
+          -30350.5,
+          11645.0
+        ],
+        "median_ns": 11645.0,
+        "resolved": false,
+        "status": "code_identical_control"
+      },
+      "targets": {
+        "bitcast_reduce_fusion": {
+          "paired_ns": [
+            -17584.0,
+            12993.5,
+            9943.0,
+            -21570.5,
+            32799.5
+          ],
+          "median_ns": 9943.0,
+          "resolved": false,
+          "status": "completed_unresolved",
+          "native_tasks": 2,
+          "capped_tasks": 1,
+          "changed_functions_per_process": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "changed_objects_per_process": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "residual_paired_ns": [
+            1059404.5,
+            1008987.5,
+            944190.0,
+            1109669.0,
+            911047.5
+          ],
+          "residual_median_ns": 1008987.5,
+          "residual_above_floor_same_sign": true,
+          "global_changed_non_target_functions": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "timed_executable_build_totals_ns": [
+        910761232,
+        941237866,
+        850067783,
+        948555721,
+        888268645
+      ],
+      "probe_build_ns": [
+        211919399,
+        206626605,
+        192673200,
+        208014008,
+        214322451
+      ],
+      "object_files_per_process": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "llvm_modules_per_process": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "source_preparation_cost_note": "Model-reference preparation is outside these build totals; full worker elapsed time is retained in collection.jsonl."
+    }
+  }
+}

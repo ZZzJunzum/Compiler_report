@@ -93,9 +93,18 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--case", choices=CASES)
     parser.add_argument("--process", type=int, choices=range(5), default=0)
+    parser.add_argument("--audit-timing", action="store_true",
+                        help="New cohort: audit the very instances used for localization timing")
     args = parser.parse_args()
+    if args.audit_timing and not args.case:
+        parser.error("Use linked_timing --summarize for the new protocol")
     if args.case:
-        run(args.case, args.process, args.out)
+        if args.audit_timing:
+            from fusionscope.cc2027.linked_timing import run as linked_run
+
+            linked_run(args.case, None, args.out, args.process, all_candidates=True)
+        else:
+            run(args.case, args.process, args.out)
     else:
         (args.out / "summary.json").write_text(json.dumps(summarize(args.out), indent=2) + "\n")
 

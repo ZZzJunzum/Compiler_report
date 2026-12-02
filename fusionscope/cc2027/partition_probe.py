@@ -273,15 +273,27 @@ def main():
     parser.add_argument("--warmup", type=int, default=8)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--audit", action="store_true")
+    mode.add_argument("--audit-timing", action="store_true",
+                      help="New cohort: audit and time the same compiled executable instances")
     mode.add_argument("--smoke", action="store_true")
     mode.add_argument("--summarize", type=int)
+    parser.add_argument("--target", action="append", help="Explicit entry fusion(s); --audit-timing only")
+    parser.add_argument("--scoped-only", action="store_true", help="Omit global control; --audit-timing only")
     args = parser.parse_args()
+    if (args.target or args.scoped_only) and not args.audit_timing:
+        parser.error("--target and --scoped-only require --audit-timing")
     if args.summarize:
         (args.out / "summary.json").write_text(json.dumps(summarize(args.out, args.summarize), indent=2) + "\n")
     elif args.case and args.process >= 0 and args.rounds >= 1 and args.warmup >= 0:
         if args.case in MODEL_CASES and args.assets is None:
             parser.error("Model cases require --assets")
-        run(args)
+        if args.audit_timing:
+            from fusionscope.cc2027.linked_timing import run as linked_run
+
+            linked_run(args.case, args.assets, args.out, args.process, candidates=args.target,
+                       scoped_only=args.scoped_only, warmup=args.warmup, rounds=args.rounds)
+        else:
+            run(args)
     else:
         parser.error("Provide a workload and a valid timing configuration")
 

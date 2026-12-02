@@ -1,0 +1,108 @@
+{
+  "status": "frozen_before_original_host_repetition",
+  "purpose": "Repeat the existing executable-bound CPU protocol on the operator-designated original amd host",
+  "protocol": "fusionscope-linked-timing-v1",
+  "historical_results_are_preserved": true,
+  "hardware": {
+    "kind": "physical-host",
+    "host_label": "amd",
+    "cpu_model_contains": "9975WX",
+    "affinity": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "physical_cores": 4,
+    "single_socket": true,
+    "minimum_memory_mib": 4096,
+    "mask_source": "docs/experiments/cc2027-partition-probe.md: CC-PART-01 four-core masks",
+    "actual_hardware_receipt": "recorded on the target before and after collection; model match alone is not a unique machine identity"
+  },
+  "compiler": {
+    "jax": "0.9.0.1",
+    "xla_revision": "bb760b047bdbfeff962f0366ad5cc782c98657e0",
+    "patch": "patches/xla/fusion-partition-cap.patch",
+    "platform": "cpu",
+    "persistent_compilation_cache": false,
+    "unrelated_partition_policy": "disabled"
+  },
+  "cases": [
+    {
+      "case": "maxabs-large-heavy",
+      "targets": [
+        "wrapped_reduce-window",
+        "wrapped_reduce"
+      ],
+      "target_roles": [
+        "upstream window reduction",
+        "already-serial terminal identity control"
+      ],
+      "warmup": 8,
+      "rounds": 32,
+      "timed_compiled_lanes_per_process": 5
+    },
+    {
+      "case": "moments-large-heavy",
+      "targets": "existing unique auxiliary-reduction selector",
+      "warmup": 8,
+      "rounds": 32,
+      "timed_compiled_lanes_per_process": 4
+    },
+    {
+      "case": "bert-attention-s128",
+      "targets": "existing unique auxiliary-reduction selector",
+      "warmup": 12,
+      "rounds": 64,
+      "timed_compiled_lanes_per_process": 4,
+      "model_source_revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+      "model_sources_match_historical_sha256": true,
+      "texts": "docs/experiments/bert_request_replication.txt",
+      "torch": "2.9.1+cpu",
+      "transformers": "4.57.1",
+      "fixture_sha256": "c9e170b9ca97d970db01ddcb179aaa1fc082ad42ecd14805eee6ca5f5ff744fc",
+      "historical_fixture_sha256": "d305a9c4bb39e25083f089caab285da8bc450ce5e94204c06a9903b0de512da6",
+      "fixture_status": "new export from historically matching model sources and repository texts; not a byte-identical recovered historical NPZ"
+    }
+  ],
+  "processes_per_case": 5,
+  "process_order": "process 0 through 4; fixed case order within each process index; each case is a fresh OS process",
+  "main_controls": [
+    "native",
+    "native-repeat",
+    "pass-off"
+  ],
+  "aliases": [
+    "alias-a",
+    "alias-b",
+    "alias-c"
+  ],
+  "alias_identity": "all three aliases call the exact native executable",
+  "capture_preflight": {
+    "protocol": "fusionscope-capture-preflight-v1",
+    "cases": "all three main cases",
+    "processes_per_case": 5,
+    "warmup_and_rounds": "same as the corresponding main case",
+    "check": "same StableHLO and entry structure, validated outputs, every captured object payload also present in the no-dump native executable serialization",
+    "timing": "paired captured-minus-no-dump whole-request latency, separately reported from scoped effects",
+    "expected_timed_executables": 30,
+    "expected_timing_samples": 3200
+  },
+  "main_expected_processes": 15,
+  "main_expected_timed_executables": 65,
+  "main_expected_timing_samples": 4640,
+  "discovery_and_reference_compilations": "not included in timed-executable counts; explicit native probes and model-reference preparation are retained as separate costs",
+  "empirical_floor": "maximum absolute median paired contrast over all six native/alias pairs",
+  "resolved_signed_effect": "absolute median above the floor, at least 4 of 5 process differences with the median sign, corresponding code change in every accepted instance",
+  "scope_acceptance": "every actual timed instance passes StableHLO, HLO task scope, numeric validation, object-to-serialized-executable membership and non-target function/object checks; native-repeat has no code change",
+  "rejection_policy": "retain every process and reason; no stable-process subset; continue all five planned processes after a code-audit rejection; never impute zero",
+  "environment_preflight_stop": "do not start the main cohort if the cap is ineffective on a natively partitioned target; repair the environment and repeat the preflight",
+  "reporting": "New original-host cohort with its own timestamp, binary identities and raw records; preserve all historical and VM records separately.",
+  "amendment": {
+    "base_plan": "cc2027-linked-replication-20261130-v2.json",
+    "base_plan_sha256": "bb556df49e757415b80332b99c543f98f0fba03ef19ee89066192824097e9ca5",
+    "change": "Replace VM resource check with explicitly identified original CPU and four distinct physical cores on one socket.",
+    "input_repetition_acceptance_changes": false,
+    "collection_state": "not run on the original host by this local handoff"
+  }
+}

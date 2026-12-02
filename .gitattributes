@@ -5,6 +5,8 @@
 *.png binary
 *.pdf binary
 results/**/*.json -text
+# Frozen linked-replication plans retain the handoff's exact byte hashes.
+docs/plans/cc2027-linked-*.json -text whitespace=cr-at-eol
 
 # Unified diffs encode empty context lines with a leading space.
 patches/xla/*.patch whitespace=-blank-at-eol

@@ -1,0 +1,338 @@
+{
+  "amd": {
+    "archive": "linked-amd-20261202-r1.tar.gz",
+    "sha256": "48d949249a2933e8f952cb0a3a327e754316ea0a790002161e2f0cb0b78becd6",
+    "bytes": 9124898,
+    "manifest_files_verified": 5863,
+    "launch": {
+      "started_utc": "2026-12-02T03:49:49.011322+00:00",
+      "host_label": "amd",
+      "host": {
+        "system": "Linux",
+        "hostname": "CVLL-BianJWWS2",
+        "kernel": "7.0.0-38-generic",
+        "python": [
+          "3",
+          "12"
+        ],
+        "cpu_models": [
+          "AMD Ryzen Threadripper PRO 9975WX 32-Cores"
+        ],
+        "hypervisor_cpu_flag": false,
+        "affinity": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "logical_cpu_count": 64,
+        "memtotal_kib": 395337036,
+        "topology": [
+          {
+            "cpu": 20,
+            "core": 20,
+            "socket": 0,
+            "online": 1
+          },
+          {
+            "cpu": 21,
+            "core": 21,
+            "socket": 0,
+            "online": 1
+          },
+          {
+            "cpu": 22,
+            "core": 22,
+            "socket": 0,
+            "online": 1
+          },
+          {
+            "cpu": 23,
+            "core": 23,
+            "socket": 0,
+            "online": 1
+          }
+        ],
+        "packages": {
+          "jax": "0.9.0.1",
+          "jaxlib": "0.9.0.1.dev0+selfbuilt",
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "ml_dtypes": "0.7.0",
+          "opt_einsum": "3.4.0"
+        }
+      },
+      "plan_sha256": "8d2f3ab11746dcd5c7b047f246e9a508d67fa7f3bd2aefdff642c1e5bf68a622",
+      "meaning": "New linked-executable runs on the operator-designated original host"
+    },
+    "completion": {
+      "status": "complete",
+      "exit_code": 0,
+      "command": [
+        "/mnt/ssd/fangerqi/compiler_report/patched/bin/python",
+        "-B",
+        "-m",
+        "scripts.run_cc_linked_replication",
+        "--collect",
+        "--plan",
+        "/mnt/ssd/fangerqi/compiler_report/linked-original-20261202/FusionScope-original-host-replication/docs/plans/cc2027-linked-original-amd.json",
+        "--assets",
+        "/mnt/ssd/fangerqi/compiler_report/linked-original-20261202/FusionScope-original-host-replication/assets",
+        "--out",
+        "/mnt/ssd/fangerqi/compiler_report/linked-original-20261202/linked-amd-20261202-r1/raw"
+      ],
+      "ended_utc": "2026-12-02T03:50:49.451681+00:00",
+      "automatic_retries": 0
+    },
+    "environment": {
+      "started_utc": "2026-12-02T03:49:49.086862+00:00",
+      "plan_sha256": "8d2f3ab11746dcd5c7b047f246e9a508d67fa7f3bd2aefdff642c1e5bf68a622",
+      "collector_sha256": "f5e6229f1a6cebae0199e891b2591a0f5b7ee267fcde9a58918fd001b155c949",
+      "affinity": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "python": "/mnt/ssd/fangerqi/compiler_report/patched/bin/python",
+      "host_hardware": {
+        "system": "Linux",
+        "hostname": "CVLL-BianJWWS2",
+        "kernel": "7.0.0-38-generic",
+        "python": [
+          "3",
+          "12"
+        ],
+        "cpu_models": [
+          "AMD Ryzen Threadripper PRO 9975WX 32-Cores"
+        ],
+        "hypervisor_cpu_flag": false,
+        "affinity": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "logical_cpu_count": 64,
+        "memtotal_kib": 395337036,
+        "topology": [
+          {
+            "cpu": 20,
+            "core": 20,
+            "socket": 0,
+            "online": 1
+          },
+          {
+            "cpu": 21,
+            "core": 21,
+            "socket": 0,
+            "online": 1
+          },
+          {
+            "cpu": 22,
+            "core": 22,
+            "socket": 0,
+            "online": 1
+          },
+          {
+            "cpu": 23,
+            "core": 23,
+            "socket": 0,
+            "online": 1
+          }
+        ],
+        "packages": {
+          "jax": "0.9.0.1",
+          "jaxlib": "0.9.0.1.dev0+selfbuilt",
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "ml_dtypes": "0.7.0",
+          "opt_einsum": "3.4.0"
+        }
+      }
+    },
+    "independent_server_replay": "byte-identical analysis",
+    "local_archive_verification": "all RETURN-SHA256 members verified",
+    "binary_sha256": {
+      "_ifrt_proxy.so": "df6504f1c6995a205c8397e43317c1a18ee57cc39545a5a4fbbbf92a7eb4f481",
+      "_jax.so": "1ba1da0d0aa78ebd5b471ad4a823b419b7975c261cf6cd0b684197d43e89bf96",
+      "_pathways.so": "b4a28207fca533fd741e5872e6bf6fb1d44367a2d5a1b6ebd0ca8915535a4891",
+      "_pretty_printer.so": "c9a2af60ee30c9f31520ea682ea2253bed288badc8289dcfbc637be75f8e2f82",
+      "_profile_data.so": "18e1f726cd2193f9bf925558585185ee84a80edad684d549c78ec177b4a65f39",
+      "_profiler.so": "8fae290768edb74f2eac5d4941d08f34b1f44cf44d36d572497daaf284ce62d7",
+      "_sdy_mpmd.so": "c7940b8716fb9dd5590d81b80b4c1b288665e5e4c909b878964d8b685ed09c09",
+      "cpu_feature_guard.so": "6349fd234bd59a1fbf4c49973f76caaec6191d433f2bad6db443ea2670db5168",
+      "libjax_common.so": "03615cdad5f3551b16093871acd8c76fb2d323fb87e77f221a29aa66a2b0fa56",
+      "utils.so": "7d0ce40c98602998c36ac9cf0dd0f93909825422fa3dddf6520666e1378a671b",
+      "weakref_lru_cache.so": "017fb1ac469501d87916e17aa39a2938473cbc7b1e90acb435cd2e3dc1213a3e"
+    }
+  },
+  "intel": {
+    "archive": "linked-intel-20261202-r1.tar.gz",
+    "sha256": "7e6edc7db203547a05a7c9b49fd1233c9fbd675fa38c825a9c8cdeeec288ba65",
+    "bytes": 8990178,
+    "manifest_files_verified": 5863,
+    "launch": {
+      "started_utc": "2026-12-02T03:48:17.253660+00:00",
+      "host_label": "intel",
+      "host": {
+        "system": "Linux",
+        "hostname": "gpu003",
+        "kernel": "5.15.0-119-generic",
+        "python": [
+          "3",
+          "12"
+        ],
+        "cpu_models": [
+          "Intel(R) Xeon(R) Gold 6426Y"
+        ],
+        "hypervisor_cpu_flag": false,
+        "affinity": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "logical_cpu_count": 64,
+        "memtotal_kib": 528003476,
+        "topology": [
+          {
+            "cpu": 24,
+            "core": 8,
+            "socket": 1,
+            "online": 1
+          },
+          {
+            "cpu": 25,
+            "core": 9,
+            "socket": 1,
+            "online": 1
+          },
+          {
+            "cpu": 26,
+            "core": 10,
+            "socket": 1,
+            "online": 1
+          },
+          {
+            "cpu": 27,
+            "core": 11,
+            "socket": 1,
+            "online": 1
+          }
+        ],
+        "packages": {
+          "jax": "0.9.0.1",
+          "jaxlib": "0.9.0.1.dev0+selfbuilt",
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "ml_dtypes": "0.7.0",
+          "opt_einsum": "3.4.0"
+        }
+      },
+      "plan_sha256": "f75ea081fb4144337f0904af2617329cd8107703f5c02b26c04414284da76a95",
+      "meaning": "New linked-executable runs on the operator-designated original host"
+    },
+    "completion": {
+      "status": "complete",
+      "exit_code": 0,
+      "command": [
+        "/mnt/data2/fangerqi/compiler_report/reproduction/cc-clean-round2/venv/bin/python",
+        "-B",
+        "-m",
+        "scripts.run_cc_linked_replication",
+        "--collect",
+        "--plan",
+        "/mnt/data2/fangerqi/compiler_report/linked-original-20261202/FusionScope-original-host-replication/docs/plans/cc2027-linked-original-intel.json",
+        "--assets",
+        "/mnt/data2/fangerqi/compiler_report/linked-original-20261202/FusionScope-original-host-replication/assets",
+        "--out",
+        "/mnt/data2/fangerqi/compiler_report/linked-original-20261202/linked-intel-20261202-r1/raw"
+      ],
+      "ended_utc": "2026-12-02T03:49:48.649343+00:00",
+      "automatic_retries": 0
+    },
+    "environment": {
+      "started_utc": "2026-12-02T03:48:17.378474+00:00",
+      "plan_sha256": "f75ea081fb4144337f0904af2617329cd8107703f5c02b26c04414284da76a95",
+      "collector_sha256": "f5e6229f1a6cebae0199e891b2591a0f5b7ee267fcde9a58918fd001b155c949",
+      "affinity": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "python": "/mnt/data2/fangerqi/compiler_report/reproduction/cc-clean-round2/venv/bin/python",
+      "host_hardware": {
+        "system": "Linux",
+        "hostname": "gpu003",
+        "kernel": "5.15.0-119-generic",
+        "python": [
+          "3",
+          "12"
+        ],
+        "cpu_models": [
+          "Intel(R) Xeon(R) Gold 6426Y"
+        ],
+        "hypervisor_cpu_flag": false,
+        "affinity": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "logical_cpu_count": 64,
+        "memtotal_kib": 528003476,
+        "topology": [
+          {
+            "cpu": 24,
+            "core": 8,
+            "socket": 1,
+            "online": 1
+          },
+          {
+            "cpu": 25,
+            "core": 9,
+            "socket": 1,
+            "online": 1
+          },
+          {
+            "cpu": 26,
+            "core": 10,
+            "socket": 1,
+            "online": 1
+          },
+          {
+            "cpu": 27,
+            "core": 11,
+            "socket": 1,
+            "online": 1
+          }
+        ],
+        "packages": {
+          "jax": "0.9.0.1",
+          "jaxlib": "0.9.0.1.dev0+selfbuilt",
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "ml_dtypes": "0.7.0",
+          "opt_einsum": "3.4.0"
+        }
+      }
+    },
+    "independent_server_replay": "byte-identical analysis",
+    "local_archive_verification": "all RETURN-SHA256 members verified",
+    "binary_sha256": {
+      "_ifrt_proxy.so": "df6504f1c6995a205c8397e43317c1a18ee57cc39545a5a4fbbbf92a7eb4f481",
+      "_jax.so": "1ba1da0d0aa78ebd5b471ad4a823b419b7975c261cf6cd0b684197d43e89bf96",
+      "_pathways.so": "b4a28207fca533fd741e5872e6bf6fb1d44367a2d5a1b6ebd0ca8915535a4891",
+      "_pretty_printer.so": "c9a2af60ee30c9f31520ea682ea2253bed288badc8289dcfbc637be75f8e2f82",
+      "_profile_data.so": "18e1f726cd2193f9bf925558585185ee84a80edad684d549c78ec177b4a65f39",
+      "_profiler.so": "8fae290768edb74f2eac5d4941d08f34b1f44cf44d36d572497daaf284ce62d7",
+      "_sdy_mpmd.so": "c7940b8716fb9dd5590d81b80b4c1b288665e5e4c909b878964d8b685ed09c09",
+      "cpu_feature_guard.so": "6349fd234bd59a1fbf4c49973f76caaec6191d433f2bad6db443ea2670db5168",
+      "libjax_common.so": "d8c7e49ee4146c8dc842112f0aa15a9d570bb73bf511500f0644d1d5f8603e21",
+      "utils.so": "7d0ce40c98602998c36ac9cf0dd0f93909825422fa3dddf6520666e1378a671b",
+      "weakref_lru_cache.so": "017fb1ac469501d87916e17aa39a2938473cbc7b1e90acb435cd2e3dc1213a3e"
+    }
+  }
+}

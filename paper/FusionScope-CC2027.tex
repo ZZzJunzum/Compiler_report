@@ -89,6 +89,8 @@ The budget counts additional candidate compilations after a shared native build.
 \subsection{Verification}
 The driver checks StableHLO identity, target assignment, other entry annotations and output agreement. Optimized LLVM function hashes and object bytes identify generated-code changes. Helper symbols are scoped by their LLVM module when multiple modules define the same name. Independently built native executables and same-executable aliases provide distinct timing controls.
 
+A separate executable-linked protocol audits the instances actually timed: compile each lane once, retain its runtime handle, verify that every captured object payload occurs in that executable's serialization, and call that retained executable for every timed request. Process and instance identifiers, inputs, compiler hashes and post-timing checks connect the artifacts to the measurements. Capture-versus-no-capture controls test the instrumentation separately (Appendix~\ref{app:linked}).
+
 A full-sweep positive effect resolves if code changes, its paired median exceeds the maximum native-alias difference, and at least four of five process differences are positive. Other experiments retain their declared floors (Appendix~\ref{app:protocol}). Unresolved timing is explicit; completed noisy cohorts are not omitted or assigned zero effect.
 
 \section{Benchmark Construction}
@@ -197,6 +199,25 @@ For the MaxAbs window, a three-to-two task reduction costs 0.96/1.27 ms on AMD/I
 
 
 \subsection{Code scope is stronger evidence than timing alone}
+\textbf{Attribution survives binding the audit to the timed executable.}
+Across both original CPUs, all 190 formal executable instances and 15,680 timing samples pass the new linked protocol. Window-only MaxAbs caps cost 2.86/3.27 ms and Moments caps cost 0.93/1.37 ms on AMD/Intel (Table~\ref{tab:linked}). BERT's local 9.55\us{} effect resolves on AMD but its 9.94\us{} effect does not on Intel; residuals remain 0.86/1.01 ms. This independently links generated-code scope to request-level timing without turning a large global effect into evidence of a large local one.
+
+\begin{table}[!htbp]
+\caption{New executable-linked original-host cohorts, five fresh processes per request. Local is Scoped minus Native; Rest is PassOff minus Scoped; all values are microseconds. Unresolved denotes a completed measurement failing the declared code-and-timing criterion, not a missing run. Independent control panels and all process differences appear in Appendix~\ref{app:linked}.}
+\label{tab:linked}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Host & Target & Local & Rest & Floor & Result\\
+\midrule
+\input{paper/cc2027_linked_main.tex}
+\end{tabular}
+\end{table}
+
+\textbf{Binding artifacts does not remove timing-control limitations.}
+The AMD MaxAbs capture-minus-plain difference is 15.59\us{} against a 6.95\us{} floor; the other five host/request capture controls do not resolve. MaxAbs's already-serial control also exceeds its main timing floor on both hosts despite unchanged code. These controls limit any claim of zero capture overhead or attribution from latency alone, while the millisecond-scale window effects remain distinct from them.
+
 \textbf{The audit localizes changes that timing controls cannot.}
 All 48 synthetic and 14 complete-model pre-assignment HLO pairs match. The four-core Moments cap changes only its target function and object; some identical-code controls still exceed their timing floors. A recorded delta therefore needs both code and timing evidence before assignment interpretation.
 
@@ -546,7 +567,7 @@ The benchmark unit is one computation, input shape and output contract. Repetiti
 Claim & Main evidence & Complete evidence and boundary\\
 \midrule
 Local/global attribution & Tables~\ref{tab:individual}, \ref{tab:models} & Tables~\ref{app:reduction-table}, \ref{app:serial-controls}, \ref{tab:patched-versions}; serial targets cannot explain their global delta\\
-Scoped code acceptance & Table~\ref{tab:native-stability} & Tables~\ref{app:native-rebuilds}, \ref{app:runtime-full}; rejected native instability retained\\
+Scoped code acceptance & Tables~\ref{tab:linked}, \ref{tab:native-stability} & Appendix~\ref{app:linked}, Tables~\ref{app:native-rebuilds}, \ref{app:runtime-full}; rejected native instability retained\\
 Selective ranking benefit & Tables~\ref{tab:rankings}, \ref{tab:budgets} & Tables~\ref{app:screen-full}, \ref{app:replication-full}, \ref{app:budgets-full}; ties and no-reference cohorts retained\\
 Public applicability & Tables~\ref{tab:public-effects}, \ref{tab:public-extended} & Tables~\ref{app:public-inventory}, \ref{app:census-table}, \ref{app:public-budgets}; ADI and two native-audit failures retained\\
 Independent recommendations & Tables~\ref{tab:confirmation}, \ref{tab:walltime} & Tables~\ref{app:confirmation-full}, \ref{app:walltime-trials}, \ref{tab:phases}; no guaranteed winner\\
@@ -1033,5 +1054,38 @@ A separate frozen rule chooses paired-predicate caps from output shape and core 
 
 \paragraph{Artifact replay.}
 Every experiment archive provides an anonymous source snapshot, expected JSON and exact replay command. Replays reconstruct candidate lists, code changes and timing contrasts from the recorded inputs. Classification and layout replays check five complete process records per cohort. The complete-diagnosis archive also verifies saved prefixes against the profile before recomputing each trial. Hardware timing itself is not recreated by the offline replay.
+
+\section{Executable-Linked Original-Host Repetition}
+\label{app:linked}
+This new cohort repeats three existing requests, rather than adding new workloads. On each original CPU, one scope preflight precedes 15 capture-control and 15 main processes. MaxAbs and Moments use eight warm-ups and 32 measured rounds; BERT uses 12 and 64. Each main process independently compiles native, native-repeat, global, and scoped lanes, then directly times those retained handles and three aliases of the native handle. MaxAbs tests both its window and terminal reductions. The two hosts provide 130 main and 60 capture-control executable instances, with 9,280 and 6,400 samples respectively. The two scope preflights add six instances and 12 single-round samples, excluded from formal counts.
+
+The original four-core masks are AMD 20--23 and Intel 24--27, each on one socket. Both use their existing patched Python 3.12/JAX 0.9.0.1 environments; binary hashes are archived per instance. The frozen BERT export contains the same model sources but is not the byte-identical historical fixture; its archived SHA-256 begins \texttt{c9e170b9ca97}. It remains a separately identified input cohort. Inputs and all outputs are checked outside timing; every captured object payload must occur in its timed executable serialization. Independent replay verifies source manifests, instance identities, samples, output checks and code scope. All 60 formal processes complete without an audit rejection. This does not expand the original coverage or establish capture-neutral execution.
+
+For each lane, we compute the median within each process and then the median of paired process differences. The floor is the largest absolute across-process median among the six native/alias contrasts. A signed effect additionally needs four of five agreeing signs and changed code in every process. Separately aggregated medians need not add. Serial and native-repeat controls remain code-identical regardless of their measured timing difference.
+
+\begin{table*}[!htbp]
+\caption{All five process-paired local contrasts in the new original-host cohort, in microseconds. P0--P4 are independent OS processes. Serial means the terminal target already has one task and unchanged code; Unresolved means a completed contrast fails the signed-effect criterion. No row is an unrun condition. Every non-serial target changes exactly one optimized function and one object in each process.}
+\label{tab:linked-processes}
+\centering\small
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+Host & Target & P0 & P1 & P2 & P3 & P4 & Result\\
+\midrule
+\input{paper/cc2027_linked_processes.tex}
+\end{tabular}
+
+\medskip
+\caption{Independent rebuild and capture controls, in microseconds. Rebuild is Native-repeat minus Native in the main panel; Capture is captured Native minus no-dump Native in a separate five-process panel with its own floor. Capture resolved requires magnitude above that floor and four agreeing signs. A No outcome is not an equivalence or zero-overhead claim. All captured objects are also found in their paired no-dump executable.}
+\label{tab:linked-controls}
+\centering\small
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+Host & Request & Rebuild & Main floor & Capture & Capture floor & Capture resolved\\
+\midrule
+\input{paper/cc2027_linked_controls.tex}
+\end{tabular}
+\end{table*}
+
+The MaxAbs terminal control is $+155.21/+214.19$\us{} on AMD/Intel, above floors of $113.37/154.81$\us{}, with no changed code. Intel's MaxAbs native rebuild is also above its floor ($179.11$\us{}). These independent-executable controls expose variation not captured by aliases of a single executable. They do not identify an assignment effect. AMD's capture contrast is $15.59$\us{} against $6.95$\us{}; therefore this instrumentation cannot be assumed neutral for all requests. For BERT, the two local estimates are similarly small ($9.55/9.94$\us{}) but only AMD clears its own criterion. All six global-minus-scoped contrasts for the non-serial targets clear their respective timing floors and change non-target code, reinforcing the distinction between local and global interventions within the measured protocol.
 
 \end{document}
